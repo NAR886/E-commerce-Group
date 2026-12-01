@@ -2834,22 +2834,53 @@ code {
 /* Panoramic Multi-Layer Parallax Interlude Windows */
 .parallax-window {
   position: relative;
-  min-height: 285px;
+  min-height: 335px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   color: #ffffff;
   text-align: center;
-  padding: 48px 0;
+  padding: 58px 0;
 }
 
 .parallax-kinabalu-banner {
-  background: linear-gradient(135deg, #08182e 0%, #0f294a 48%, #065f46 100%);
+  background: linear-gradient(155deg, #071932 0%, #0f294a 45%, #065f46 88%, #10b981 100%);
 }
 
 .parallax-ocean-banner {
-  background: linear-gradient(135deg, #082f49 0%, #0f294a 52%, #0f766e 100%);
+  background: linear-gradient(155deg, #082f49 0%, #0c4a6e 48%, #0f766e 86%, #14b8a6 100%);
+}
+
+.parallax-sunset-banner {
+  background: linear-gradient(155deg, #1e1b4b 0%, #581c87 38%, #be123c 72%, #f59e0b 100%);
+}
+
+.pw-solar-aura {
+  position: absolute;
+  top: 12%;
+  left: 68%;
+  width: 210px;
+  height: 210px;
+  margin-left: -105px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(254, 240, 138, 0.55) 0%, rgba(16, 185, 129, 0.2) 48%, transparent 72%);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.pw-solar-aura.aura-coral {
+  left: 28%;
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.52) 0%, rgba(56, 189, 248, 0.24) 48%, transparent 72%);
+}
+
+.pw-solar-aura.aura-sunset {
+  left: 52%;
+  top: 8%;
+  width: 240px;
+  height: 240px;
+  margin-left: -120px;
+  background: radial-gradient(circle, rgba(254, 243, 199, 0.65) 0%, rgba(251, 146, 60, 0.34) 45%, transparent 72%);
 }
 
 .pw-layer {
@@ -3495,26 +3526,54 @@ code {
   display: block;
 }
 
-/* Panning & Crossfading Multi-Biome Horizon Silhouettes */
+/* Panning & Crossfading 5-Plane Aerial-Perspective Diorama Stage */
 .bg-horizon-wrap {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 44vh;
-  max-height: 360px;
+  height: 58vh;
+  max-height: 510px;
   overflow: hidden;
   color: var(--biome-horizon);
 }
 
 .bg-horizon-svg {
   position: absolute;
-  bottom: -14px;
-  left: -13%;
-  width: 126%;
+  bottom: -24px;
+  left: -15%;
+  width: 130%;
   height: 100%;
   will-change: transform, opacity;
-  transition: color 0.25s ease;
+  backface-visibility: hidden;
+}
+
+.horizon-islands { z-index: 1; }
+.horizon-mountains { z-index: 2; }
+.horizon-canopy { z-index: 3; }
+.horizon-waves { z-index: 4; }
+.horizon-fore { z-index: 6; bottom: -18px; }
+
+.bg-sea-shimmer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 170px;
+  height: 36%;
+  margin-left: -85px;
+  z-index: 5;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(254, 240, 138, 0.45) 0px,
+    rgba(254, 240, 138, 0.45) 4px,
+    transparent 4px,
+    transparent 11px
+  );
+  -webkit-mask-image: radial-gradient(ellipse 50% 90% at 50% 0%, #000 10%, transparent 78%);
+  mask-image: radial-gradient(ellipse 50% 90% at 50% 0%, #000 10%, transparent 78%);
+  opacity: 0;
+  will-change: transform, opacity;
 }
 
 /* Ensure Foreground Content Floats Cleanly Over the Living Biome Stage */
@@ -3580,13 +3639,15 @@ body {
 }
 
 .parallax-kinabalu-banner {
-  background: linear-gradient(135deg, rgba(8, 24, 46, 0.84) 0%, rgba(15, 41, 74, 0.8) 48%, rgba(6, 95, 70, 0.82) 100%);
-  backdrop-filter: blur(6px);
+  background: linear-gradient(155deg, rgba(7, 25, 50, 0.86) 0%, rgba(15, 41, 74, 0.8) 46%, rgba(6, 95, 70, 0.84) 100%);
 }
 
 .parallax-ocean-banner {
-  background: linear-gradient(135deg, rgba(8, 47, 73, 0.84) 0%, rgba(15, 41, 74, 0.8) 52%, rgba(15, 118, 110, 0.82) 100%);
-  backdrop-filter: blur(6px);
+  background: linear-gradient(155deg, rgba(8, 47, 73, 0.86) 0%, rgba(12, 74, 110, 0.8) 50%, rgba(15, 118, 110, 0.84) 100%);
+}
+
+.parallax-sunset-banner {
+  background: linear-gradient(155deg, rgba(30, 27, 75, 0.86) 0%, rgba(88, 28, 135, 0.78) 44%, rgba(190, 18, 60, 0.8) 78%, rgba(217, 119, 6, 0.84) 100%);
 }
 
 /* Interactive Scroll Biome Chapter Navigator HUD */
@@ -5638,11 +5699,16 @@ html.canvas-biome-active .bg-aurora-ribbon {
 
 .bg-celestial-orb {
   filter: none;
+  width: 280px;
+  height: 280px;
+  margin-left: -140px;
+  margin-top: -140px;
   background: radial-gradient(
     circle,
-    rgba(251, 191, 36, 0.42) 0%,
-    rgba(52, 211, 153, 0.14) 44%,
-    transparent 70%
+    rgba(254, 243, 199, 0.72) 0%,
+    rgba(251, 191, 36, 0.36) 36%,
+    rgba(52, 211, 153, 0.14) 58%,
+    transparent 74%
   );
   backface-visibility: hidden;
 }
@@ -5781,14 +5847,30 @@ html.canvas-biome-active .bg-aurora-ribbon {
   }
 }
 
+/* Tactile Spring Micro-Rebound on Primary & Filter Controls */
+.btn,
+.cat-tab,
+.query-chip,
+.biome-dot {
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn:active {
+  transform: scale(0.95) translateY(1px);
+}
+
 [data-parallax='off'] .p3d-actor,
-[data-parallax='off'] .bg-perspective-grid {
+[data-parallax='off'] .bg-perspective-grid,
+[data-parallax='off'] .bg-horizon-svg,
+[data-parallax='off'] .bg-sea-shimmer {
   transform: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .p3d-actor,
-  .bg-perspective-grid {
+  .bg-perspective-grid,
+  .bg-horizon-svg,
+  .bg-sea-shimmer {
     transform: none !important;
   }
 }

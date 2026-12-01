@@ -19,7 +19,7 @@
   />
 
   <!-- Main Stylesheet (versioned so Android & iOS browsers never serve stale cached CSS) -->
-  <link rel="stylesheet" href="styles.css?v=20261201-parallax8" />
+  <link rel="stylesheet" href="styles.css?v=20261201-diorama60" />
 </head>
 <body>
   <!-- Scroll Depth Progress Indicator -->
@@ -49,46 +49,94 @@
       <div class="bg-perspective-grid" id="bg-perspective-grid"></div>
     </div>
 
-    <!-- Shifting Multi-Biome UMSKAL Coastal & Campus Horizon Silhouettes -->
-    <div class="bg-horizon-wrap">
-      <!-- Biome 1 & 2: Menara UMSKAL Tower & Labuan Island Ridge -->
+    <!-- Shifting 5-Plane Aerial-Perspective UMSKAL & Labuan Diorama Stage -->
+    <div class="bg-horizon-wrap" id="bg-horizon-wrap">
+      <!-- Plane 1 (Far Distance): Offshore Labuan Islands & Borneo Crocker Range -->
+      <svg
+        class="bg-horizon-svg horizon-islands"
+        id="bg-horizon-islands"
+        viewBox="0 0 1600 380"
+        preserveAspectRatio="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M0,310 Q140,245 310,278 T640,235 T980,258 T1320,218 Q1470,236 1600,205 L1600,380 L0,380 Z"
+          fill="currentColor"
+        />
+      </svg>
+
+      <!-- Plane 2 (Mid-Far): Menara UMSKAL Stepped Spire, Dewan Utama Dome & Faculty Wings -->
       <svg
         class="bg-horizon-svg horizon-mountains"
         id="bg-horizon-mountains"
+        viewBox="0 0 1600 360"
+        preserveAspectRatio="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M0,305 L165,278 L280,285 L280,248 L365,248 L365,274 L510,256 Q575,212 640,256 L688,256 L688,185 L706,185 L706,108 L736,64 L766,108 L766,185 L784,185 L784,248 L865,248 L865,218 L965,218 L965,262 L1145,242 L1145,268 L1340,254 L1490,276 L1600,262 L1600,360 L0,360 Z"
+          fill="currentColor"
+        />
+        <!-- Evening Campus & Hostel Warm Window Glows (illuminated automatically in dusk/night chapters) -->
+        <g id="bg-campus-lights" fill="#fbbf24" opacity="0">
+          <rect x="718" y="126" width="9" height="12" rx="1" />
+          <rect x="744" y="126" width="9" height="12" rx="1" />
+          <rect x="718" y="152" width="9" height="12" rx="1" />
+          <rect x="744" y="152" width="9" height="12" rx="1" />
+          <rect x="718" y="178" width="9" height="12" rx="1" />
+          <rect x="744" y="178" width="9" height="12" rx="1" />
+          <rect x="884" y="232" width="12" height="9" rx="1" />
+          <rect x="912" y="232" width="12" height="9" rx="1" />
+          <rect x="940" y="232" width="12" height="9" rx="1" />
+          <rect x="298" y="260" width="11" height="8" rx="1" />
+          <rect x="324" y="260" width="11" height="8" rx="1" />
+        </g>
+      </svg>
+
+      <!-- Plane 3 (Mid-Near): UMSKAL Green Coastal Casuarina & Borneo Canopy -->
+      <svg
+        class="bg-horizon-svg horizon-canopy"
+        id="bg-horizon-canopy"
         viewBox="0 0 1600 320"
         preserveAspectRatio="none"
         xmlns="http://www.w3.org/2000/svg"
       >
         <path
-          d="M0,275 L220,235 L430,248 L610,205 L695,205 L695,92 L735,62 L775,92 L775,205 L850,182 L940,182 L940,225 L1160,198 L1390,232 L1600,215 L1600,320 L0,320 Z"
+          d="M0,242 C180,178 340,254 560,198 C780,142 1020,244 1270,182 C1420,146 1520,192 1600,174 L1600,320 L0,320 Z"
           fill="currentColor"
         />
       </svg>
 
-      <!-- Biome 3 & 6: UMSKAL Green Coastal Casuarina & Campus Canopy -->
-      <svg
-        class="bg-horizon-svg horizon-canopy"
-        id="bg-horizon-canopy"
-        viewBox="0 0 1600 280"
-        preserveAspectRatio="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M0,210 C210,145 380,235 610,180 C840,125 1060,225 1310,165 C1440,135 1530,175 1600,160 L1600,280 L0,280 Z"
-          fill="currentColor"
-        />
-      </svg>
-
-      <!-- Biome 4 & 5: Pantai Sungai Pagar & South China Sea Waves -->
+      <!-- Plane 4 (Near Coast): Pantai Sungai Pagar & South China Sea Waves + Shimmer -->
       <svg
         class="bg-horizon-svg horizon-waves"
         id="bg-horizon-waves"
-        viewBox="0 0 1600 240"
+        viewBox="0 0 1600 260"
         preserveAspectRatio="none"
         xmlns="http://www.w3.org/2000/svg"
       >
         <path
-          d="M0,155 C260,110 510,195 790,145 C1070,95 1320,185 1600,135 L1600,240 L0,240 Z"
+          d="M0,168 C240,118 490,204 770,152 C1050,100 1320,192 1600,142 L1600,260 L0,260 Z"
+          fill="currentColor"
+        />
+        <path
+          d="M0,204 C290,168 560,234 860,190 C1140,150 1390,218 1600,186 L1600,260 L0,260 Z"
+          fill="currentColor"
+          opacity="0.65"
+        />
+      </svg>
+      <div class="bg-sea-shimmer" id="bg-sea-shimmer"></div>
+
+      <!-- Plane 5 (Foreground Counter-Parallax Edge Silhouette Frame) -->
+      <svg
+        class="bg-horizon-svg horizon-fore"
+        id="bg-horizon-fore"
+        viewBox="0 0 1600 360"
+        preserveAspectRatio="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M0,360 L0,195 Q42,218 88,268 Q56,225 118,242 Q76,262 145,308 Q260,336 440,352 L1160,352 Q1340,336 1455,308 Q1524,262 1482,242 Q1544,225 1512,268 Q1558,218 1600,195 L1600,360 Z"
           fill="currentColor"
         />
       </svg>
@@ -440,23 +488,32 @@
          3B. PARALLAX WINDOW #1: MENARA UMSKAL TO PANTAI SUNGAI PAGAR
          ===================================================================== -->
     <section class="parallax-window parallax-kinabalu-banner" aria-label="UMSKAL Campus Parallax Panorama">
-      <div class="pw-layer pw-kinabalu-peaks" data-parallax-speed="0.34" aria-hidden="true">
+      <div class="pw-solar-aura" data-parallax-speed="0.44" data-mouse-depth="-14" aria-hidden="true"></div>
+      <div class="pw-layer pw-distant-ridge" data-parallax-speed="0.38" data-mouse-depth="-18" aria-hidden="true">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M0,240 Q240,155 520,210 T1040,175 T1440,195 L1440,320 L0,320 Z"
+            fill="rgba(56, 189, 248, 0.16)"
+          />
+        </svg>
+      </div>
+      <div class="pw-layer pw-kinabalu-peaks" data-parallax-speed="0.24" data-mouse-depth="-28" aria-hidden="true">
         <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
           <path
             d="M0,260 L220,210 L420,225 L620,175 L690,175 L690,52 L730,24 L770,52 L770,175 L860,155 L1080,195 L1290,170 L1440,210 L1440,320 L0,320 Z"
-            fill="rgba(255,255,255,0.09)"
+            fill="rgba(255, 255, 255, 0.16)"
           />
         </svg>
       </div>
-      <div class="pw-layer pw-canopy-hills" data-parallax-speed="0.18" aria-hidden="true">
+      <div class="pw-layer pw-canopy-hills" data-parallax-speed="-0.16" data-mouse-depth="34" aria-hidden="true">
         <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
           <path
-            d="M0,230 Q360,150 720,220 T1440,185 L1440,320 L0,320 Z"
-            fill="rgba(16, 185, 129, 0.22)"
+            d="M0,235 Q360,155 720,225 T1440,185 L1440,320 L0,320 Z"
+            fill="rgba(16, 185, 129, 0.32)"
           />
         </svg>
       </div>
-      <div class="container pw-content" data-parallax-speed="-0.08">
+      <div class="container pw-content" data-parallax-speed="-0.09">
         <span class="pw-kicker">Jalan Sungai Pagar, 87000 W.P. Labuan</span>
         <h2>Keeping Books, Tech and Hostel Gear Circulating Inside UMSKAL</h2>
         <div class="pw-pill-row">
@@ -680,23 +737,32 @@
          5B. PARALLAX WINDOW #2: PANTAI SUNGAI PAGAR & SOUTH CHINA SEA
          ===================================================================== -->
     <section class="parallax-window parallax-ocean-banner" aria-label="Pantai Sungai Pagar Coastal Conservation Window">
-      <div class="pw-layer pw-ocean-waves-back" data-parallax-speed="0.32" aria-hidden="true">
+      <div class="pw-solar-aura aura-coral" data-parallax-speed="0.42" data-mouse-depth="-16" aria-hidden="true"></div>
+      <div class="pw-layer pw-ocean-islands" data-parallax-speed="0.34" data-mouse-depth="-22" aria-hidden="true">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M0,215 Q200,140 430,198 T920,168 T1440,190 L1440,320 L0,320 Z"
+            fill="rgba(251, 191, 36, 0.15)"
+          />
+        </svg>
+      </div>
+      <div class="pw-layer pw-ocean-waves-back" data-parallax-speed="0.2" data-mouse-depth="-30" aria-hidden="true">
         <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
           <path
             d="M0,165 C320,245 580,95 920,175 C1160,230 1320,145 1440,170 L1440,320 L0,320 Z"
-            fill="rgba(56, 189, 248, 0.16)"
+            fill="rgba(56, 189, 248, 0.24)"
           />
         </svg>
       </div>
-      <div class="pw-layer pw-ocean-waves-front" data-parallax-speed="-0.14" aria-hidden="true">
+      <div class="pw-layer pw-ocean-waves-front" data-parallax-speed="-0.18" data-mouse-depth="36" aria-hidden="true">
         <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
           <path
             d="M0,225 C280,170 640,265 980,205 C1210,165 1350,220 1440,195 L1440,320 L0,320 Z"
-            fill="rgba(45, 212, 191, 0.2)"
+            fill="rgba(45, 212, 191, 0.3)"
           />
         </svg>
       </div>
-      <div class="container pw-content" data-parallax-speed="-0.07">
+      <div class="container pw-content" data-parallax-speed="-0.09">
         <span class="pw-kicker">Pantai Sungai Pagar, South China Sea Shoreline</span>
         <h2>Turning UMSKAL Beach Clean Ups Into Functional Campus Gear</h2>
         <div class="pw-pill-row">
@@ -932,6 +998,38 @@
               </p>
             </details>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8B. PARALLAX WINDOW #3: LABUAN GOLDEN HORIZON & CIRCULAR CAMPUS VISION
+         ===================================================================== -->
+    <section class="parallax-window parallax-sunset-banner" aria-label="Labuan Golden Horizon Circular Campus Window">
+      <div class="pw-solar-aura aura-sunset" data-parallax-speed="0.44" data-mouse-depth="-16" aria-hidden="true"></div>
+      <div class="pw-layer pw-sunset-hills" data-parallax-speed="0.3" data-mouse-depth="-24" aria-hidden="true">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M0,245 Q260,150 560,208 T1120,172 T1440,205 L1440,320 L0,320 Z"
+            fill="rgba(251, 146, 60, 0.22)"
+          />
+        </svg>
+      </div>
+      <div class="pw-layer pw-canopy-hills" data-parallax-speed="-0.18" data-mouse-depth="34" aria-hidden="true">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M0,235 C310,185 690,265 1040,198 C1240,162 1360,212 1440,192 L1440,320 L0,320 Z"
+            fill="rgba(15, 23, 42, 0.42)"
+          />
+        </svg>
+      </div>
+      <div class="container pw-content" data-parallax-speed="-0.09">
+        <span class="pw-kicker">Circular Island Campus Economy</span>
+        <h2>Every Semester’s Gear Loops Forward to the Next UMSKAL Cohort</h2>
+        <div class="pw-pill-row">
+          <span>Five Campus Smart EcoLocker Hubs</span>
+          <span>Student to Student Fair Pricing</span>
+          <span>Live Verified CO₂e Impact Ledger</span>
         </div>
       </div>
     </section>
@@ -1578,6 +1676,6 @@
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
   <!-- Main Application Script (versioned so Android & iOS browsers never serve stale cached JS) -->
-  <script src="main.js?v=20261201-parallax8"></script>
+  <script src="main.js?v=20261201-diorama60"></script>
 </body>
 </html>
