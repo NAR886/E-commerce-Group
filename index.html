@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -19,7 +19,7 @@
   />
 
   <!-- Main Stylesheet (versioned so Android & iOS browsers never serve stale cached CSS) -->
-  <link rel="stylesheet" href="styles.css?v=20261201-parallax8" />
+  <link rel="stylesheet" href="styles.css?v=20261201-kalooppx" />
 </head>
 <body>
   <!-- Scroll Depth Progress Indicator -->
@@ -121,7 +121,7 @@
   <header class="site-header" id="main-header">
     <div class="container header-inner">
       <!-- Brand Identity -->
-      <a href="#hero" class="brand-logo" aria-label="KALoop UMSKAL EcoMart Home">
+      <a href="#px-hero" class="brand-logo" aria-label="KALoop UMSKAL EcoMart Home">
         <div class="brand-emblem" aria-hidden="true">
           <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect width="40" height="40" rx="10" fill="url(#umsGrad)" />
@@ -237,6 +237,132 @@
   </header>
 
   <main>
+    <!-- =====================================================================
+         2B. CINEMATIC 11-LAYER ILLUSTRATED PARALLAX HERO (TWILIGHT OVER LABUAN)
+         ===================================================================== -->
+    <section class="px-hero" id="px-hero" aria-label="KALoop Campus Circular Marketplace">
+      <div class="px-hero-stage" aria-hidden="true">
+        <div class="px-ly px-stars" data-px=".9" data-d="6"></div>
+        <div class="px-ly px-orb" data-px=".8" data-d="10"></div>
+        <div class="px-ly px-band a" data-px=".7" data-d="18">
+          <svg viewBox="0 0 1200 160" preserveAspectRatio="none">
+            <path d="M0 90Q150 30 320 80T640 70T960 90T1200 50V160H0Z" fill="rgba(255,150,170,.22)" />
+          </svg>
+        </div>
+        <div class="px-ly px-band b" data-px=".6" data-d="28">
+          <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+            <path d="M0 70Q200 20 400 60T800 50T1200 70V120H0Z" fill="rgba(255,205,150,.2)" />
+          </svg>
+        </div>
+        <div class="px-ly px-far" data-px=".5" data-d="34">
+          <svg viewBox="0 0 1200 300" preserveAspectRatio="none">
+            <path d="M0 300V180Q150 90 330 160T650 130T950 150T1200 110V300Z" fill="#2c2a68" />
+          </svg>
+        </div>
+        <div class="px-ly px-campus" data-px=".38" data-d="46">
+          <svg viewBox="0 0 1200 200" preserveAspectRatio="none">
+            <g fill="#171f52">
+              <rect x="20" y="120" width="120" height="80" />
+              <rect x="150" y="90" width="90" height="110" />
+              <rect x="250" y="130" width="140" height="70" />
+              <rect x="420" y="100" width="80" height="100" />
+              <rect x="760" y="110" width="110" height="90" />
+              <rect x="880" y="80" width="70" height="120" />
+              <rect x="960" y="125" width="150" height="75" />
+              <rect x="1120" y="105" width="80" height="95" />
+            </g>
+          </svg>
+        </div>
+        <div class="px-ly px-tower" data-px=".34" data-d="56">
+          <svg viewBox="0 0 120 400" preserveAspectRatio="xMidYMax meet">
+            <g fill="#0d1440">
+              <rect x="38" y="120" width="44" height="280" />
+              <path d="M30 120L60 18L90 120Z" />
+              <rect x="57" y="0" width="6" height="30" />
+              <rect x="18" y="300" width="84" height="100" />
+            </g>
+            <g class="px-win" fill="#ffd36b">
+              <rect x="46" y="150" width="6" height="10" />
+              <rect x="68" y="150" width="6" height="10" />
+              <rect x="46" y="190" width="6" height="10" />
+              <rect x="68" y="190" width="6" height="10" />
+              <rect x="46" y="230" width="6" height="10" />
+              <rect x="68" y="230" width="6" height="10" />
+              <rect x="30" y="320" width="8" height="12" />
+              <rect x="56" y="320" width="8" height="12" />
+              <rect x="82" y="320" width="8" height="12" />
+            </g>
+            <circle cx="60" cy="12" r="4" fill="#ff5d73" class="px-beacon" />
+          </svg>
+        </div>
+        <div class="px-ly px-sea" data-px=".2" data-d="70">
+          <div class="px-glint"></div>
+          <svg class="px-waves" viewBox="0 0 1200 40" preserveAspectRatio="none">
+            <path d="M0 20Q75 0 150 20T300 20T450 20T600 20T750 20T900 20T1050 20T1200 20V40H0Z" fill="#3a2f78" />
+          </svg>
+          <svg class="px-waves w2" viewBox="0 0 1200 40" preserveAspectRatio="none">
+            <path d="M0 20Q75 40 150 20T300 20T450 20T600 20T750 20T900 20T1050 20T1200 20V40H0Z" fill="#ff9a8a" />
+          </svg>
+          <svg class="px-boat" viewBox="0 0 80 50">
+            <path d="M4 34h72l-10 12H14z" fill="#0b1030" />
+            <path d="M40 4v30M40 6l24 22H40z" stroke="#0b1030" stroke-width="2" fill="#0b1030" />
+          </svg>
+        </div>
+        <div class="px-ly px-mist" data-px=".14" data-d="90"></div>
+        <div class="px-ly px-flies" id="px-flies" data-px="-.25" data-d="130">
+          <i style="left:12%;top:68%;animation-delay:0s"></i>
+          <i style="left:24%;top:54%;animation-delay:-1.4s"></i>
+          <i style="left:36%;top:72%;animation-delay:-2.8s"></i>
+          <i style="left:48%;top:62%;animation-delay:-0.9s"></i>
+          <i style="left:58%;top:48%;animation-delay:-3.6s"></i>
+          <i style="left:69%;top:66%;animation-delay:-2.1s"></i>
+          <i style="left:81%;top:56%;animation-delay:-4.3s"></i>
+          <i style="left:89%;top:74%;animation-delay:-1.7s"></i>
+          <i style="left:18%;top:42%;animation-delay:-5.1s"></i>
+          <i style="left:75%;top:38%;animation-delay:-3.2s"></i>
+        </div>
+        <div class="px-ly px-fg" data-px="-.16" data-d="150">
+          <svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice">
+            <g fill="#050a1c">
+              <path d="M0 500V440Q150 410 300 450T600 440T900 455T1200 430V500Z" />
+              <rect x="96" y="120" width="10" height="340" />
+              <rect x="1060" y="70" width="12" height="390" />
+              <path d="M0 460l10-60 10 60zM30 462l8-90 10 90zM1130 462l9-80 9 80zM1170 458l8-60 9 60z" />
+            </g>
+            <g fill="#08142e">
+              <ellipse cx="100" cy="100" rx="96" ry="40" />
+              <ellipse cx="44" cy="165" rx="62" ry="24" />
+              <ellipse cx="158" cy="170" rx="66" ry="24" />
+              <ellipse cx="1066" cy="52" rx="108" ry="44" />
+              <ellipse cx="1000" cy="122" rx="68" ry="26" />
+              <ellipse cx="1125" cy="130" rx="74" ry="28" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="px-hero-copy">
+        <small class="px-eyebrow">UMSKAL LABUAN CIRCULAR CAMPUS MARKETPLACE</small>
+        <h1 aria-label="KALoop">
+          <span class="px-ch">K</span><span class="px-ch">A</span><span class="px-ch g">L</span><span class="px-ch g">o</span><span class="px-ch g">o</span><span class="px-ch g">p</span>
+        </h1>
+        <p class="px-sub">
+          Give campus gear a second life. Buy, sell and loop pre loved essentials from Menara UMSKAL to the Sungai Pagar coast.
+        </p>
+        <div class="px-cta">
+          <a class="px-go" href="#marketplace">Explore Marketplace</a>
+          <a class="px-go ghost" href="#px-hs">See EcoLocker Hubs</a>
+        </div>
+        <div class="px-chips">
+          <span><b>2,640 kg</b> CO₂e saved</span>
+          <span><b>984</b> items rehomed</span>
+          <span><b>46</b> verified sellers</span>
+        </div>
+      </div>
+
+      <a href="#hero" class="px-cue" aria-label="Scroll down">SCROLL</a>
+    </section>
+
     <!-- =====================================================================
          3. HERO SECTION & MULTI-LAYER UMSKAL COASTAL PARALLAX STAGE
          ===================================================================== -->
@@ -403,9 +529,66 @@
         </div>
       </div>
 
-      <a href="#ai-recommender" class="hero-scroll-cue" aria-label="Scroll down to AI Kit Finder">
-        <span>Explore UMSKAL Ecosystem</span>
+      <a href="#px-story-sec" class="hero-scroll-cue" aria-label="Scroll down to Campus Circular Story">
+        <span>Scroll Through UMSKAL Story</span>
       </a>
+    </section>
+
+    <!-- =====================================================================
+         3A-1. PARALLAX STORY, 3D DEPTH FINDS & PINNED ECOLOCKER HUBS
+         ===================================================================== -->
+    <section class="px-story" id="px-story-sec" aria-label="Campus Circular Economy Story">
+      <p id="px-st">
+        Every semester, <span class="g">books</span>, gadgets and hostel gear get thrown away. We <span class="g">loop them back</span> between students, inside campus, with zero shipping cost.
+      </p>
+    </section>
+
+    <section class="px-depth" id="px-depth" aria-label="Examples of items on KALoop">
+      <h2 data-px=".15">Pre Loved<br />Finds</h2>
+      <a href="#marketplace" class="px-fc px-fc-1" data-cat-jump="fci" data-px=".5" data-d="40">
+        <i>📚</i><span>HC13 Textbooks</span><small><em>RM 18</em></small>
+      </a>
+      <a href="#marketplace" class="px-fc px-fc-2" data-cat-jump="fci" data-px="-.2" data-d="90">
+        <i>💻</i><span>Laptop Stand</span><small><em>RM 25</em></small>
+      </a>
+      <a href="#marketplace" class="px-fc px-fc-3" data-cat-jump="fkal" data-px="-.4" data-d="120">
+        <i>🧥</i><span>FKAL Blazer</span><small><em>RM 40</em></small>
+      </a>
+      <a href="#marketplace" class="px-fc px-fc-4" data-cat-jump="coastal" data-px=".35" data-d="50">
+        <i>🌊</i><span>Sungai Pagar Tote</span><small><em>RM 15</em></small>
+      </a>
+      <a href="#marketplace" class="px-fc px-fc-5" data-cat-jump="dorm" data-px=".1" data-d="70">
+        <i>🛏️</i><span>Hostel Fan</span><small><em>RM 22</em></small>
+      </a>
+    </section>
+
+    <section class="px-hs" id="px-hs" aria-label="Five UMSKAL EcoLocker hubs">
+      <div class="px-pin">
+        <h3>FIVE UMSKAL ECOLOCKER HUBS, SCROLL TO EXPLORE</h3>
+        <div class="px-track" id="px-track">
+          <div class="px-hub" data-n="1" style="background:linear-gradient(150deg,#1e5aa8,#0f294a)">
+            <h4>Menara UMSKAL</h4>
+            <p>Main lobby locker hub. Pick up between lectures in 30 minutes.</p>
+          </div>
+          <div class="px-hub" data-n="2" style="background:linear-gradient(150deg,#0e9f7e,#064e3b)">
+            <h4>Perpustakaan UMSKAL</h4>
+            <p>Library foyer exchange hub. Swap FCI and FKAL academic books.</p>
+          </div>
+          <div class="px-hub" data-n="3" style="background:linear-gradient(150deg,#d97706,#7c2d12)">
+            <h4>Dewan Utama</h4>
+            <p>Podium and central atrium hub for presentation and studio gear.</p>
+          </div>
+          <div class="px-hub" data-n="4" style="background:linear-gradient(150deg,#7c3aed,#312e81)">
+            <h4>KK Alpha and Beta</h4>
+            <p>Residential college hub for SIRIM appliances and room essentials.</p>
+          </div>
+          <div class="px-hub" data-n="5" style="background:linear-gradient(150deg,#db2777,#831843)">
+            <h4>KK Mutiara</h4>
+            <p>Anjung Siswa residential hub. Zero emission daily student pickup.</p>
+            <a class="px-go" href="#marketplace">Browse Marketplace</a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- =====================================================================
@@ -440,23 +623,23 @@
          3B. PARALLAX WINDOW #1: MENARA UMSKAL TO PANTAI SUNGAI PAGAR
          ===================================================================== -->
     <section class="parallax-window parallax-kinabalu-banner" aria-label="UMSKAL Campus Parallax Panorama">
-      <div class="pw-layer pw-kinabalu-peaks" data-parallax-speed="0.34" aria-hidden="true">
+      <div class="pw-layer pw-kinabalu-peaks" data-px="0.28" data-d="32" data-parallax-speed="0.34" aria-hidden="true">
         <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
           <path
             d="M0,260 L220,210 L420,225 L620,175 L690,175 L690,52 L730,24 L770,52 L770,175 L860,155 L1080,195 L1290,170 L1440,210 L1440,320 L0,320 Z"
-            fill="rgba(255,255,255,0.09)"
+            fill="rgba(255,255,255,0.11)"
           />
         </svg>
       </div>
-      <div class="pw-layer pw-canopy-hills" data-parallax-speed="0.18" aria-hidden="true">
+      <div class="pw-layer pw-canopy-hills" data-px="-0.16" data-d="60" data-parallax-speed="0.18" aria-hidden="true">
         <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
           <path
             d="M0,230 Q360,150 720,220 T1440,185 L1440,320 L0,320 Z"
-            fill="rgba(16, 185, 129, 0.22)"
+            fill="rgba(16, 185, 129, 0.25)"
           />
         </svg>
       </div>
-      <div class="container pw-content" data-parallax-speed="-0.08">
+      <div class="container pw-content" data-px="-0.08" data-parallax-speed="-0.08">
         <span class="pw-kicker">Jalan Sungai Pagar, 87000 W.P. Labuan</span>
         <h2>Keeping Books, Tech and Hostel Gear Circulating Inside UMSKAL</h2>
         <div class="pw-pill-row">
@@ -680,23 +863,23 @@
          5B. PARALLAX WINDOW #2: PANTAI SUNGAI PAGAR & SOUTH CHINA SEA
          ===================================================================== -->
     <section class="parallax-window parallax-ocean-banner" aria-label="Pantai Sungai Pagar Coastal Conservation Window">
-      <div class="pw-layer pw-ocean-waves-back" data-parallax-speed="0.32" aria-hidden="true">
+      <div class="pw-layer pw-ocean-waves-back" data-px="0.28" data-d="36" data-parallax-speed="0.32" aria-hidden="true">
         <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
           <path
             d="M0,165 C320,245 580,95 920,175 C1160,230 1320,145 1440,170 L1440,320 L0,320 Z"
-            fill="rgba(56, 189, 248, 0.16)"
+            fill="rgba(56, 189, 248, 0.2)"
           />
         </svg>
       </div>
-      <div class="pw-layer pw-ocean-waves-front" data-parallax-speed="-0.14" aria-hidden="true">
+      <div class="pw-layer pw-ocean-waves-front" data-px="-0.18" data-d="68" data-parallax-speed="-0.14" aria-hidden="true">
         <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
           <path
             d="M0,225 C280,170 640,265 980,205 C1210,165 1350,220 1440,195 L1440,320 L0,320 Z"
-            fill="rgba(45, 212, 191, 0.2)"
+            fill="rgba(45, 212, 191, 0.26)"
           />
         </svg>
       </div>
-      <div class="container pw-content" data-parallax-speed="-0.07">
+      <div class="container pw-content" data-px="-0.08" data-parallax-speed="-0.07">
         <span class="pw-kicker">Pantai Sungai Pagar, South China Sea Shoreline</span>
         <h2>Turning UMSKAL Beach Clean Ups Into Functional Campus Gear</h2>
         <div class="pw-pill-row">
@@ -933,6 +1116,56 @@
             </details>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8B. ILLUSTRATED GOLDEN DAWN PARALLAX SCENE OVER MENARA & LABUAN SEA
+         ===================================================================== -->
+    <section class="px-scene" id="px-dawn-scene" aria-label="Golden Dawn Over Menara UMSKAL and Labuan Coast">
+      <div class="px-ly px-sun" data-px=".42" data-d="18"></div>
+      <div class="px-ly px-cl" data-px=".32" data-d="28">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path d="M0 95Q160 25 340 78T700 68T1040 82T1200 55V120H0Z" fill="rgba(255,255,255,.45)" />
+        </svg>
+      </div>
+      <div class="px-ly px-cl b" data-px=".24" data-d="40">
+        <svg viewBox="0 0 1200 100" preserveAspectRatio="none">
+          <path d="M0 78Q220 18 460 66T900 54T1200 72V100H0Z" fill="rgba(255,245,220,.38)" />
+        </svg>
+      </div>
+      <div class="px-ly px-hills" data-px=".18" data-d="48">
+        <svg viewBox="0 0 1200 280" preserveAspectRatio="none">
+          <path d="M0 280V170Q180 78 390 154T780 126T1200 148V280Z" fill="#0f5156" />
+        </svg>
+      </div>
+      <div class="px-ly px-dawn-tower" data-px=".12" data-d="60">
+        <svg viewBox="0 0 120 400" preserveAspectRatio="xMidYMax meet">
+          <g fill="#0c3652">
+            <rect x="38" y="120" width="44" height="280" />
+            <path d="M30 120L60 18L90 120Z" />
+            <rect x="57" y="0" width="6" height="30" />
+            <rect x="18" y="300" width="84" height="100" />
+          </g>
+        </svg>
+      </div>
+      <div class="px-ly px-dawn-sea" data-px=".06" data-d="75">
+        <svg class="px-waves" viewBox="0 0 1200 40" preserveAspectRatio="none">
+          <path d="M0 20Q75 0 150 20T300 20T450 20T600 20T750 20T900 20T1050 20T1200 20V40H0Z" fill="#2aa7c9" />
+        </svg>
+        <svg class="px-waves w2" viewBox="0 0 1200 40" preserveAspectRatio="none">
+          <path d="M0 20Q75 40 150 20T300 20T450 20T600 20T750 20T900 20T1050 20T1200 20V40H0Z" fill="#ffe08a" />
+        </svg>
+      </div>
+      <div class="px-ly px-dawn-fg" data-px="-.18" data-d="130">
+        <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice">
+          <path d="M0 420V350Q220 310 460 365T920 355T1200 330V420Z" fill="#071e34" />
+        </svg>
+      </div>
+      <div class="px-title" data-px="-.1">
+        <small>BUILT AT UMSKAL FOR W.P. LABUAN</small>
+        <h2>Circular <b>By Design</b></h2>
+        <p>Every textbook, blazer, gadget and coastal craft stays in motion across our island campus.</p>
       </div>
     </section>
 
@@ -1556,14 +1789,15 @@
     </button>
   </div>
 
-  <!-- Live Scroll UMSKAL Biome Chapter Navigator HUD (8 Section Worlds) -->
+  <!-- Live Scroll UMSKAL Biome Chapter Navigator HUD (9 Section Worlds) -->
   <nav class="biome-hud" id="biome-hud" aria-label="Scroll UMSKAL Biome Chapters">
     <div class="biome-hud-info">
-      <span class="biome-hud-step" id="biome-hud-step">01 / 08</span>
-      <span class="biome-hud-title" id="biome-hud-title">Menara UMSKAL Sunrise</span>
+      <span class="biome-hud-step" id="biome-hud-step">01 / 09</span>
+      <span class="biome-hud-title" id="biome-hud-title">Labuan Twilight Coast</span>
     </div>
     <div class="biome-hud-dots" id="biome-hud-dots">
-      <button type="button" class="biome-dot active" data-target="#hero" aria-label="Jump to Menara UMSKAL Sunrise"></button>
+      <button type="button" class="biome-dot active" data-target="#px-hero" aria-label="Jump to Labuan Twilight Coast"></button>
+      <button type="button" class="biome-dot" data-target="#px-hs" aria-label="Jump to EcoLocker Hubs"></button>
       <button type="button" class="biome-dot" data-target="#ai-recommender" aria-label="Jump to FCI Neural Aurora"></button>
       <button type="button" class="biome-dot" data-target="#marketplace" aria-label="Jump to UMSKAL Green Canopy"></button>
       <button type="button" class="biome-dot" data-target="#sdg-impact" aria-label="Jump to Sungai Pagar Sea"></button>
@@ -1577,7 +1811,17 @@
   <!-- Toast Notification Region -->
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
+  <!-- GSAP + ScrollTrigger + Lenis Smooth Scroll + Motion Springs (with built-in fallback) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+  <script>
+    window.PX_PRO = !!(window.gsap && window.ScrollTrigger && window.Lenis && window.Motion);
+    if (window.PX_PRO) document.documentElement.classList.add('px-pro');
+  </script>
+
   <!-- Main Application Script (versioned so Android & iOS browsers never serve stale cached JS) -->
-  <script src="main.js?v=20261201-parallax8"></script>
+  <script src="main.js?v=20261201-kalooppx"></script>
 </body>
 </html>

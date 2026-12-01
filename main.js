@@ -303,7 +303,7 @@ const INITIAL_PRODUCTS = [
     description:
       'Curated Labuan IOFC offshore banking, corporate finance, and Shariah governance reference book with a 100% recycled summary pad for FKAL undergraduates.'
   },
-  {
+  { 
     id: 'umskal-13',
     title: 'Refurbished Keychron Wireless Mechanical Keyboard (Quiet Tactile)',
     category: 'fci',
@@ -581,7 +581,7 @@ const STORAGE_KEYS = {
   CART: 'kaloop_umskal_cart_v1',
   WISHLIST: 'kaloop_umskal_wishlist_v1',
   CUSTOM_ITEMS: 'kaloop_umskal_custom_items_v1',
-  THEME: 'kaloop_umskal_theme_v1',
+  THEME: 'kaloop_umskal_theme_twilight_v2',
   CAMPUS_STATS: 'kaloop_umskal_stats_v1',
   GEMINI_KEY: 'kaloop_umskal_gemini_session_key'
 };
@@ -620,7 +620,7 @@ function loadPersistedState() {
       state.campusStats = savedStats;
     }
 
-    const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || 'light';
+    const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || 'dark';
     applyTheme(savedTheme);
   } catch (err) {
     console.warn('State initialization fallback:', err);
@@ -2512,8 +2512,9 @@ function initParallaxAndRevealEngine() {
     }
 
     const prevSmooth = sharedScrollState.smoothY;
-    // Silky inertial lerp damping for 60/120fps camera glide
-    sharedScrollState.smoothY += (sharedScrollState.targetY - sharedScrollState.smoothY) * 0.16;
+    // When Lenis smooth scroll is active (PX_PRO), follow targetY directly to avoid double-damping
+    const yLerp = window.PX_PRO ? 0.45 : 0.16;
+    sharedScrollState.smoothY += (sharedScrollState.targetY - sharedScrollState.smoothY) * yLerp;
     sharedScrollState.smoothMouseX += (sharedScrollState.mouseX - sharedScrollState.smoothMouseX) * 0.1;
     sharedScrollState.smoothMouseY += (sharedScrollState.mouseY - sharedScrollState.smoothMouseY) * 0.1;
 
@@ -2773,32 +2774,62 @@ function initScrollMorphingBackground() {
 
   const BIOME_CHAPTERS = [
     {
-      selector: '#hero',
-      title: 'Menara UMSKAL Sunrise',
+      selector: '#px-hero',
+      title: 'Labuan Twilight Coast',
       scene: 'sunrise',
-      mode: 'pollen',
-      gridAlpha: 0.72,
-      horizons: [1.0, 0.28, 0.0],
+      mode: 'fireflies',
+      gridAlpha: 0.65,
+      horizons: [1.0, 0.3, 0.15],
       light: {
         sky1: [206, 232, 255],
         sky2: [232, 252, 243],
         sky3: [254, 240, 195],
-        ribbon1: [16, 185, 129, 0.25],
-        ribbon2: [245, 158, 11, 0.25],
+        ribbon1: [245, 158, 11, 0.25],
+        ribbon2: [16, 185, 129, 0.24],
         accent: [245, 158, 11],
         accent2: [16, 185, 129],
         horizon: [15, 41, 74, 0.12],
         particle: [217, 119, 6]
       },
       dark: {
-        sky1: [6, 18, 38],
-        sky2: [12, 38, 68],
-        sky3: [20, 48, 52],
-        ribbon1: [16, 185, 129, 0.24],
-        ribbon2: [245, 158, 11, 0.2],
-        accent: [251, 191, 36],
-        accent2: [52, 211, 153],
-        horizon: [56, 189, 248, 0.14],
+        sky1: [11, 16, 48],
+        sky2: [42, 27, 94],
+        sky3: [112, 42, 92],
+        ribbon1: [255, 154, 86, 0.28],
+        ribbon2: [255, 208, 138, 0.22],
+        accent: [255, 208, 138],
+        accent2: [255, 154, 86],
+        horizon: [255, 185, 120, 0.15],
+        particle: [255, 226, 122]
+      }
+    },
+    {
+      selector: '#px-hs',
+      title: 'UMSKAL EcoLocker Hubs',
+      scene: 'starlit',
+      mode: 'pollen',
+      gridAlpha: 0.78,
+      horizons: [0.68, 0.42, 0.22],
+      light: {
+        sky1: [214, 230, 255],
+        sky2: [234, 244, 255],
+        sky3: [254, 243, 199],
+        ribbon1: [59, 130, 246, 0.24],
+        ribbon2: [245, 158, 11, 0.22],
+        accent: [59, 130, 246],
+        accent2: [245, 158, 11],
+        horizon: [15, 41, 74, 0.12],
+        particle: [217, 119, 6]
+      },
+      dark: {
+        sky1: [9, 19, 44],
+        sky2: [18, 36, 76],
+        sky3: [12, 48, 68],
+        ribbon1: [245, 192, 74, 0.24],
+        ribbon2: [56, 189, 248, 0.22],
+        accent: [245, 192, 74],
+        accent2: [56, 189, 248],
+        horizon: [245, 192, 74, 0.14],
         particle: [251, 191, 36]
       }
     },
@@ -4394,6 +4425,370 @@ function initMobileSupport() {
   window.addEventListener('resize', syncBodyScrollLock, { passive: true });
 }
 
+/* ============================================================================
+   MODULE 15: KALOOP CINEMATIC PARALLAX SHOWCASE (LENIS + GSAP + MOTION + FALLBACK)
+   - Drives #px-hero 11-layer Twilight Over Labuan scene, .px-story word-by-word
+     illumination, .px-depth 3D floating finds, #px-hs sticky horizontal-scroll
+     EcoLocker hubs, and #px-dawn-scene Golden Dawn coast
+   - Uses GSAP ScrollTrigger + Lenis smooth scroll + Motion springs when loaded,
+     with automatic built-in 60fps requestAnimationFrame fallback when offline
+   - Respects #toggle-parallax-btn, modal scroll lock, and native <select> safety
+   ============================================================================ */
+function initCinematicParallaxShowcase() {
+  const root = document.documentElement;
+  const reduceMotion = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+  const storyEl = document.getElementById('px-st');
+  const trackEl = document.getElementById('px-track');
+  const hsEl = document.getElementById('px-hs');
+
+  // 1. Split story paragraph into word spans (.px-w, with .g for gold highlight words)
+  let storyWords = [];
+  if (storyEl) {
+    const out = [];
+    Array.from(storyEl.childNodes).forEach((node) => {
+      const isGold = node.nodeType === 1 && node.classList?.contains('g');
+      const tokens = (node.textContent || '').match(/\S+/g) || [];
+      tokens.forEach((word) => {
+        out.push(`<span class="px-w${isGold ? ' g' : ''}">${word}</span>`);
+      });
+    });
+    storyEl.innerHTML = out.join(' ');
+    storyWords = Array.from(storyEl.querySelectorAll('.px-w'));
+  }
+
+  // 2. Interactive 3D perspective tilt on .px-fc floating depth cards (desktop fine pointer)
+  document.querySelectorAll('.px-fc').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch' || root.getAttribute('data-parallax') === 'off') return;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / Math.max(1, r.width) - 0.5;
+      const y = (e.clientY - r.top) / Math.max(1, r.height) - 0.5;
+      card.style.transform = `perspective(520px) rotateY(${(x * 22).toFixed(1)}deg) rotateX(${(-y * 22).toFixed(1)}deg) scale(1.06)`;
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+    });
+  });
+
+  const pxLayers = Array.from(document.querySelectorAll('[data-px]'));
+
+  // 3A. PRO ENGINE: GSAP + ScrollTrigger + Lenis Smooth Scroll + Motion Springs
+  if (window.PX_PRO && window.gsap && window.ScrollTrigger && window.Lenis) {
+    const gsap = window.gsap;
+    const ScrollTrigger = window.ScrollTrigger;
+    const M = window.Motion;
+
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
+    let lenis = null;
+    if (!reduceMotion) {
+      lenis = new window.Lenis({
+        duration: 1.2,
+        smoothWheel: true,
+        wheelMultiplier: 0.96,
+        touchMultiplier: 1.35,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        prevent: (node) =>
+          Boolean(
+            node?.closest?.(
+              '[role="dialog"],[data-lenis-prevent],[id*="modal"],[id*="drawer"],[id*="chat"],textarea,select'
+            )
+          )
+      });
+
+      lenis.on('scroll', (e) => {
+        if (typeof e?.scroll === 'number') {
+          sharedScrollState.targetY = e.scroll;
+        }
+        ScrollTrigger.update();
+      });
+
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+
+      // Smooth anchor jumps via Lenis
+      document.addEventListener('click', (e) => {
+        const anchor = e.target.closest?.('a[href^="#"]');
+        if (!anchor) return;
+        const href = anchor.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
+        if (target && root.getAttribute('data-parallax') !== 'off') {
+          e.preventDefault();
+          lenis.scrollTo(target, { offset: href === '#px-hero' ? 0 : -64, duration: 1.45 });
+        }
+      });
+
+      // Also support biome HUD dot clicks via Lenis when active
+      document.querySelectorAll('.biome-dot').forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const sel = dot.getAttribute('data-target');
+          const target = sel ? document.querySelector(sel) : null;
+          if (target && lenis && root.getAttribute('data-parallax') !== 'off') {
+            lenis.scrollTo(target, { offset: sel === '#px-hero' ? 0 : -64, duration: 1.45 });
+          }
+        });
+      });
+    }
+
+    // Pause/resume Lenis cleanly when modals open or Parallax Motion is toggled
+    const syncLenisState = () => {
+      if (!lenis) return;
+      const paused =
+        root.getAttribute('data-parallax') === 'off' ||
+        document.body.classList.contains('modal-open');
+      if (paused) lenis.stop();
+      else lenis.start();
+    };
+    new MutationObserver(syncLenisState).observe(root, {
+      attributes: true,
+      attributeFilter: ['data-parallax']
+    });
+    new MutationObserver(syncLenisState).observe(document.body, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
+
+    // Multi-layer [data-px] parallax scrubbed via ScrollTrigger + smooth pointer drift
+    let mx = 0;
+    let my = 0;
+    let tmx = 0;
+    let tmy = 0;
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        if (e.pointerType === 'touch') return;
+        tmx = e.clientX / Math.max(1, window.innerWidth) - 0.5;
+        tmy = e.clientY / Math.max(1, window.innerHeight) - 0.5;
+      },
+      { passive: true }
+    );
+
+    const pxItems = pxLayers.map((el) => {
+      const par = el.parentElement;
+      const isHeroStage = par?.classList.contains('px-hero-stage');
+      const item = {
+        el,
+        s: parseFloat(el.dataset.px || '0'),
+        d: parseFloat(el.dataset.d || '0'),
+        par,
+        isHeroStage,
+        x: 0,
+        y: 0,
+        from: 0,
+        to: 0,
+        st: null
+      };
+      item.st = ScrollTrigger.create({
+        trigger: isHeroStage ? '#px-hero' : par,
+        start: isHeroStage ? 'top top' : 'top bottom',
+        end: 'bottom top',
+        invalidateOnRefresh: true,
+        onRefresh: () => {
+          const H = par ? par.offsetHeight : window.innerHeight;
+          item.from = isHeroStage ? 0 : (-item.s * (window.innerHeight + H)) / 2;
+          item.to = isHeroStage ? item.s * H : (item.s * (window.innerHeight + H)) / 2;
+        }
+      });
+      return item;
+    });
+
+    gsap.ticker.add(() => {
+      const pxOff = root.getAttribute('data-parallax') === 'off';
+      mx += (tmx - mx) * 0.06;
+      my += (tmy - my) * 0.06;
+      for (let i = 0; i < pxItems.length; i++) {
+        const it = pxItems[i];
+        let ty = pxOff ? 0 : it.from + (it.to - it.from) * it.st.progress;
+        const tx = pxOff || reduceMotion ? 0 : -mx * it.d;
+        if (!pxOff && !reduceMotion) ty -= my * it.d * 0.4;
+        it.x += (tx - it.x) * 0.14;
+        it.y += (ty - it.y) * 0.14;
+        it.el.style.translate = `${it.x.toFixed(2)}px ${it.y.toFixed(2)}px`;
+      }
+    });
+
+    // Hero split-character spring entrance & scroll-scrubbed exit
+    if (!reduceMotion) {
+      gsap.fromTo(
+        '.px-hero .px-ch',
+        { y: 130, rotate: 10, opacity: 0 },
+        { y: 0, rotate: 0, opacity: 1, duration: 1.25, ease: 'back.out(2.2)', stagger: 0.08, delay: 0.15 }
+      );
+      gsap.fromTo(
+        '.px-hero .px-eyebrow, .px-hero .px-sub, .px-hero .px-cta a, .px-hero .px-chips span, .px-hero .px-cue',
+        { y: 36, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.85, ease: 'back.out(1.7)', stagger: 0.08, delay: 0.62, clearProps: 'transform' }
+      );
+      gsap.to('.px-hero-copy', {
+        y: -145,
+        opacity: 0,
+        ease: 'none',
+        scrollTrigger: { trigger: '#px-hero', start: 'top top', end: '72% top', scrub: true }
+      });
+    }
+
+    // Word-by-word scrubbed illumination in .px-story
+    if (storyWords.length && !reduceMotion) {
+      gsap.fromTo(
+        storyWords,
+        { opacity: 0.16, y: 14 },
+        {
+          opacity: 1,
+          y: 0,
+          ease: 'none',
+          stagger: 0.12,
+          scrollTrigger: { trigger: '.px-story', start: 'top 80%', end: 'bottom 55%', scrub: 0.75 }
+        }
+      );
+      const goldWords = storyEl.querySelectorAll('.px-w.g');
+      if (goldWords.length) {
+        gsap.fromTo(
+          goldWords,
+          { color: '#ffffff' },
+          {
+            color: '#f5c04a',
+            ease: 'none',
+            stagger: 0.45,
+            scrollTrigger: { trigger: '.px-story', start: 'top 64%', end: 'bottom 50%', scrub: 0.75 }
+          }
+        );
+      }
+    }
+
+    // Sticky pinned horizontal-scroll EcoLocker Hubs (#px-hs)
+    if (trackEl && hsEl && !reduceMotion) {
+      gsap.to(trackEl, {
+        x: () => -Math.max(0, trackEl.scrollWidth - document.documentElement.clientWidth),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: hsEl,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.9,
+          invalidateOnRefresh: true
+        }
+      });
+      document.querySelectorAll('.px-hub').forEach((hub) => {
+        gsap.fromTo(
+          hub,
+          { rotate: 3.5, scale: 0.91 },
+          {
+            rotate: -1.8,
+            scale: 1,
+            ease: 'none',
+            scrollTrigger: { trigger: hsEl, start: 'top top', end: 'bottom bottom', scrub: 1.3 }
+          }
+        );
+      });
+    }
+
+    // Tactile Motion spring press feedback on buttons & hub/floating cards
+    if (M?.animate && !reduceMotion) {
+      document.addEventListener(
+        'pointerdown',
+        (e) => {
+          const btn = e.target.closest?.('.btn, .px-go');
+          if (btn && root.getAttribute('data-parallax') !== 'off') {
+            M.animate(btn, { scale: [0.9, 1.05, 1] }, { type: 'spring', bounce: 0.55, duration: 0.55 });
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    // Keep ScrollTrigger positions accurate when catalog filters or fonts load
+    ['product-grid', 'ai-recommendations-grid'].forEach((id) => {
+      const grid = document.getElementById(id);
+      if (grid) {
+        new MutationObserver(() => ScrollTrigger.refresh()).observe(grid, { childList: true });
+      }
+    });
+    window.addEventListener('load', () => ScrollTrigger.refresh());
+    return;
+  }
+
+  // 3B. BUILT-IN ZERO-DEPENDENCY 60FPS FALLBACK (when offline / CDN unavailable)
+  let tx = 0;
+  let ty = 0;
+  let mx = 0;
+  let my = 0;
+  let hpSmooth = 0;
+
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      if (e.pointerType === 'touch') return;
+      tx = e.clientX / Math.max(1, window.innerWidth) - 0.5;
+      ty = e.clientY / Math.max(1, window.innerHeight) - 0.5;
+    },
+    { passive: true }
+  );
+
+  function fallbackTick() {
+    const vh = window.innerHeight || 800;
+    const vw = document.documentElement.clientWidth || window.innerWidth;
+    const motionOn = root.getAttribute('data-parallax') !== 'off' && !reduceMotion;
+    mx += (tx - mx) * 0.08;
+    my += (ty - my) * 0.08;
+
+    for (let i = 0; i < pxLayers.length; i++) {
+      const el = pxLayers[i];
+      if (!motionOn) {
+        el.style.translate = '0px 0px';
+        continue;
+      }
+      const par = el.parentElement;
+      if (!par) continue;
+      const r = par.getBoundingClientRect();
+      if (r.bottom < -220 || r.top > vh + 220) continue;
+      const center = par.classList.contains('px-hero-stage')
+        ? (document.getElementById('px-hero')?.getBoundingClientRect().top || 0)
+        : r.top + r.height * 0.5 - vh * 0.5;
+      const s = parseFloat(el.dataset.px || '0');
+      const d = parseFloat(el.dataset.d || '0');
+      el._x = (el._x || 0) + (-mx * d - (el._x || 0)) * 0.14;
+      el._y = (el._y || 0) + (-center * s - my * d * 0.4 - (el._y || 0)) * 0.14;
+      el.style.translate = `${el._x.toFixed(2)}px ${el._y.toFixed(2)}px`;
+    }
+
+    if (storyEl && storyWords.length) {
+      const sr = storyEl.getBoundingClientRect();
+      const prog = (vh * 0.85 - sr.top) / Math.max(1, sr.height + vh * 0.35);
+      for (let j = 0; j < storyWords.length; j++) {
+        storyWords[j].classList.toggle('on', !motionOn || prog > j / storyWords.length);
+      }
+    }
+
+    if (hsEl && trackEl && motionOn) {
+      const hr = hsEl.getBoundingClientRect();
+      const hp = Math.min(1, Math.max(0, -hr.top / Math.max(1, hr.height - vh)));
+      hpSmooth += (hp - hpSmooth) * 0.12;
+      const maxShift = Math.max(0, trackEl.scrollWidth - vw);
+      trackEl.style.transform = `translateX(${(-hpSmooth * maxShift).toFixed(2)}px)`;
+    }
+
+    requestAnimationFrame(fallbackTick);
+  }
+  requestAnimationFrame(fallbackTick);
+
+  document.addEventListener(
+    'pointerdown',
+    (e) => {
+      const btn = e.target.closest?.('.btn, .px-go');
+      if (btn && root.getAttribute('data-parallax') !== 'off' && !reduceMotion) {
+        btn.classList.remove('px-pop');
+        void btn.offsetWidth;
+        btn.classList.add('px-pop');
+      }
+    },
+    { passive: true }
+  );
+}
+
 /* Bootstrap on DOMContentLoaded */
 document.addEventListener('DOMContentLoaded', () => {
   loadPersistedState();
@@ -4409,4 +4804,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initParallaxAndRevealEngine();
   initLiveStorefrontDynamics();
   initScrollMorphingBackground();
+  initCinematicParallaxShowcase();
 });

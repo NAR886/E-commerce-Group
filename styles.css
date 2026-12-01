@@ -5792,3 +5792,959 @@ html.canvas-biome-active .bg-aurora-ribbon {
     transform: none !important;
   }
 }
+
+
+/* ==========================================================================
+   18. KALOOP CINEMATIC ILLUSTRATED PARALLAX SHOWCASE & TWILIGHT GLASS THEME
+   - 11-layer Twilight Over Labuan hero (#px-hero) + Golden Dawn coast (#px-dawn-scene)
+   - Scroll-scrubbed word-by-word illumination (.px-story)
+   - 3D floating Pre-Loved Finds stage (.px-depth)
+   - Sticky pinned horizontal-scroll EcoLocker Hubs (#px-hs)
+   - Synced with Lenis smooth scroll + GSAP ScrollTrigger + Motion springs
+   ========================================================================== */
+
+:root {
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --glide: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Rich Twilight Glass Palette in Dark Mode (Matches kaloopecomm.netlify.app) */
+[data-theme='dark'] {
+  --bg-body: #0a1630;
+  --bg-surface: rgba(12, 28, 52, 0.8);
+  --bg-subtle: rgba(255, 255, 255, 0.08);
+  --bg-elevated: rgba(16, 36, 66, 0.92);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.86);
+  --text-muted: rgba(255, 255, 255, 0.66);
+  --border-color: rgba(255, 255, 255, 0.2);
+  --border-strong: rgba(255, 255, 255, 0.34);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.46);
+}
+
+[data-theme='dark'] .site-header {
+  background: rgba(10, 22, 48, 0.62) !important;
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Translucent Twilight Tint Over Living Morphing Sky So Each Section Background Transitions Visibly */
+[data-theme='dark'] main > section.parallax-scene {
+  background: linear-gradient(rgba(10, 22, 48, 0.44), rgba(10, 22, 48, 0.52)) !important;
+}
+
+[data-theme='dark'] .section-title,
+[data-theme='dark'] main h2 {
+  color: #ffffff;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.38);
+}
+
+[data-theme='dark'] .btn-primary {
+  background: linear-gradient(120deg, #f5c04a, #ffe08a) !important;
+  color: #0f294a !important;
+  border: 0 !important;
+  font-weight: 800;
+}
+
+[data-theme='dark'] select option {
+  color: #0f294a;
+  background: #ffffff;
+}
+
+[data-theme='dark'] .site-footer {
+  background: rgba(5, 14, 30, 0.88) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Shared Parallax Layer & Scene Primitives */
+.px-hero,
+.px-scene,
+.px-story,
+.px-depth,
+.px-hs {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  color: #ffffff;
+  font-family: inherit;
+}
+
+[data-px] {
+  translate: var(--px-x, 0px) var(--px-y, 0px);
+}
+
+.px-ly {
+  position: absolute;
+  left: -6%;
+  width: 112%;
+  pointer-events: none;
+  backface-visibility: hidden;
+  will-change: translate;
+}
+
+.px-ly svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 18.1 Top 11-Layer Cinematic Hero: Twilight Over Labuan & Menara UMSKAL */
+.px-hero {
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: #0b1030;
+}
+
+.px-hero-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(
+    #0b1030 0%,
+    #2a1b5e 34%,
+    #b13d7c 58%,
+    #ff9a56 74%,
+    #ffd08a 82%,
+    #241a55 83%,
+    #0a1a3f 100%
+  );
+}
+
+.px-hero-stage::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46%;
+  background: linear-gradient(#2c2468, #0a1a3f);
+}
+
+.px-hero .px-ly {
+  z-index: 1;
+}
+
+.px-stars {
+  inset: 0;
+  top: 0;
+  height: 60%;
+  background-image:
+    radial-gradient(2px 2px at 12% 22%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 28% 12%, #fff, transparent),
+    radial-gradient(2px 2px at 46% 30%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 63% 10%, #fff, transparent),
+    radial-gradient(2px 2px at 78% 26%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 92% 14%, #fff, transparent),
+    radial-gradient(1px 1px at 35% 40%, #fff, transparent),
+    radial-gradient(1px 1px at 70% 42%, #fff, transparent);
+  background-size: 100% 100%;
+  animation: px-tw 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes px-tw {
+  to { opacity: 0.45; }
+}
+
+.px-orb {
+  top: 44%;
+  left: 50%;
+  width: min(30vw, 240px);
+  aspect-ratio: 1;
+  margin-left: calc(min(30vw, 240px) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3c4 0%, #ffc968 40%, rgba(255, 140, 80, 0) 70%);
+  box-shadow: 0 0 140px 70px rgba(255, 150, 90, 0.4);
+}
+
+.px-band {
+  height: 130px;
+}
+
+.px-band.a {
+  top: 30%;
+}
+
+.px-band.b {
+  top: 42%;
+  height: 100px;
+}
+
+.px-far {
+  bottom: 34%;
+  height: 30%;
+}
+
+.px-campus {
+  bottom: 33%;
+  height: 16%;
+}
+
+.px-tower {
+  bottom: 32%;
+  height: 46%;
+  left: 66%;
+  width: min(20vw, 150px);
+  margin-left: calc(min(20vw, 150px) / -2);
+}
+
+.px-win rect {
+  animation: px-flick 3s ease-in-out infinite alternate;
+}
+
+.px-win rect:nth-child(2n) {
+  animation-delay: -1.4s;
+}
+
+.px-win rect:nth-child(3n) {
+  animation-delay: -0.6s;
+}
+
+@keyframes px-flick {
+  0% { opacity: 0.35; }
+  100% { opacity: 1; }
+}
+
+.px-beacon {
+  animation: px-flick 1.2s steps(2) infinite;
+}
+
+.px-sea {
+  bottom: 0;
+  height: 34%;
+  background: linear-gradient(#35296f, #0a1a3f);
+}
+
+.px-glint {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(22vw, 180px);
+  height: 100%;
+  margin-left: calc(min(22vw, 180px) / -2);
+  background: repeating-linear-gradient(transparent 0 8px, rgba(255, 200, 120, 0.55) 8px 12px);
+  filter: blur(2px);
+  opacity: 0.7;
+  animation: px-gl 2.6s ease-in-out infinite alternate;
+  -webkit-mask-image: linear-gradient(#000, transparent);
+  mask-image: linear-gradient(#000, transparent);
+}
+
+@keyframes px-gl {
+  to {
+    opacity: 0.3;
+    transform: scaleX(0.8);
+  }
+}
+
+.px-waves {
+  position: absolute;
+  top: -30px;
+  left: 0;
+  width: 200%;
+  height: 36px;
+  animation: px-wv 11s linear infinite;
+}
+
+.px-waves.w2 {
+  top: -18px;
+  opacity: 0.55;
+  animation-duration: 16s;
+  animation-direction: reverse;
+}
+
+@keyframes px-wv {
+  to { transform: translateX(-50%); }
+}
+
+.px-boat {
+  position: absolute;
+  top: -20px;
+  left: 20%;
+  width: min(9vw, 64px) !important;
+  height: auto !important;
+  animation: px-sail 30s linear infinite alternate, px-bobb 3s ease-in-out infinite;
+}
+
+@keyframes px-sail {
+  to { left: 62%; }
+}
+
+@keyframes px-bobb {
+  50% {
+    translate: 0 4px;
+    rotate: 2deg;
+  }
+}
+
+.px-mist {
+  bottom: 22%;
+  height: 22%;
+  background: linear-gradient(transparent, rgba(255, 220, 200, 0.22), transparent);
+  filter: blur(10px);
+  animation: px-drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes px-drift {
+  to { margin-left: -6%; }
+}
+
+.px-flies {
+  top: 0;
+  height: 100%;
+  z-index: 3 !important;
+}
+
+.px-flies i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffe27a;
+  box-shadow: 0 0 10px 3px rgba(255, 226, 122, 0.8);
+  animation: px-fly 7s ease-in-out infinite alternate;
+}
+
+@keyframes px-fly {
+  0% { transform: translate(0, 0); opacity: 0.2; }
+  50% { opacity: 1; }
+  100% { transform: translate(30px, -40px); opacity: 0.3; }
+}
+
+.px-fg {
+  bottom: -2%;
+  height: 60%;
+  z-index: 4 !important;
+}
+
+.px-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 40%, rgba(6, 10, 32, 0.62), transparent 72%),
+    linear-gradient(transparent 70%, rgba(10, 22, 48, 0.82));
+}
+
+.px-hero-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 64px 20px 12vh;
+  will-change: transform, opacity;
+}
+
+.px-eyebrow {
+  font-weight: 800;
+  letter-spacing: 0.26em;
+  font-size: clamp(0.66rem, 1.4vw, 0.88rem);
+  color: #ffe08a;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+.px-hero h1 {
+  margin: 0.1em 0 0.08em;
+  font-family: var(--font-heading, inherit);
+  font-weight: 800;
+  font-size: clamp(3.8rem, 17vw, 11.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  color: #ffffff;
+  text-shadow: 0 8px 40px rgba(0, 0, 0, 0.65), 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.px-ch {
+  display: inline-block;
+}
+
+.px-ch.g {
+  background: linear-gradient(#fff2b8, #f5c04a 60%, #e08a1e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.55));
+}
+
+.px-sub {
+  margin: 0 auto;
+  max-width: 38ch;
+  font-weight: 600;
+  font-size: clamp(0.98rem, 2.1vw, 1.32rem);
+  line-height: 1.45;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+
+.px-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+.px-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: #0f294a;
+  text-decoration: none;
+  background: linear-gradient(120deg, #f5c04a, #ffe08a);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
+  transition: transform 0.42s var(--spring), box-shadow 0.32s var(--glide);
+}
+
+.px-go:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+.px-go.ghost {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.px-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.px-chips span {
+  padding: 7px 14px;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(10, 22, 48, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.px-chips b {
+  color: #ffe08a;
+}
+
+.px-cue {
+  position: absolute;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  translate: -50% 0;
+  z-index: 7;
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+  animation: px-cue-bob 1.6s ease-in-out infinite;
+}
+
+@keyframes px-cue-bob {
+  50% { transform: translateY(8px); }
+}
+
+/* 18.2 Scroll-Scrubbed Word-by-Word Lighting Story Section */
+.px-story {
+  padding: 16vh clamp(20px, 8vw, 120px);
+  background: linear-gradient(rgba(10, 22, 48, 0.78), rgba(11, 28, 56, 0.84));
+}
+
+.px-story p {
+  margin: 0 auto;
+  max-width: 18.5em;
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 5.2vw, 4.1rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.px-w {
+  display: inline-block;
+  opacity: 0.16;
+  transform: translateY(10px);
+  transition: opacity 0.42s var(--glide), color 0.42s, transform 0.55s var(--spring);
+}
+
+.px-w.on {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.px-w.g.on {
+  color: #f5c04a;
+}
+
+/* 18.3 3D Floating Pre-Loved Finds Depth Stage */
+.px-depth {
+  height: 112vh;
+  height: 112svh;
+  min-height: 540px;
+  background: linear-gradient(rgba(11, 28, 56, 0.84), rgba(11, 31, 58, 0.9));
+  overflow: hidden;
+}
+
+.px-depth h2 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  margin: 0;
+  font-size: clamp(2.6rem, 9.5vw, 7.6rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-align: center;
+  line-height: 0.98;
+  white-space: nowrap;
+  color: #ffffff;
+  text-shadow: 0 12px 44px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.px-fc {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: #ffffff;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 22px;
+  padding: 16px 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.32);
+  backface-visibility: hidden;
+  will-change: translate, transform;
+  transition: transform 0.3s var(--spring), border-color 0.25s ease;
+  z-index: 3;
+}
+
+.px-fc:hover {
+  border-color: #f5c04a;
+}
+
+.px-fc i {
+  display: inline-block;
+  font-style: normal;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  animation: px-bob 2.5s ease-in-out infinite;
+}
+
+.px-fc:nth-child(odd) i {
+  animation-delay: -1.2s;
+}
+
+@keyframes px-bob {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-9px) scale(1.05); }
+  65% { transform: translateY(0) scale(0.97, 1.03); }
+}
+
+.px-fc em {
+  font-style: normal;
+  color: #f5c04a;
+  font-family: var(--font-mono);
+}
+
+.px-fc-1 { left: 9%; top: 14%; }
+.px-fc-2 { right: 9%; top: 16%; }
+.px-fc-3 { left: 13%; top: 60%; }
+.px-fc-4 { right: 14%; top: 62%; }
+.px-fc-5 { left: 44%; top: 79%; }
+
+/* 18.4 Sticky Pinned Horizontal-Scroll EcoLocker Hubs */
+.px-hs {
+  height: 270vh;
+  background: linear-gradient(rgba(11, 31, 58, 0.9), rgba(10, 22, 48, 0.72));
+}
+
+.px-pin {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.px-pin h3 {
+  position: absolute;
+  top: 96px;
+  left: clamp(20px, 6vw, 90px);
+  right: 20px;
+  margin: 0;
+  font-size: clamp(0.84rem, 1.8vw, 1.12rem);
+  letter-spacing: 0.22em;
+  color: #f5c04a;
+  z-index: 3;
+}
+
+.px-track {
+  display: flex;
+  gap: 24px;
+  padding: 28px clamp(20px, 6vw, 90px) 0;
+  will-change: transform;
+}
+
+.px-hub {
+  flex: 0 0 min(78vw, 400px);
+  height: min(54vh, 390px);
+  border-radius: 30px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+  backface-visibility: hidden;
+}
+
+.px-hub::before {
+  content: attr(data-n);
+  position: absolute;
+  top: -10px;
+  right: 16px;
+  font-size: 8.5rem;
+  font-weight: 800;
+  opacity: 0.16;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.px-hub h4 {
+  margin: 0 0 6px;
+  font-size: 1.55rem;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.px-hub p {
+  margin: 0;
+  font-weight: 500;
+  opacity: 0.92;
+  color: #ffffff;
+}
+
+.px-hub .px-go {
+  align-self: flex-start;
+  margin-top: 14px;
+}
+
+/* 18.5 Golden Dawn Over Menara & Labuan Sea Multi-Layer Scene (#px-dawn-scene) */
+.px-scene {
+  height: 82vh;
+  height: 82svh;
+  min-height: 460px;
+  overflow: hidden;
+  background: linear-gradient(#ff9a6b 0%, #ffe0a3 55%, #7fe0f5 100%);
+}
+
+.px-sun {
+  top: 18%;
+  left: 50%;
+  width: min(32vw, 240px);
+  aspect-ratio: 1;
+  margin-left: calc(min(32vw, 240px) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6c8 0%, #ffd36b 45%, rgba(255, 170, 60, 0) 72%);
+  box-shadow: 0 0 110px 52px rgba(255, 200, 90, 0.45);
+}
+
+.px-cl {
+  top: 12%;
+  height: 90px;
+  opacity: 0.85;
+}
+
+.px-cl.b {
+  top: 28%;
+  height: 70px;
+  opacity: 0.65;
+}
+
+.px-hills {
+  bottom: 24%;
+  height: 36%;
+}
+
+.px-dawn-tower {
+  bottom: 23%;
+  height: 50%;
+  left: 50%;
+  width: min(22vw, 155px);
+  margin-left: calc(min(22vw, 155px) / -2);
+}
+
+.px-dawn-sea {
+  bottom: 0;
+  height: 32%;
+  background: linear-gradient(#2aa7c9, #0c4a6e);
+}
+
+.px-dawn-fg {
+  bottom: -3%;
+  height: 46%;
+}
+
+.px-title {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 0 20px;
+  z-index: 5;
+  pointer-events: none;
+  will-change: translate, opacity;
+}
+
+.px-title small {
+  letter-spacing: 0.32em;
+  font-weight: 800;
+  font-size: clamp(0.68rem, 1.5vw, 0.9rem);
+  color: #0f294a;
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.65);
+}
+
+.px-title h2 {
+  margin: 0.1em 0;
+  font-size: clamp(2.8rem, 10vw, 7.4rem);
+  line-height: 0.96;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  text-shadow: 0 10px 44px rgba(15, 41, 74, 0.62);
+}
+
+.px-title h2 b {
+  color: #ffe08a;
+}
+
+.px-title p {
+  margin: 0 auto;
+  max-width: 36ch;
+  font-weight: 600;
+  font-size: clamp(0.98rem, 2vw, 1.24rem);
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(15, 41, 74, 0.78);
+}
+
+/* 18.6 Lenis / GSAP / Motion Pro Hooks & Tactile Bounce Fallback */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+html.px-pro .px-w {
+  transition: none !important;
+}
+
+.px-pop {
+  animation: px-pop 0.48s var(--spring);
+}
+
+@keyframes px-pop {
+  0% { transform: scale(1); }
+  30% { transform: scale(0.91, 0.95); }
+  65% { transform: scale(1.06, 1.03); }
+  100% { transform: scale(1); }
+}
+
+.px-bounce-in {
+  animation: px-in 0.85s var(--spring) var(--pxd, 0ms) both;
+}
+
+@keyframes px-in {
+  0% { opacity: 0; transform: translateY(56px) scale(0.92); }
+  62% { opacity: 1; transform: translateY(-10px) scale(1.02); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* 18.7 Mobile & Compact Handset Tuning (100% Android & iPhone Safe) */
+@media (max-width: 768px) {
+  .px-hero {
+    min-height: 520px;
+  }
+
+  .px-hero-copy {
+    padding: 56px 16px 14vh;
+  }
+
+  .px-tower {
+    left: 74%;
+    width: min(26vw, 120px);
+    margin-left: calc(min(26vw, 120px) / -2);
+  }
+
+  .px-orb {
+    width: min(40vw, 175px);
+    margin-left: calc(min(40vw, 175px) / -2);
+  }
+
+  .px-chips span {
+    font-size: 0.72rem;
+    padding: 6px 11px;
+  }
+
+  .px-story {
+    padding: 10vh 18px;
+  }
+
+  .px-story p {
+    font-size: clamp(1.55rem, 7.2vw, 2.4rem);
+  }
+
+  .px-depth {
+    height: 94vh;
+    height: 94svh;
+    min-height: 480px;
+  }
+
+  .px-depth h2 {
+    font-size: clamp(2.3rem, 12.5vw, 3.9rem);
+  }
+
+  .px-fc {
+    font-size: 0.72rem;
+    padding: 10px 12px;
+    border-radius: 16px;
+    max-width: 42vw;
+  }
+
+  .px-fc small {
+    display: block;
+  }
+
+  .px-fc-1 { left: 5%; top: 10%; }
+  .px-fc-2 { right: 5%; top: 13%; }
+  .px-fc-3 { left: 6%; top: 64%; }
+  .px-fc-4 { right: 6%; top: 66%; }
+  .px-fc-5 { left: 30%; top: 81%; }
+
+  .px-hs {
+    height: 205vh;
+  }
+
+  .px-pin h3 {
+    top: 76px;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+  }
+
+  .px-hub {
+    flex: 0 0 min(80vw, 320px);
+    height: min(46vh, 330px);
+    height: min(46svh, 330px);
+    padding: 20px;
+    border-radius: 24px;
+  }
+
+  .px-hub::before {
+    font-size: 5.8rem;
+  }
+
+  .px-scene {
+    height: 66vh;
+    height: 66svh;
+    min-height: 380px;
+  }
+}
+
+/* Graceful Static Mode When Parallax Toggle is OFF or Reduced Motion Enabled */
+[data-parallax='off'] .px-hero *,
+[data-parallax='off'] .px-scene *,
+[data-parallax='off'] .px-fc i {
+  animation: none !important;
+}
+
+[data-parallax='off'] [data-px] {
+  translate: 0px 0px !important;
+}
+
+[data-parallax='off'] .px-w {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+[data-parallax='off'] .px-hs {
+  height: auto;
+  padding: 56px 0;
+}
+
+[data-parallax='off'] .px-pin {
+  position: relative;
+  height: auto;
+  display: block;
+}
+
+[data-parallax='off'] .px-pin h3 {
+  position: static;
+  padding: 0 24px 20px;
+}
+
+[data-parallax='off'] .px-track {
+  transform: none !important;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .px-hero *,
+  .px-scene *,
+  .px-fc i,
+  .px-pop,
+  .px-bounce-in {
+    animation: none !important;
+  }
+
+  .px-w {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
