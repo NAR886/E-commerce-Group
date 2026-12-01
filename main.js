@@ -1735,7 +1735,12 @@ function openChatbotPanel() {
   const badge = document.getElementById('chatbot-unread-badge');
   if (panel) panel.classList.remove('hidden');
   if (badge) badge.textContent = 'ON';
-  document.getElementById('chatbot-input')?.focus();
+  // Avoid immediately popping open the mobile virtual keyboard before the user sees prompts
+  const isTouchOrMobile =
+    window.innerWidth <= 768 || window.matchMedia?.('(hover: none), (pointer: coarse)')?.matches;
+  if (!isTouchOrMobile) {
+    document.getElementById('chatbot-input')?.focus();
+  }
 }
 
 /* ============================================================================
@@ -1754,7 +1759,10 @@ function bindEventListeners() {
     mobileBtn.setAttribute('aria-expanded', String(Boolean(isOpen)));
   });
   primaryNav?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => primaryNav.classList.remove('mobile-open'));
+    link.addEventListener('click', () => {
+      primaryNav.classList.remove('mobile-open');
+      mobileBtn?.setAttribute('aria-expanded', 'false');
+    });
   });
 
   document.getElementById('pickup-hub-select')?.addEventListener('change', (e) => {
@@ -1813,6 +1821,7 @@ function bindEventListeners() {
       btn.classList.toggle('active', isSelected);
       btn.setAttribute('aria-selected', String(isSelected));
     });
+    tab.scrollIntoView?.({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     renderCatalog();
   });
 
@@ -2086,15 +2095,22 @@ function initParallaxAndRevealEngine() {
     if (!parallaxEnabled) return;
 
     const vh = window.innerHeight || 800;
+    const isMobile = window.innerWidth <= 768;
 
     for (const node of parallaxNodes) {
+      // Keep foreground content cards/banners unshifted on mobile so nothing clips near section edges
+      if (isMobile && (node.classList.contains('hero-card-stage') || node.classList.contains('pw-content'))) {
+        node.style.transform = '';
+        continue;
+      }
+
       const anchor = node.closest('.parallax-window, .parallax-scene') || node;
       const rect = anchor.getBoundingClientRect();
 
       if (rect.bottom < -160 || rect.top > vh + 160) continue;
 
-      const speed = parseFloat(node.dataset.parallaxSpeed || '0');
-      const mouseDepth = parseFloat(node.dataset.mouseDepth || '0');
+      const speed = parseFloat(node.dataset.parallaxSpeed || '0') * (isMobile ? 0.45 : 1);
+      const mouseDepth = isMobile ? 0 : parseFloat(node.dataset.mouseDepth || '0');
 
       const centerDelta = rect.top + rect.height * 0.5 - vh * 0.5;
       const scrollYOffset = Math.max(-92, Math.min(92, -centerDelta * speed));
@@ -2118,7 +2134,7 @@ function initParallaxAndRevealEngine() {
   window.addEventListener(
     'pointermove',
     (e) => {
-      if (!parallaxEnabled) return;
+      if (!parallaxEnabled || e.pointerType === 'touch') return;
       mouseNormX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
       mouseNormY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
       requestParallaxTick();
@@ -2186,6 +2202,7 @@ function initLiveStorefrontDynamics() {
   document.addEventListener(
     'pointermove',
     (e) => {
+      if (e.pointerType === 'touch') return;
       const card = e.target.closest?.('.product-card, .spotlight-card');
       if (!card) return;
       const rect = card.getBoundingClientRect();
@@ -2678,10 +2695,16 @@ function initDraggableChatbot() {
 
   const clamp = (v, min, max) => Math.min(Math.max(v, min), Math.max(min, max));
 
+  const getViewportSize = () => ({
+    vw: document.documentElement.clientWidth || window.innerWidth,
+    vh: document.documentElement.clientHeight || window.innerHeight
+  });
+
   /* Move the launcher (and the chat window attached to it) to x,y, kept on-screen. */
   function placeWidget(x, y) {
-    const nx = clamp(x, MARGIN, window.innerWidth - widget.offsetWidth - MARGIN);
-    const ny = clamp(y, MARGIN, window.innerHeight - widget.offsetHeight - MARGIN);
+    const { vw, vh } = getViewportSize();
+    const nx = clamp(x, MARGIN, vw - widget.offsetWidth - MARGIN);
+    const ny = clamp(y, MARGIN, vh - widget.offsetHeight - MARGIN);
     widget.style.left = nx + 'px';
     widget.style.top = ny + 'px';
     widget.style.right = 'auto';
@@ -2692,17 +2715,26 @@ function initDraggableChatbot() {
   /* Put the chat window above/below and left/right of the launcher, whichever fits. */
   function positionPanel() {
     if (panel.classList.contains('hidden')) return;
+    const { vw, vh } = getViewportSize();
+    // On mobile screens (<= 640px), CSS docks the panel as a responsive bottom sheet
+    if (vw <= 640) {
+      panel.style.left = '';
+      panel.style.top = '';
+      panel.style.right = '';
+      panel.style.bottom = '';
+      return;
+    }
     const r = widget.getBoundingClientRect();
     const pw = panel.offsetWidth;
     const ph = panel.offsetHeight;
     const spaceAbove = r.top;
-    const spaceBelow = window.innerHeight - r.bottom;
+    const spaceBelow = vh - r.bottom;
     const openAbove = spaceAbove >= ph + GAP + MARGIN || spaceAbove >= spaceBelow;
 
     let top = openAbove ? r.top - GAP - ph : r.bottom + GAP;
     let left = r.right - pw; // right edges aligned by default
-    left = clamp(left, MARGIN, window.innerWidth - pw - MARGIN);
-    top = clamp(top, MARGIN, window.innerHeight - ph - MARGIN);
+    left = clamp(left, MARGIN, vw - pw - MARGIN);
+    top = clamp(top, MARGIN, vh - ph - MARGIN);
 
     panel.style.left = left - r.left + 'px';
     panel.style.top = top - r.top + 'px';
@@ -2726,6 +2758,8 @@ function initDraggableChatbot() {
   /* ---- Pointer handlers (shared by launcher + chat header) ---- */
   function onPointerDown(e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
+    // On mobile screens (<= 640px) the chat panel is docked, so only drag the floating launcher
+    if (e.currentTarget === header && window.innerWidth <= 640) return;
     // Don't start a drag from the small header buttons (settings / reset / close)
     if (e.currentTarget === header && e.target.closest('button')) return;
     suppressClick = false;
@@ -2814,17 +2848,22 @@ function initDraggableChatbot() {
   new MutationObserver(positionPanel).observe(panel, { attributes: true, attributeFilter: ['class'] });
 
   window.addEventListener('resize', () => {
-    if (widget.style.left) {
+    const { vw } = getViewportSize();
+    if (vw <= 640) {
+      // Keep mobile launcher anchored cleanly to bottom-right safe area on resize
+      ['left', 'top', 'right', 'bottom'].forEach((p) => { widget.style[p] = ''; });
+    } else if (widget.style.left) {
       const r = widget.getBoundingClientRect();
       placeWidget(r.left, r.top);
     }
     positionPanel();
   });
 
-  /* ---- Restore saved position ---- */
+  /* ---- Restore saved position (desktop/tablet only so mobile stays safely anchored) ---- */
   try {
+    const { vw } = getViewportSize();
     const saved = JSON.parse(localStorage.getItem(POS_KEY) || 'null');
-    if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
+    if (vw > 640 && saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
       placeWidget(saved.x, saved.y);
     }
   } catch (err) { /* ignore corrupt value */ }
@@ -3197,50 +3236,116 @@ function initContactForm() {
 
 /* ============================================================================
    MODULE 15: MOBILE / TOUCH SUPPORT
-   - Pickup-hub dropdown inside checkout (the header one is hidden on small screens)
+   - 3-way Pickup Hub sync (header, mobile menu, and checkout modal)
    - "List an Item" link in the mobile menu
    - Closes the mobile menu on outside tap / Escape
-   - Flags touch devices so CSS can drop hover-only effects
+   - VisualViewport keyboard tracking so EcoBot & modals stay above mobile keyboards
+   - Body scroll lock while drawers, modals, or docked mobile chat are open
+   - Flags touch devices so CSS drops hover-only effects
    ============================================================================ */
 function initMobileSupport() {
   const root = document.documentElement;
-  const coarse = window.matchMedia?.('(hover: none), (pointer: coarse)')?.matches;
-  root.classList.toggle('is-touch', Boolean(coarse));
+  const syncTouchFlag = () => {
+    const coarse = window.matchMedia?.('(hover: none), (pointer: coarse)')?.matches;
+    root.classList.toggle('is-touch', Boolean(coarse));
+  };
+  syncTouchFlag();
 
-  // Checkout pickup hub select (kept in sync with the header select + app state)
-  const headerSelect = document.getElementById('pickup-hub-select');
-  const checkoutSelect = document.getElementById('checkout-hub-select');
-  if (headerSelect && checkoutSelect) {
-    checkoutSelect.innerHTML = headerSelect.innerHTML;
-    const syncFromState = () => { checkoutSelect.value = state.selectedHub; };
-    checkoutSelect.addEventListener('change', () => {
-      headerSelect.value = checkoutSelect.value;
-      headerSelect.dispatchEvent(new Event('change', { bubbles: true }));
-    });
-    const overlay = document.getElementById('checkout-modal-overlay');
-    if (overlay) {
-      new MutationObserver(syncFromState).observe(overlay, { attributes: true, attributeFilter: ['class'] });
-    }
-    syncFromState();
-  }
-
-  // Sell link in the mobile menu -> same action as the footer sell button
-  document.getElementById('nav-sell-mobile')?.addEventListener('click', (e) => {
-    e.preventDefault();
-    document.getElementById('footer-sell-btn')?.click();
-  });
-
-  // Close the mobile menu when tapping elsewhere or pressing Escape
   const nav = document.getElementById('primary-nav');
   const menuBtn = document.getElementById('mobile-menu-btn');
   const closeMenu = () => {
     nav?.classList.remove('mobile-open');
     menuBtn?.setAttribute('aria-expanded', 'false');
   };
-  document.addEventListener('click', (e) => {
-    if (nav?.classList.contains('mobile-open') && !nav.contains(e.target) && !menuBtn?.contains(e.target)) closeMenu();
+
+  // Keep Header, Mobile Menu, and Checkout pickup hub selects synchronized
+  const headerSelect = document.getElementById('pickup-hub-select');
+  const mobileSelect = document.getElementById('mobile-hub-select');
+  const checkoutSelect = document.getElementById('checkout-hub-select');
+  if (headerSelect) {
+    if (mobileSelect) mobileSelect.innerHTML = headerSelect.innerHTML;
+    if (checkoutSelect) checkoutSelect.innerHTML = headerSelect.innerHTML;
+
+    const syncAllHubSelects = () => {
+      if (mobileSelect) mobileSelect.value = state.selectedHub;
+      if (checkoutSelect) checkoutSelect.value = state.selectedHub;
+      const hubPreview = document.getElementById('checkout-hub-preview');
+      if (hubPreview) hubPreview.textContent = `${state.selectedHub} • Zero-Emission Pickup`;
+    };
+
+    headerSelect.addEventListener('change', syncAllHubSelects);
+
+    mobileSelect?.addEventListener('change', () => {
+      headerSelect.value = mobileSelect.value;
+      headerSelect.dispatchEvent(new Event('change', { bubbles: true }));
+      closeMenu();
+    });
+
+    checkoutSelect?.addEventListener('change', () => {
+      headerSelect.value = checkoutSelect.value;
+      headerSelect.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+
+    const overlay = document.getElementById('checkout-modal-overlay');
+    if (overlay) {
+      new MutationObserver(syncAllHubSelects).observe(overlay, { attributes: true, attributeFilter: ['class'] });
+    }
+    syncAllHubSelects();
+  }
+
+  // Sell link in the mobile menu -> same action as the footer sell button
+  document.getElementById('nav-sell-mobile')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    closeMenu();
+    document.getElementById('footer-sell-btn')?.click();
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+
+  // Close the mobile menu when tapping elsewhere or pressing Escape
+  document.addEventListener('click', (e) => {
+    if (nav?.classList.contains('mobile-open') && !nav.contains(e.target) && !menuBtn?.contains(e.target)) {
+      closeMenu();
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+  });
+
+  // Track mobile VisualViewport (on-screen keyboard height & dynamic address bar)
+  const syncVisualViewport = () => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    root.style.setProperty('--vvh', `${Math.round(vv.height)}px`);
+    const kbOffset = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+    root.style.setProperty('--kb-offset', `${kbOffset}px`);
+    if (kbOffset > 80) {
+      const log = document.getElementById('chatbot-messages');
+      if (log && !document.getElementById('chatbot-panel')?.classList.contains('hidden')) {
+        log.scrollTop = log.scrollHeight;
+      }
+    }
+  };
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncVisualViewport, { passive: true });
+    window.visualViewport.addEventListener('scroll', syncVisualViewport, { passive: true });
+    syncVisualViewport();
+  }
+
+  // Lock background page scroll while any modal, cart drawer, or docked mobile chat is open
+  const cartDrawer = document.getElementById('cart-drawer');
+  const chatPanel = document.getElementById('chatbot-panel');
+  const modalOverlays = Array.from(document.querySelectorAll('.modal-overlay'));
+  const syncBodyScrollLock = () => {
+    const drawerOpen = Boolean(cartDrawer?.classList.contains('open'));
+    const modalOpen = modalOverlays.some((el) => !el.classList.contains('hidden'));
+    const mobileChatOpen = window.innerWidth <= 640 && Boolean(chatPanel && !chatPanel.classList.contains('hidden'));
+    document.body.classList.toggle('modal-open', drawerOpen || modalOpen || mobileChatOpen);
+  };
+  [cartDrawer, chatPanel, ...modalOverlays].forEach((el) => {
+    if (el) {
+      new MutationObserver(syncBodyScrollLock).observe(el, { attributes: true, attributeFilter: ['class'] });
+    }
+  });
+  window.addEventListener('resize', syncBodyScrollLock, { passive: true });
 }
 
 /* Bootstrap on DOMContentLoaded */

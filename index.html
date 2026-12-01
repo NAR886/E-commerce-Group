@@ -159,6 +159,10 @@
         <a href="#about" class="nav-link">About Us</a>
         <a href="#contact" class="nav-link">Contact</a>
         <a href="#" class="nav-link nav-sell-mobile" id="nav-sell-mobile">+ List an Item</a>
+        <div class="nav-hub-mobile">
+          <label for="mobile-hub-select">📍 UMSKAL Pickup Hub</label>
+          <select id="mobile-hub-select" class="form-control"></select>
+        </div>
       </nav>
 
       <!-- Header Controls: UMSKAL Hub, Sell CTA, Theme, Wishlist, Cart -->
@@ -1004,39 +1008,36 @@
           <h2 class="section-title">Contact Us</h2>
         </div>
 
-        
+        <form class="contact-form reveal-up" id="contact-form" novalidate>
+          <h3>Send us a message</h3>
+          <div class="form-group">
+            <label for="contact-name">Your name *</label>
+            <input type="text" id="contact-name" class="form-control" placeholder="e.g., Ahmad Danial" required />
+          </div>
+          <div class="form-group">
+            <label for="contact-topic">What is it about?</label>
+            <select id="contact-topic" class="form-control">
+              <option>Question about an item</option>
+              <option>Order or payment</option>
+              <option>I want to sell an item</option>
+              <option>Feedback / suggestion</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="contact-message">Message *</label>
+            <textarea id="contact-message" class="form-control" rows="4" placeholder="Type your message here..." required></textarea>
+          </div>
+          <p class="contact-error hidden" id="contact-error" role="alert">Please fill in your name and message.</p>
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="contact-send-btn">Send via WhatsApp</button>
+          <p class="pay-hint" id="contact-send-hint">Next, choose who to chat with. WhatsApp opens with your message ready to send.</p>
 
-          <form class="contact-form reveal-up" id="contact-form" novalidate>
-            <h3>Send us a message</h3>
-            <div class="form-group">
-              <label for="contact-name">Your name *</label>
-              <input type="text" id="contact-name" class="form-control" placeholder="e.g., Ahmad Danial" required />
-            </div>
-            <div class="form-group">
-              <label for="contact-topic">What is it about?</label>
-              <select id="contact-topic" class="form-control">
-                <option>Question about an item</option>
-                <option>Order or payment</option>
-                <option>I want to sell an item</option>
-                <option>Feedback / suggestion</option>
-                <option>Other</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="contact-message">Message *</label>
-              <textarea id="contact-message" class="form-control" rows="4" placeholder="Type your message here..." required></textarea>
-            </div>
-            <p class="contact-error hidden" id="contact-error" role="alert">Please fill in your name and message.</p>
-            <button type="submit" class="btn btn-primary btn-block btn-lg" id="contact-send-btn">Send via WhatsApp</button>
-            <p class="pay-hint" id="contact-send-hint">Next, choose who to chat with. WhatsApp opens with your message ready to send.</p>
-
-            <div class="contact-picker hidden" id="contact-chat-picker" aria-live="polite">
-              <strong>Your message is ready. Who do you want to chat with?</strong>
-              <div class="contact-picker-list" id="contact-picker-list"></div>
-              <button type="button" class="btn btn-outline btn-block" id="contact-edit-btn">← Edit message</button>
-            </div>
-          </form>
-        </div>
+          <div class="contact-picker hidden" id="contact-chat-picker" aria-live="polite">
+            <strong>Your message is ready. Who do you want to chat with?</strong>
+            <div class="contact-picker-list" id="contact-picker-list"></div>
+            <button type="button" class="btn btn-outline btn-block" id="contact-edit-btn">← Edit message</button>
+          </div>
+        </form>
       </div>
     </section>
   </main>
