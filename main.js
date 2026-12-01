@@ -2091,9 +2091,49 @@ function bindEventListeners() {
 }
 
 /* ============================================================================
-   MODULE 9: 60FPS MULTI-DEPTH PARALLAX, 3D TILT & SCROLL-REVEAL ENGINE
+   MODULE 9: UNIFIED 60FPS SPATIAL-CACHED DEEP 3D PARALLAX DIORAMA ENGINE
+   Architecture for Complexity + Locked 60fps Efficiency:
+   - Untransformed layout coordinates (offsetTop/offsetLeft) are cached ONCE on
+     boot & ResizeObserver — ZERO getBoundingClientRect() layout reads on scroll!
+   - Inertial lerp damping (smoothScrollY + velocity + damped cursor/gyro) gives
+     silky 60/120fps camera glide even on stepped mouse wheels.
+   - Viewport frustum culling skips off-screen elements in 2 comparisons.
+   - Writes direct compositor-only transform3d + perspective + rotateX/Y strings
+     across 75+ elements (headings, badges, Hero stack, AI cards, 16 product cards,
+     SDG bento, 4 workflow steps, testimonials, FAQ, About, Team & Footer) while
+     keeping <select> containers untransformed so native OS menus align 100%.
    ============================================================================ */
 const PARALLAX_STORAGE_KEY = 'kaloop_umskal_parallax_v1';
+let requestSceneCacheRebuild = null;
+const sharedScrollState = {
+  targetY: 0,
+  smoothY: 0,
+  velocity: 0,
+  maxScroll: 1,
+  vw: 1280,
+  vh: 800,
+  mouseX: 0,
+  mouseY: 0,
+  smoothMouseX: 0,
+  smoothMouseY: 0
+};
+
+function getUntransformedBox(el) {
+  let top = 0;
+  let left = 0;
+  let cur = el;
+  while (cur && cur !== document.body && cur !== document.documentElement) {
+    top += cur.offsetTop || 0;
+    left += cur.offsetLeft || 0;
+    cur = cur.offsetParent;
+  }
+  return {
+    top,
+    left,
+    width: el.offsetWidth || 1,
+    height: el.offsetHeight || 1
+  };
+}
 
 function initParallaxAndRevealEngine() {
   const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
@@ -2102,30 +2142,16 @@ function initParallaxAndRevealEngine() {
 
   const progressBar = document.getElementById('scroll-progress-bar');
   const toggleBtn = document.getElementById('toggle-parallax-btn');
-  const parallaxNodes = Array.from(document.querySelectorAll('[data-parallax-speed], [data-mouse-depth]'));
+  const perspectiveGridEl = document.getElementById('bg-perspective-grid');
+  const marqueeTrackEl = document.querySelector('.marquee-track');
 
-  // Upgrade cards site-wide with 3D perspective tilt, holographic glare & staggered cascade delays
-  const static3DCards = document.querySelectorAll(
-    '.hero-impact-card, .driver-feature-card, .sdg-card, .step-card, .testimonial-card, .about-card, .team-card'
-  );
-  static3DCards.forEach((card) => {
-    card.classList.add('tilt-3d-surface', 'mobile-3d-scroll-card');
-  });
-
-  // Staggered 3D entrance delays within multi-card grids
-  document
-    .querySelectorAll('.sdg-bento-grid, .steps-grid, .testimonials-grid, .about-values, .team-grid')
-    .forEach((grid) => {
-      Array.from(grid.querySelectorAll('.reveal-up')).forEach((el, idx) => {
-        el.style.setProperty('--stagger-delay', `${Math.min(idx * 75, 300)}ms`);
-      });
-    });
+  document.documentElement.classList.add('js-parallax-ready', 'js-60fps-3d');
 
   // Magnetic CTA buttons on fine-pointer desktops
   document.querySelectorAll('.hero-cta-group .btn, .btn-sell-nav').forEach((btn) => {
     btn.classList.add('btn-magnetic');
     btn.addEventListener('pointermove', (e) => {
-      if (!parallaxEnabled || e.pointerType === 'touch' || window.innerWidth <= 768) return;
+      if (!parallaxEnabled || e.pointerType === 'touch' || sharedScrollState.vw <= 768) return;
       const r = btn.getBoundingClientRect();
       const dx = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 10;
       const dy = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 8;
@@ -2138,10 +2164,270 @@ function initParallaxAndRevealEngine() {
     });
   });
 
-  let mouseNormX = 0;
-  let mouseNormY = 0;
-  let rafPending = false;
-  let activeTiltedCard = null;
+  let stageActors = [];
+  let contentActors = [];
+  let actorMap = new WeakMap();
+  let hoveredActor = null;
+
+  function registerContentGroup(selector, preset) {
+    const nodes = Array.from(document.querySelectorAll(selector));
+    if (!nodes.length) return;
+    const count = nodes.length;
+    nodes.forEach((el, idx) => {
+      if (actorMap.has(el)) return;
+      el.classList.add('p3d-actor');
+      if (preset.isCard) {
+        el.classList.add('tilt-3d-surface', 'p3d-card-3d');
+      }
+      if (el.classList.contains('reveal-up')) {
+        el.classList.add('is-visible');
+      }
+
+      const box = getUntransformedBox(el);
+      const vw = Math.max(320, sharedScrollState.vw);
+      const centerX = box.left + box.width * 0.5;
+      // Normalized horizontal column offset (-1 = left column, 0 = center, +1 = right column)
+      const colNorm = Math.max(-1, Math.min(1, (centerX - vw * 0.5) / Math.max(180, vw * 0.34)));
+      // Alternating column wave so adjacent cards in a row glide at counter-depths
+      const colWave = count > 1 ? ((idx % 3) - 1) * (preset.colWave ?? 0.65) : 0;
+
+      const actor = {
+        el,
+        top: box.top,
+        bottom: box.top + box.height,
+        centerY: box.top + box.height * 0.5,
+        width: box.width,
+        height: box.height,
+        colNorm,
+        colWave,
+        ampY: preset.ampY ?? 26,
+        zPeak: preset.zPeak ?? 22,
+        zEdge: preset.zEdge ?? 24,
+        rotXMul: preset.rotXMul ?? 7.5,
+        rotYMul: preset.rotYMul ?? -7,
+        mouseMul: preset.mouseMul ?? 6,
+        mouseRotY: preset.mouseRotY ?? 2.2,
+        velTilt: preset.velTilt ?? 0.14,
+        isCard: Boolean(preset.isCard),
+        maxHoverDeg: preset.maxHoverDeg ?? 8,
+        hoverTiltX: 0,
+        hoverTiltY: 0,
+        hoverLiftZ: 0,
+        targetTiltX: 0,
+        targetTiltY: 0,
+        targetLiftZ: 0
+      };
+      actorMap.set(el, actor);
+      contentActors.push(actor);
+    });
+  }
+
+  function rebuildSceneCache() {
+    sharedScrollState.vw = document.documentElement.clientWidth || window.innerWidth || 1280;
+    sharedScrollState.vh = document.documentElement.clientHeight || window.innerHeight || 800;
+    sharedScrollState.maxScroll = Math.max(1, document.documentElement.scrollHeight - sharedScrollState.vh);
+
+    stageActors = [];
+    contentActors = [];
+    actorMap = new WeakMap();
+
+    // 1. Background & Mid-Ground Stage Layers ([data-parallax-speed], [data-mouse-depth])
+    document.querySelectorAll('[data-parallax-speed], [data-mouse-depth]').forEach((node) => {
+      // Skip foreground wrappers whose inner elements now have richer individual 3D actors
+      if (node.classList.contains('hero-card-stage') || node.classList.contains('pw-content')) {
+        node.style.transform = '';
+        return;
+      }
+      const anchor = node.closest('.parallax-window, .parallax-scene') || node;
+      const box = getUntransformedBox(anchor);
+      stageActors.push({
+        el: node,
+        top: box.top,
+        bottom: box.top + box.height,
+        centerY: box.top + box.height * 0.5,
+        speed: parseFloat(node.dataset.parallaxSpeed || '0'),
+        mouseDepth: parseFloat(node.dataset.mouseDepth || '0')
+      });
+    });
+
+    // 2. Hero Multi-Plane 3D Stack
+    registerContentGroup('.hero-badges', { ampY: -34, zPeak: 28, zEdge: 14, rotXMul: 5, mouseMul: 12, mouseRotY: 3 });
+    registerContentGroup('.hero-title', { ampY: -22, zPeak: 20, zEdge: 18, rotXMul: 6.5, mouseMul: 9, mouseRotY: 2.5 });
+    registerContentGroup('.hero-subtitle', { ampY: -10, zPeak: 12, zEdge: 14, rotXMul: 4.5, mouseMul: 5, mouseRotY: 1.5 });
+    registerContentGroup('.hero-cta-group', { ampY: -16, zPeak: 24, zEdge: 16, rotXMul: 5, mouseMul: 8, mouseRotY: 2 });
+    registerContentGroup('.live-activity-pill', { ampY: 12, zPeak: 18, zEdge: 16, rotXMul: 5, mouseMul: -6, mouseRotY: -2 });
+    registerContentGroup('.hero-trust-row', { ampY: 20, zPeak: 10, zEdge: 12, rotXMul: 4, mouseMul: -4, mouseRotY: -1.5 });
+    registerContentGroup('.hero-scroll-cue', { ampY: 26, zPeak: 22, zEdge: 14, rotXMul: 6, mouseMul: -5 });
+    registerContentGroup('.hero-impact-card', {
+      isCard: true,
+      ampY: 36,
+      zPeak: 38,
+      zEdge: 32,
+      rotXMul: 9.5,
+      rotYMul: -8,
+      mouseMul: -14,
+      mouseRotY: -4.5,
+      velTilt: 0.18,
+      maxHoverDeg: 8.5
+    });
+
+    // 3. Panoramic 3D Portal Windows (Kickers, Headlines & Fanned Depth Pills)
+    registerContentGroup('.pw-kicker', { ampY: -30, zPeak: 30, zEdge: 18, rotXMul: 6, mouseMul: 10 });
+    registerContentGroup('.pw-content h2', { ampY: -16, zPeak: 20, zEdge: 18, rotXMul: 7, mouseMul: 6 });
+    registerContentGroup('.pw-pill-row span', { ampY: 22, zPeak: 26, zEdge: 20, rotXMul: 6, rotYMul: -9, colWave: 1.1, mouseMul: -8 });
+
+    // 4. Tri-Plane Section Headers Site-Wide (Eyebrow -> Title -> Subtitle -> Split CTA)
+    registerContentGroup('.section-header .eyebrow, .section-header-split .eyebrow', {
+      ampY: -28,
+      zPeak: 26,
+      zEdge: 14,
+      rotXMul: 6,
+      mouseMul: 9
+    });
+    registerContentGroup('.section-title', { ampY: -14, zPeak: 16, zEdge: 16, rotXMul: 6.5, mouseMul: 5 });
+    registerContentGroup('.section-desc', { ampY: 10, zPeak: 8, zEdge: 12, rotXMul: 4, mouseMul: -3 });
+    registerContentGroup('#open-chat-from-ai-btn', { ampY: -20, zPeak: 22, zEdge: 16, rotXMul: 5, mouseMul: -7 });
+
+    // 5. AI Recommender Banner & 3-Column AI Bundle Fan (keeps <select> form untransformed)
+    registerContentGroup('.ai-summary-banner', { ampY: -16, zPeak: 18, zEdge: 16, rotXMul: 5.5, mouseMul: 5 });
+    registerContentGroup('.ai-rec-card', {
+      isCard: true,
+      ampY: 30,
+      zPeak: 30,
+      zEdge: 28,
+      rotXMul: 9,
+      rotYMul: -8.5,
+      colWave: 0.9,
+      mouseMul: -7,
+      maxHoverDeg: 8
+    });
+
+    // 6. Marketplace Search/Pills & 3-Column Cylindrical 3D Product Grid (all 16+ items)
+    registerContentGroup('.smart-search-box, .quick-query-chips, .category-tabs', {
+      ampY: -12,
+      zPeak: 14,
+      zEdge: 14,
+      rotXMul: 4,
+      mouseMul: 4
+    });
+    registerContentGroup('.product-card', {
+      isCard: true,
+      ampY: 32,
+      zPeak: 28,
+      zEdge: 28,
+      rotXMul: 8.5,
+      rotYMul: -8,
+      colWave: 1.0,
+      mouseMul: -6,
+      velTilt: 0.16,
+      maxHoverDeg: 8
+    });
+
+    // 7. Socio-Economic Driver & SDG Bento Grid
+    registerContentGroup('.driver-feature-card', {
+      isCard: true,
+      ampY: 24,
+      zPeak: 26,
+      zEdge: 24,
+      rotXMul: 6.5,
+      rotYMul: -4,
+      mouseMul: -8,
+      maxHoverDeg: 4.5
+    });
+    registerContentGroup('.sdg-card', {
+      isCard: true,
+      ampY: 32,
+      zPeak: 30,
+      zEdge: 26,
+      rotXMul: 8.5,
+      rotYMul: -8,
+      colWave: 0.95,
+      mouseMul: -7,
+      maxHoverDeg: 8
+    });
+
+    // 8. How It Works 4-Step Progressive 3D Staircase
+    registerContentGroup('.step-card', {
+      isCard: true,
+      ampY: 34,
+      zPeak: 28,
+      zEdge: 26,
+      rotXMul: 9,
+      rotYMul: -7.5,
+      colWave: 1.15,
+      mouseMul: -6,
+      maxHoverDeg: 8
+    });
+
+    // 9. Campus Voices Testimonials & FAQ Accordions
+    registerContentGroup('.testimonial-card', {
+      isCard: true,
+      ampY: 30,
+      zPeak: 28,
+      zEdge: 26,
+      rotXMul: 8.5,
+      rotYMul: -8,
+      colWave: 0.95,
+      mouseMul: -7,
+      maxHoverDeg: 8
+    });
+    registerContentGroup('.faq-block', { ampY: 18, zPeak: 16, zEdge: 18, rotXMul: 5, mouseMul: -4 });
+
+    // 10. About Us Story, Values, Team Grid & Footer Columns
+    registerContentGroup('.about-story', { ampY: -14, zPeak: 16, zEdge: 16, rotXMul: 5, mouseMul: 5 });
+    registerContentGroup('.about-card', {
+      isCard: true,
+      ampY: 28,
+      zPeak: 26,
+      zEdge: 24,
+      rotXMul: 8,
+      rotYMul: -7.5,
+      colWave: 0.9,
+      mouseMul: -6,
+      maxHoverDeg: 8
+    });
+    registerContentGroup('.about-team-title, .about-team-sub', { ampY: -16, zPeak: 16, zEdge: 14, rotXMul: 5, mouseMul: 4 });
+    registerContentGroup('.team-card', {
+      isCard: true,
+      ampY: 32,
+      zPeak: 28,
+      zEdge: 26,
+      rotXMul: 8.5,
+      rotYMul: -7.5,
+      colWave: 1.05,
+      mouseMul: -6,
+      maxHoverDeg: 8.5
+    });
+    registerContentGroup('.footer-brand-col, .footer-col', {
+      ampY: 18,
+      zPeak: 14,
+      zEdge: 14,
+      rotXMul: 4.5,
+      rotYMul: -4,
+      colWave: 0.6,
+      mouseMul: -3
+    });
+
+    // Ensure any remaining .reveal-up nodes are visible
+    document.querySelectorAll('.reveal-up:not(.is-visible)').forEach((el) => el.classList.add('is-visible'));
+  }
+
+  let cacheTimer = null;
+  function scheduleCacheRebuild() {
+    if (cacheTimer) clearTimeout(cacheTimer);
+    cacheTimer = setTimeout(() => {
+      rebuildSceneCache();
+      wakeRenderLoop();
+    }, 60);
+  }
+  requestSceneCacheRebuild = scheduleCacheRebuild;
+
+  function clearAllTransforms() {
+    stageActors.forEach((a) => { a.el.style.transform = ''; });
+    contentActors.forEach((a) => { a.el.style.transform = ''; });
+    if (perspectiveGridEl) perspectiveGridEl.style.transform = '';
+    if (marqueeTrackEl) marqueeTrackEl.parentElement.style.transform = '';
+  }
 
   function syncParallaxToggleUI() {
     document.documentElement.setAttribute('data-parallax', parallaxEnabled ? 'on' : 'off');
@@ -2149,113 +2435,43 @@ function initParallaxAndRevealEngine() {
       toggleBtn.textContent = parallaxEnabled ? '✨ Parallax Motion: ON' : '✨ Parallax Motion: OFF';
     }
     if (!parallaxEnabled) {
-      parallaxNodes.forEach((node) => {
-        node.style.transform = '';
-      });
-      document.querySelectorAll('.tilt-3d-surface, .mobile-3d-scroll-card').forEach((card) => {
-        card.style.setProperty('--tilt-x', '0deg');
-        card.style.setProperty('--tilt-y', '0deg');
-        card.style.setProperty('--scroll-rx', '0deg');
-        card.style.setProperty('--scroll-ry', '0px');
-      });
+      clearAllTransforms();
     } else {
-      requestParallaxTick();
+      rebuildSceneCache();
+      wakeRenderLoop();
     }
   }
 
-  function updateParallaxFrame() {
-    rafPending = false;
-
-    if (progressBar) {
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
-      progressBar.style.width = `${pct.toFixed(2)}%`;
-    }
-
-    if (!parallaxEnabled) return;
-
-    const vh = window.innerHeight || 800;
-    const isMobile = window.innerWidth <= 768;
-
-    for (const node of parallaxNodes) {
-      // Keep foreground content cards/banners unshifted on mobile so nothing clips near section edges
-      if (isMobile && (node.classList.contains('hero-card-stage') || node.classList.contains('pw-content'))) {
-        node.style.transform = '';
-        continue;
-      }
-
-      const anchor = node.closest('.parallax-window, .parallax-scene') || node;
-      const rect = anchor.getBoundingClientRect();
-
-      if (rect.bottom < -160 || rect.top > vh + 160) continue;
-
-      const speed = parseFloat(node.dataset.parallaxSpeed || '0') * (isMobile ? 0.5 : 1);
-      const mouseDepth = isMobile ? 0 : parseFloat(node.dataset.mouseDepth || '0');
-
-      const centerDelta = rect.top + rect.height * 0.5 - vh * 0.5;
-      const scrollYOffset = Math.max(-96, Math.min(96, -centerDelta * speed));
-      const mouseXOffset = mouseDepth ? mouseNormX * mouseDepth : 0;
-      const mouseYOffset = mouseDepth ? mouseNormY * mouseDepth * 0.65 : 0;
-
-      node.style.transform = `translate3d(${mouseXOffset.toFixed(1)}px, ${(scrollYOffset + mouseYOffset).toFixed(1)}px, 0)`;
-    }
-
-    // Mobile & Touch Scroll-Driven 3D Perspective Wave (width-safe on both Android & iPhone)
-    if (isMobile) {
-      const mobileCards = document.querySelectorAll('.mobile-3d-scroll-card');
-      for (const card of mobileCards) {
-        if (card.classList.contains('reveal-up') && !card.classList.contains('is-visible')) continue;
-        const r = card.getBoundingClientRect();
-        if (r.bottom < -40 || r.top > vh + 40) continue;
-        const norm = Math.max(-1, Math.min(1, (r.top + r.height * 0.5 - vh * 0.5) / (vh * 0.55)));
-        card.style.setProperty('--scroll-rx', `${(-norm * 5).toFixed(2)}deg`);
-        card.style.setProperty('--scroll-ry', `${(Math.abs(norm) * 5).toFixed(1)}px`);
-      }
-    }
-  }
-
-  function requestParallaxTick() {
-    if (!rafPending) {
-      rafPending = true;
-      window.requestAnimationFrame(updateParallaxFrame);
-    }
-  }
-
-  window.addEventListener('scroll', requestParallaxTick, { passive: true });
-  window.addEventListener('resize', requestParallaxTick, { passive: true });
-
-  window.addEventListener(
-    'pointermove',
-    (e) => {
-      if (!parallaxEnabled || e.pointerType === 'touch') return;
-      mouseNormX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
-      mouseNormY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
-      requestParallaxTick();
-    },
-    { passive: true }
-  );
-
-  // Event-delegated 3D tilt & glare so both static AND dynamically rendered cards respond smoothly
+  // Event-delegated interactive 3D card tilt + holographic glare coordinates (desktop fine pointers)
   document.addEventListener(
     'pointermove',
     (e) => {
-      if (!parallaxEnabled || e.pointerType === 'touch' || window.innerWidth <= 768) return;
-      const card = e.target.closest?.('.tilt-3d-surface');
-      if (activeTiltedCard && activeTiltedCard !== card) {
-        activeTiltedCard.style.setProperty('--tilt-x', '0deg');
-        activeTiltedCard.style.setProperty('--tilt-y', '0deg');
-        activeTiltedCard = null;
+      if (!parallaxEnabled || e.pointerType === 'touch') return;
+      sharedScrollState.mouseX = (e.clientX / Math.max(1, sharedScrollState.vw) - 0.5) * 2;
+      sharedScrollState.mouseY = (e.clientY / Math.max(1, sharedScrollState.vh) - 0.5) * 2;
+
+      if (sharedScrollState.vw > 768) {
+        const cardEl = e.target.closest?.('.tilt-3d-surface');
+        const nextActor = cardEl ? actorMap.get(cardEl) : null;
+        if (hoveredActor && hoveredActor !== nextActor) {
+          hoveredActor.targetTiltX = 0;
+          hoveredActor.targetTiltY = 0;
+          hoveredActor.targetLiftZ = 0;
+          hoveredActor = null;
+        }
+        if (nextActor) {
+          hoveredActor = nextActor;
+          const rect = cardEl.getBoundingClientRect();
+          const relX = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+          const relY = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+          nextActor.targetTiltX = -relY * nextActor.maxHoverDeg;
+          nextActor.targetTiltY = relX * nextActor.maxHoverDeg;
+          nextActor.targetLiftZ = 16;
+          cardEl.style.setProperty('--spot-x', `${(e.clientX - rect.left).toFixed(0)}px`);
+          cardEl.style.setProperty('--spot-y', `${(e.clientY - rect.top).toFixed(0)}px`);
+        }
       }
-      if (!card) return;
-      activeTiltedCard = card;
-      const rect = card.getBoundingClientRect();
-      const relX = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
-      const relY = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
-      const maxDeg = card.classList.contains('driver-feature-card') ? 4 : 7.5;
-      card.style.setProperty('--tilt-x', `${(-relY * maxDeg).toFixed(2)}deg`);
-      card.style.setProperty('--tilt-y', `${(relX * maxDeg).toFixed(2)}deg`);
-      card.style.setProperty('--spot-x', `${(e.clientX - rect.left).toFixed(0)}px`);
-      card.style.setProperty('--spot-y', `${(e.clientY - rect.top).toFixed(0)}px`);
+      wakeRenderLoop();
     },
     { passive: true }
   );
@@ -2263,68 +2479,214 @@ function initParallaxAndRevealEngine() {
   document.addEventListener(
     'pointerleave',
     () => {
-      if (activeTiltedCard) {
-        activeTiltedCard.style.setProperty('--tilt-x', '0deg');
-        activeTiltedCard.style.setProperty('--tilt-y', '0deg');
-        activeTiltedCard = null;
+      sharedScrollState.mouseX = 0;
+      sharedScrollState.mouseY = 0;
+      if (hoveredActor) {
+        hoveredActor.targetTiltX = 0;
+        hoveredActor.targetTiltY = 0;
+        hoveredActor.targetLiftZ = 0;
+        hoveredActor = null;
       }
+      wakeRenderLoop();
     },
     { passive: true }
   );
 
-  document.documentElement.classList.add('js-parallax-ready');
-  const revealTargets = document.querySelectorAll('.reveal-up');
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-    );
-    revealTargets.forEach((el) => observer.observe(el));
-  } else {
-    revealTargets.forEach((el) => el.classList.add('is-visible'));
+  // Passive Android/mobile gyroscope subtle tilt (where available without permission prompts)
+  window.addEventListener(
+    'deviceorientation',
+    (e) => {
+      if (!parallaxEnabled || e.gamma === null || e.beta === null) return;
+      sharedScrollState.mouseX = Math.max(-1, Math.min(1, e.gamma / 28));
+      sharedScrollState.mouseY = Math.max(-1, Math.min(1, (e.beta - 45) / 32));
+      wakeRenderLoop();
+    },
+    { passive: true }
+  );
+
+  let loopRunning = false;
+
+  function tick3DScene() {
+    if (!parallaxEnabled) {
+      loopRunning = false;
+      return;
+    }
+
+    const prevSmooth = sharedScrollState.smoothY;
+    // Silky inertial lerp damping for 60/120fps camera glide
+    sharedScrollState.smoothY += (sharedScrollState.targetY - sharedScrollState.smoothY) * 0.16;
+    sharedScrollState.smoothMouseX += (sharedScrollState.mouseX - sharedScrollState.smoothMouseX) * 0.1;
+    sharedScrollState.smoothMouseY += (sharedScrollState.mouseY - sharedScrollState.smoothMouseY) * 0.1;
+
+    const frameDelta = sharedScrollState.smoothY - prevSmooth;
+    sharedScrollState.velocity = Math.max(-28, Math.min(28, sharedScrollState.velocity * 0.82 + frameDelta * 0.35));
+
+    if (progressBar) {
+      const pct = Math.min(100, Math.max(0, (sharedScrollState.smoothY / sharedScrollState.maxScroll) * 100));
+      progressBar.style.width = `${pct.toFixed(2)}%`;
+    }
+
+    const sy = sharedScrollState.smoothY;
+    const vh = sharedScrollState.vh;
+    const vw = sharedScrollState.vw;
+    const isMobile = vw <= 768;
+    const mx = sharedScrollState.smoothMouseX;
+    const my = sharedScrollState.smoothMouseY;
+    const vel = sharedScrollState.velocity;
+
+    // 1. Update 3D Perspective Cyber-Eco Horizon Floor Grid (pure compositor translate3d)
+    if (perspectiveGridEl) {
+      const gridY = ((sy * 0.48) % 56).toFixed(1);
+      const gridX = (mx * -16).toFixed(1);
+      perspectiveGridEl.style.transform = `rotateX(73deg) translate3d(${gridX}px, ${gridY}px, 0)`;
+    }
+
+    // 2. Subtle velocity-reactive 3D ribbon pitch on partner marquee
+    if (marqueeTrackEl && marqueeTrackEl.parentElement) {
+      const stripTilt = Math.max(-6, Math.min(6, vel * 0.22));
+      marqueeTrackEl.parentElement.style.transform = `perspective(900px) rotateX(${stripTilt.toFixed(2)}deg)`;
+    }
+
+    const minVis = sy - 260;
+    const maxVis = sy + vh + 260;
+    const halfVh = vh * 0.5;
+    const invSpan = 1 / Math.max(240, vh * 0.58);
+
+    // 3. Background & Mid-Ground Stage Actors (frustum-culled, zero DOM reads!)
+    for (let i = 0, len = stageActors.length; i < len; i++) {
+      const s = stageActors[i];
+      if (s.bottom < minVis || s.top > maxVis) continue;
+      const centerDelta = s.centerY - sy - halfVh;
+      const speed = s.speed * (isMobile ? 0.55 : 1);
+      const scrollYOffset = Math.max(-110, Math.min(110, -centerDelta * speed));
+      const mouseXOffset = isMobile ? mx * s.mouseDepth * 0.35 : mx * s.mouseDepth;
+      const mouseYOffset = isMobile ? 0 : my * s.mouseDepth * 0.65;
+      s.el.style.transform = `translate3d(${mouseXOffset.toFixed(1)}px, ${(scrollYOffset + mouseYOffset).toFixed(1)}px, 0)`;
+    }
+
+    // 4. Foreground 3D Content Actors (75+ elements, frustum-culled, pure float math!)
+    let hoverSettling = false;
+    for (let i = 0, len = contentActors.length; i < len; i++) {
+      const a = contentActors[i];
+
+      // Smoothly interpolate per-card hover tilt even as cursor enters/exits
+      if (a.isCard) {
+        const dtx = a.targetTiltX - a.hoverTiltX;
+        const dty = a.targetTiltY - a.hoverTiltY;
+        const dlz = a.targetLiftZ - a.hoverLiftZ;
+        if (Math.abs(dtx) > 0.04 || Math.abs(dty) > 0.04 || Math.abs(dlz) > 0.08) {
+          a.hoverTiltX += dtx * 0.18;
+          a.hoverTiltY += dty * 0.18;
+          a.hoverLiftZ += dlz * 0.18;
+          hoverSettling = true;
+        } else {
+          a.hoverTiltX = a.targetTiltX;
+          a.hoverTiltY = a.targetTiltY;
+          a.hoverLiftZ = a.targetLiftZ;
+        }
+      }
+
+      if (a.bottom < minVis || a.top > maxVis) continue;
+
+      const rawNorm = (a.centerY - sy - halfVh) * invSpan;
+      const normY = rawNorm < -1.25 ? -1.25 : rawNorm > 1.25 ? 1.25 : rawNorm;
+      const focusBell = Math.max(0, 1 - normY * normY);
+
+      if (isMobile) {
+        // 100% Width-Safe Mobile 3D Drum Perspective (tx = 0, tz = 0, scale <= 1.0 on Android & iPhone!)
+        const ty = -normY * (a.ampY * 0.56);
+        const rx = -normY * (a.rotXMul * 0.82) + vel * a.velTilt * 0.5;
+        const sc = 1 - (1 - focusBell) * (a.isCard ? 0.042 : 0.022);
+        a.el.style.transform = `perspective(920px) translate3d(0px, ${ty.toFixed(1)}px, 0px) rotateX(${rx.toFixed(2)}deg) scale3d(${sc.toFixed(3)}, ${sc.toFixed(3)}, 1)`;
+      } else {
+        // Full Multi-Axis 3D Diorama Parallax (Differential Column Wave + Z-Arc + Pitch & Yaw + Hover Tilt)
+        const ty = -normY * a.ampY + a.colWave * normY * 18 + my * a.mouseMul * 0.45 - a.hoverLiftZ * 0.3;
+        const tx = mx * a.mouseMul + a.colNorm * (1 - focusBell) * -7;
+        const tz = focusBell * a.zPeak - (1 - focusBell) * a.zEdge + a.hoverLiftZ;
+        const rx = -normY * a.rotXMul + vel * a.velTilt + a.hoverTiltX;
+        const ry = a.colNorm * normY * a.rotYMul + mx * a.mouseRotY + a.hoverTiltY;
+        a.el.style.transform = `perspective(1150px) translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      }
+    }
+
+    const scrollRemaining = Math.abs(sharedScrollState.targetY - sharedScrollState.smoothY);
+    const mouseRemaining =
+      Math.abs(sharedScrollState.mouseX - sharedScrollState.smoothMouseX) +
+      Math.abs(sharedScrollState.mouseY - sharedScrollState.smoothMouseY);
+
+    if (scrollRemaining > 0.08 || mouseRemaining > 0.003 || Math.abs(vel) > 0.08 || hoverSettling) {
+      window.requestAnimationFrame(tick3DScene);
+    } else {
+      sharedScrollState.smoothY = sharedScrollState.targetY;
+      sharedScrollState.velocity = 0;
+      loopRunning = false;
+    }
+  }
+
+  function wakeRenderLoop() {
+    if (!parallaxEnabled || loopRunning) return;
+    loopRunning = true;
+    window.requestAnimationFrame(tick3DScene);
+  }
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      sharedScrollState.targetY = window.scrollY || window.pageYOffset || 0;
+      if (!parallaxEnabled && progressBar) {
+        const pct = Math.min(100, Math.max(0, (sharedScrollState.targetY / sharedScrollState.maxScroll) * 100));
+        progressBar.style.width = `${pct.toFixed(2)}%`;
+      }
+      wakeRenderLoop();
+    },
+    { passive: true }
+  );
+
+  window.addEventListener('resize', scheduleCacheRebuild, { passive: true });
+
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(scheduleCacheRebuild).observe(document.body);
+  }
+
+  // Re-index dynamic product & AI grids automatically whenever filtered or re-rendered
+  ['product-grid', 'ai-recommendations-grid'].forEach((id) => {
+    const gridEl = document.getElementById(id);
+    if (gridEl) {
+      new MutationObserver(scheduleCacheRebuild).observe(gridEl, { childList: true });
+    }
+  });
+
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(scheduleCacheRebuild);
   }
 
   toggleBtn?.addEventListener('click', () => {
     parallaxEnabled = !parallaxEnabled;
     localStorage.setItem(PARALLAX_STORAGE_KEY, String(parallaxEnabled));
     syncParallaxToggleUI();
-    showToast(parallaxEnabled ? '✨ 3D Parallax Motion Enabled' : 'Parallax Motion Paused');
+    showToast(parallaxEnabled ? '✨ 60fps 3D Parallax Enabled' : 'Parallax Motion Paused');
   });
 
+  sharedScrollState.targetY = sharedScrollState.smoothY = window.scrollY || 0;
+  rebuildSceneCache();
   syncParallaxToggleUI();
-  updateParallaxFrame();
 }
 
 /* ============================================================================
-   MODULE 10: LIVE UMSKAL STOREFRONT ATMOSPHERE, COUNTERS & CURSOR SPOTLIGHT
+   MODULE 10: LIVE UMSKAL STOREFRONT ATMOSPHERE & COUNTERS
    ============================================================================ */
 function initLiveStorefrontDynamics() {
   const siteHeader = document.getElementById('main-header');
+  let headerScrolled = false;
   const syncHeaderElevation = () => {
-    siteHeader?.classList.toggle('is-scrolled', window.scrollY > 18);
+    const next = (window.scrollY || 0) > 18;
+    if (next !== headerScrolled) {
+      headerScrolled = next;
+      siteHeader?.classList.toggle('is-scrolled', next);
+    }
   };
   window.addEventListener('scroll', syncHeaderElevation, { passive: true });
   syncHeaderElevation();
-
-  document.addEventListener(
-    'pointermove',
-    (e) => {
-      if (e.pointerType === 'touch') return;
-      const card = e.target.closest?.('.product-card, .spotlight-card');
-      if (!card) return;
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--spot-x', `${(e.clientX - rect.left).toFixed(0)}px`);
-      card.style.setProperty('--spot-y', `${(e.clientY - rect.top).toFixed(0)}px`);
-    },
-    { passive: true }
-  );
 
   const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
   if (!prefersReduced) {
@@ -2385,18 +2747,17 @@ function initLiveStorefrontDynamics() {
 }
 
 /* ============================================================================
-   MODULE 11: CONTINUOUS SCROLL-MORPHING UMSKAL & LABUAN BIOME ENGINE
-   Transitions the full-viewport moving background across 6 UMSKAL chapters:
-     01. Menara UMSKAL Sunrise        (#hero)
-     02. FCI Labuan Neural Aurora     (#ai-recommender)
-     03. UMSKAL Green Campus          (#marketplace)
-     04. Sungai Pagar Sea             (#sdg-impact)
-     05. Pantai Sungai Pagar Sunset   (#how-it-works)
-     06. Starlit KK Alpha & Beta      (#campus-voices)
+   MODULE 11: 60FPS GPU CANVAS 6-BIOME SKY, VOLUMETRIC AURORA & 3D WARP ENGINE
+   - Draws interpolated 6-biome sky gradients + volumetric aurora blooms directly
+     onto the single background <canvas> (eliminating :root style invalidation
+     and 85px Gaussian blur DOM repaints on scroll!)
+   - Caches section anchor offsets (zero offsetTop DOM reads during scroll)
+   - Renders 3D Z-depth particles with scroll-velocity warp trails & cursor vortex
    ============================================================================ */
 function initScrollMorphingBackground() {
   const canvas = document.getElementById('biome-particle-canvas');
   const orbEl = document.getElementById('bg-celestial-orb');
+  const horizonWrapEl = document.querySelector('.bg-horizon-wrap');
   const mountainsEl = document.getElementById('bg-horizon-mountains');
   const canopyEl = document.getElementById('bg-horizon-canopy');
   const wavesEl = document.getElementById('bg-horizon-waves');
@@ -2405,7 +2766,10 @@ function initScrollMorphingBackground() {
   const hudDots = Array.from(document.querySelectorAll('.biome-dot'));
 
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', { alpha: false });
+  if (!ctx) return;
+
+  document.documentElement.classList.add('canvas-biome-active');
 
   const BIOME_CHAPTERS = [
     {
@@ -2417,9 +2781,8 @@ function initScrollMorphingBackground() {
         sky1: [214, 234, 255],
         sky2: [236, 253, 245],
         sky3: [254, 243, 199],
-        ribbon1: [16, 185, 129, 0.24],
-        ribbon2: [245, 158, 11, 0.24],
-        orb: [251, 191, 36, 0.56],
+        ribbon1: [16, 185, 129, 0.22],
+        ribbon2: [245, 158, 11, 0.22],
         horizon: [15, 41, 74, 0.09],
         particle: [217, 119, 6]
       },
@@ -2427,10 +2790,9 @@ function initScrollMorphingBackground() {
         sky1: [6, 17, 36],
         sky2: [12, 36, 66],
         sky3: [18, 45, 50],
-        ribbon1: [16, 185, 129, 0.22],
-        ribbon2: [245, 158, 11, 0.18],
-        orb: [251, 191, 36, 0.34],
-        horizon: [56, 189, 248, 0.1],
+        ribbon1: [16, 185, 129, 0.2],
+        ribbon2: [245, 158, 11, 0.16],
+        horizon: [56, 189, 248, 0.11],
         particle: [251, 191, 36]
       }
     },
@@ -2443,9 +2805,8 @@ function initScrollMorphingBackground() {
         sky1: [224, 231, 255],
         sky2: [237, 233, 254],
         sky3: [209, 250, 229],
-        ribbon1: [99, 102, 241, 0.26],
-        ribbon2: [16, 185, 129, 0.22],
-        orb: [129, 140, 248, 0.5],
+        ribbon1: [99, 102, 241, 0.24],
+        ribbon2: [16, 185, 129, 0.2],
         horizon: [49, 46, 129, 0.09],
         particle: [79, 70, 229]
       },
@@ -2453,9 +2814,8 @@ function initScrollMorphingBackground() {
         sky1: [14, 12, 42],
         sky2: [28, 25, 72],
         sky3: [10, 44, 52],
-        ribbon1: [99, 102, 241, 0.28],
-        ribbon2: [45, 212, 191, 0.2],
-        orb: [129, 140, 248, 0.38],
+        ribbon1: [99, 102, 241, 0.25],
+        ribbon2: [45, 212, 191, 0.18],
         horizon: [129, 140, 248, 0.12],
         particle: [165, 180, 252]
       }
@@ -2469,9 +2829,8 @@ function initScrollMorphingBackground() {
         sky1: [209, 250, 229],
         sky2: [236, 253, 245],
         sky3: [220, 252, 231],
-        ribbon1: [16, 185, 129, 0.28],
-        ribbon2: [132, 204, 22, 0.22],
-        orb: [52, 211, 153, 0.46],
+        ribbon1: [16, 185, 129, 0.25],
+        ribbon2: [132, 204, 22, 0.2],
         horizon: [6, 95, 70, 0.1],
         particle: [5, 150, 105]
       },
@@ -2479,9 +2838,8 @@ function initScrollMorphingBackground() {
         sky1: [5, 26, 22],
         sky2: [7, 48, 38],
         sky3: [11, 38, 31],
-        ribbon1: [16, 185, 129, 0.26],
-        ribbon2: [52, 211, 153, 0.18],
-        orb: [52, 211, 153, 0.32],
+        ribbon1: [16, 185, 129, 0.24],
+        ribbon2: [52, 211, 153, 0.16],
         horizon: [52, 211, 153, 0.12],
         particle: [52, 211, 153]
       }
@@ -2495,9 +2853,8 @@ function initScrollMorphingBackground() {
         sky1: [186, 230, 253],
         sky2: [204, 251, 241],
         sky3: [224, 242, 254],
-        ribbon1: [6, 182, 212, 0.28],
-        ribbon2: [20, 184, 166, 0.24],
-        orb: [56, 189, 248, 0.5],
+        ribbon1: [6, 182, 212, 0.25],
+        ribbon2: [20, 184, 166, 0.22],
         horizon: [3, 105, 161, 0.11],
         particle: [2, 132, 199]
       },
@@ -2505,9 +2862,8 @@ function initScrollMorphingBackground() {
         sky1: [4, 26, 45],
         sky2: [8, 50, 68],
         sky3: [10, 62, 72],
-        ribbon1: [6, 182, 212, 0.26],
-        ribbon2: [45, 212, 191, 0.22],
-        orb: [56, 189, 248, 0.34],
+        ribbon1: [6, 182, 212, 0.24],
+        ribbon2: [45, 212, 191, 0.2],
         horizon: [56, 189, 248, 0.14],
         particle: [103, 232, 249]
       }
@@ -2521,9 +2877,8 @@ function initScrollMorphingBackground() {
         sky1: [254, 215, 170],
         sky2: [254, 226, 226],
         sky3: [254, 243, 199],
-        ribbon1: [249, 115, 22, 0.26],
-        ribbon2: [244, 63, 94, 0.2],
-        orb: [249, 115, 22, 0.6],
+        ribbon1: [249, 115, 22, 0.24],
+        ribbon2: [244, 63, 94, 0.18],
         horizon: [154, 52, 18, 0.1],
         particle: [234, 88, 12]
       },
@@ -2531,9 +2886,8 @@ function initScrollMorphingBackground() {
         sky1: [36, 13, 32],
         sky2: [64, 19, 35],
         sky3: [56, 30, 15],
-        ribbon1: [249, 115, 22, 0.25],
-        ribbon2: [244, 63, 94, 0.2],
-        orb: [251, 146, 60, 0.44],
+        ribbon1: [249, 115, 22, 0.22],
+        ribbon2: [244, 63, 94, 0.18],
         horizon: [251, 146, 60, 0.13],
         particle: [251, 146, 60]
       }
@@ -2547,9 +2901,8 @@ function initScrollMorphingBackground() {
         sky1: [219, 234, 254],
         sky2: [224, 231, 255],
         sky3: [209, 250, 229],
-        ribbon1: [59, 130, 246, 0.22],
-        ribbon2: [16, 185, 129, 0.24],
-        orb: [96, 165, 250, 0.46],
+        ribbon1: [59, 130, 246, 0.2],
+        ribbon2: [16, 185, 129, 0.22],
         horizon: [15, 41, 74, 0.1],
         particle: [16, 185, 129]
       },
@@ -2557,9 +2910,8 @@ function initScrollMorphingBackground() {
         sky1: [4, 9, 20],
         sky2: [9, 19, 38],
         sky3: [6, 32, 34],
-        ribbon1: [52, 211, 153, 0.2],
-        ribbon2: [99, 102, 241, 0.2],
-        orb: [226, 232, 240, 0.28],
+        ribbon1: [52, 211, 153, 0.18],
+        ribbon2: [99, 102, 241, 0.18],
         horizon: [52, 211, 153, 0.12],
         particle: [110, 231, 183]
       }
@@ -2578,19 +2930,28 @@ function initScrollMorphingBackground() {
   const lerp = (a, b, t) => a + (b - a) * t;
   const lerpArr = (arrA, arrB, t) => arrA.map((v, i) => lerp(v, arrB[i], t));
 
-  let width = (canvas.width = window.innerWidth);
-  let height = (canvas.height = window.innerHeight);
+  let width = (canvas.width = document.documentElement.clientWidth || window.innerWidth);
+  let height = (canvas.height = document.documentElement.clientHeight || window.innerHeight);
+  let chapterAnchors = [];
 
-  const particleCount = window.innerWidth < 768 ? 32 : 64;
+  function cacheChapterAnchors() {
+    chapterAnchors = BIOME_CHAPTERS.map((ch) => {
+      const el = document.querySelector(ch.selector);
+      return el ? getUntransformedBox(el).top : 0;
+    });
+  }
+  cacheChapterAnchors();
+
+  const particleCount = width < 768 ? 34 : 68;
   const particles = Array.from({ length: particleCount }, () => {
-    const z = 0.4 + Math.random() * 1.45; // 3D depth plane (0.4 = far, 1.85 = near foreground)
+    const z = 0.38 + Math.random() * 1.5; // 3D depth plane
     return {
       x: Math.random() * width,
       y: Math.random() * height,
       z,
-      r: (1.2 + Math.random() * 2.2) * z,
-      vx: (Math.random() - 0.5) * 0.36 * z,
-      vy: (-0.2 - Math.random() * 0.42) * z,
+      r: (1.15 + Math.random() * 2.1) * z,
+      vx: (Math.random() - 0.5) * 0.34 * z,
+      vy: (-0.18 - Math.random() * 0.4) * z,
       phase: Math.random() * Math.PI * 2
     };
   });
@@ -2610,30 +2971,35 @@ function initScrollMorphingBackground() {
   window.addEventListener(
     'resize',
     () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      applyScrollBiomeState();
+      width = canvas.width = document.documentElement.clientWidth || window.innerWidth;
+      height = canvas.height = document.documentElement.clientHeight || window.innerHeight;
+      cacheChapterAnchors();
     },
     { passive: true }
   );
 
-  let lastScrollY = window.scrollY;
-  let scrollVelocity = 0;
-  let currentParticleRGB = [16, 185, 129];
-  let activeMode = 'pollen';
+  if ('ResizeObserver' in window) {
+    let anchorTimer = null;
+    new ResizeObserver(() => {
+      if (anchorTimer) clearTimeout(anchorTimer);
+      anchorTimer = setTimeout(cacheChapterAnchors, 90);
+    }).observe(document.body);
+  }
+
   let activeChapterIdx = -1;
+  let lastHorizonScroll = -9999;
+  let forceHorizonSync = true;
 
-  function computeBiomeScrollPosition() {
-    const probeY = window.scrollY + window.innerHeight * 0.42;
-    const anchors = BIOME_CHAPTERS.map((ch) => {
-      const el = document.querySelector(ch.selector);
-      return el ? el.offsetTop : 0;
-    });
+  document.getElementById('theme-toggle-btn')?.addEventListener('click', () => {
+    forceHorizonSync = true;
+  });
 
-    if (probeY <= anchors[0]) return { idx: 0, t: 0 };
-    for (let i = 0; i < anchors.length - 1; i++) {
-      const start = anchors[i];
-      const end = Math.max(start + 1, anchors[i + 1]);
+  function computeBiomeScrollPosition(scrollY) {
+    const probeY = scrollY + height * 0.42;
+    if (!chapterAnchors.length || probeY <= chapterAnchors[0]) return { idx: 0, t: 0 };
+    for (let i = 0; i < chapterAnchors.length - 1; i++) {
+      const start = chapterAnchors[i];
+      const end = Math.max(start + 1, chapterAnchors[i + 1]);
       if (probeY >= start && probeY <= end) {
         return { idx: i, t: Math.min(1, Math.max(0, (probeY - start) / (end - start))) };
       }
@@ -2641,114 +3007,105 @@ function initScrollMorphingBackground() {
     return { idx: BIOME_CHAPTERS.length - 1, t: 0 };
   }
 
-  function applyScrollBiomeState() {
+  function renderBiomeCanvas(time) {
+    const motionPaused = document.documentElement.getAttribute('data-parallax') === 'off';
+    const sy = motionPaused ? (window.scrollY || 0) : sharedScrollState.smoothY;
+    const vel = motionPaused ? 0 : sharedScrollState.velocity;
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    const { idx, t } = computeBiomeScrollPosition();
-    const nextIdx = Math.min(BIOME_CHAPTERS.length - 1, idx + 1);
 
+    const { idx, t } = computeBiomeScrollPosition(sy);
+    const nextIdx = Math.min(BIOME_CHAPTERS.length - 1, idx + 1);
     const chA = BIOME_CHAPTERS[idx];
     const chB = BIOME_CHAPTERS[nextIdx];
     const palA = isDark ? chA.dark : chA.light;
     const palB = isDark ? chB.dark : chB.light;
 
-    const sky1 = lerpArr(palA.sky1, palB.sky1, t).map(Math.round);
-    const sky2 = lerpArr(palA.sky2, palB.sky2, t).map(Math.round);
-    const sky3 = lerpArr(palA.sky3, palB.sky3, t).map(Math.round);
+    const sky1 = lerpArr(palA.sky1, palB.sky1, t);
+    const sky2 = lerpArr(palA.sky2, palB.sky2, t);
+    const sky3 = lerpArr(palA.sky3, palB.sky3, t);
     const rib1 = lerpArr(palA.ribbon1, palB.ribbon1, t);
     const rib2 = lerpArr(palA.ribbon2, palB.ribbon2, t);
-    const orb = lerpArr(palA.orb, palB.orb, t);
-    const hor = lerpArr(palA.horizon, palB.horizon, t);
-    currentParticleRGB = lerpArr(palA.particle, palB.particle, t).map(Math.round);
+    const [r, g, b] = lerpArr(palA.particle, palB.particle, t).map(Math.round);
 
-    const rootStyle = document.documentElement.style;
-    rootStyle.setProperty('--biome-sky-1', `rgb(${sky1[0]}, ${sky1[1]}, ${sky1[2]})`);
-    rootStyle.setProperty('--biome-sky-2', `rgb(${sky2[0]}, ${sky2[1]}, ${sky2[2]})`);
-    rootStyle.setProperty('--biome-sky-3', `rgb(${sky3[0]}, ${sky3[1]}, ${sky3[2]})`);
-    rootStyle.setProperty(
-      '--biome-ribbon-1',
-      `rgba(${Math.round(rib1[0])}, ${Math.round(rib1[1])}, ${Math.round(rib1[2])}, ${rib1[3].toFixed(2)})`
-    );
-    rootStyle.setProperty(
-      '--biome-ribbon-2',
-      `rgba(${Math.round(rib2[0])}, ${Math.round(rib2[1])}, ${Math.round(rib2[2])}, ${rib2[3].toFixed(2)})`
-    );
-    rootStyle.setProperty(
-      '--biome-orb-color',
-      `rgba(${Math.round(orb[0])}, ${Math.round(orb[1])}, ${Math.round(orb[2])}, ${orb[3].toFixed(2)})`
-    );
-    rootStyle.setProperty(
-      '--biome-horizon',
-      `rgba(${Math.round(hor[0])}, ${Math.round(hor[1])}, ${Math.round(hor[2])}, ${hor[3].toFixed(2)})`
-    );
+    // 1. Hardware-accelerated 3-stop Biome Sky Fill on Canvas (zero DOM style invalidation!)
+    const skyGrad = ctx.createLinearGradient(0, 0, width * 0.35, height);
+    skyGrad.addColorStop(0, `rgb(${sky1[0] | 0}, ${sky1[1] | 0}, ${sky1[2] | 0})`);
+    skyGrad.addColorStop(0.52, `rgb(${sky2[0] | 0}, ${sky2[1] | 0}, ${sky2[2] | 0})`);
+    skyGrad.addColorStop(1, `rgb(${sky3[0] | 0}, ${sky3[1] | 0}, ${sky3[2] | 0})`);
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, width, height);
 
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const globalProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    // 2. Volumetric Drifting Aurora Ribbons Drawn Directly on Canvas (replaces 85px DOM blur!)
+    const driftA = motionPaused ? 0 : Math.sin(time * 0.00035) * width * 0.07;
+    const driftB = motionPaused ? 0 : Math.cos(time * 0.00028) * height * 0.06;
+    const radA = Math.max(width, height) * 0.48;
+    const aurA = ctx.createRadialGradient(width * 0.2 + driftA, height * 0.18 - driftB, 0, width * 0.2 + driftA, height * 0.18 - driftB, radA);
+    aurA.addColorStop(0, `rgba(${rib1[0] | 0}, ${rib1[1] | 0}, ${rib1[2] | 0}, ${rib1[3].toFixed(2)})`);
+    aurA.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = aurA;
+    ctx.fillRect(0, 0, width, height);
 
-    if (orbEl) {
-      const orbX = lerp(width * 0.16, width * 0.84, globalProgress);
-      const arcHeight = Math.sin(globalProgress * Math.PI);
-      const orbY = height * 0.52 - arcHeight * (height * 0.34);
-      orbEl.style.transform = `translate3d(${orbX.toFixed(1)}px, ${orbY.toFixed(1)}px, 0)`;
+    const aurB = ctx.createRadialGradient(width * 0.82 - driftA, height * 0.8 + driftB, 0, width * 0.82 - driftA, height * 0.8 + driftB, radA);
+    aurB.addColorStop(0, `rgba(${rib2[0] | 0}, ${rib2[1] | 0}, ${rib2[2] | 0}, ${rib2[3].toFixed(2)})`);
+    aurB.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = aurB;
+    ctx.fillRect(0, 0, width, height);
+
+    // 3. Update SVG Horizon Silhouettes & HUD Only When Scroll Actually Changed
+    if (forceHorizonSync || Math.abs(sy - lastHorizonScroll) > 0.25) {
+      forceHorizonSync = false;
+      lastHorizonScroll = sy;
+
+      const hor = lerpArr(palA.horizon, palB.horizon, t);
+      if (horizonWrapEl) {
+        horizonWrapEl.style.color = `rgba(${hor[0] | 0}, ${hor[1] | 0}, ${hor[2] | 0}, ${hor[3].toFixed(2)})`;
+      }
+
+      const globalProgress = Math.min(1, Math.max(0, sy / Math.max(1, sharedScrollState.maxScroll)));
+      if (orbEl) {
+        const orbX = lerp(width * 0.16, width * 0.84, globalProgress);
+        const arcHeight = Math.sin(globalProgress * Math.PI);
+        const orbY = height * 0.52 - arcHeight * (height * 0.34);
+        orbEl.style.transform = `translate3d(${orbX.toFixed(1)}px, ${orbY.toFixed(1)}px, 0)`;
+      }
+
+      const hWeights = lerpArr(chA.horizons, chB.horizons, t);
+      const panShift = (globalProgress - 0.5) * 150 + sharedScrollState.smoothMouseX * 18;
+
+      if (mountainsEl) {
+        mountainsEl.style.opacity = hWeights[0].toFixed(2);
+        mountainsEl.style.transform = `translate3d(${(-panShift * 0.8).toFixed(1)}px, ${((1 - hWeights[0]) * 45).toFixed(1)}px, 0)`;
+      }
+      if (canopyEl) {
+        canopyEl.style.opacity = hWeights[1].toFixed(2);
+        canopyEl.style.transform = `translate3d(${(panShift * 1.1).toFixed(1)}px, ${((1 - hWeights[1]) * 38).toFixed(1)}px, 0)`;
+      }
+      if (wavesEl) {
+        wavesEl.style.opacity = hWeights[2].toFixed(2);
+        wavesEl.style.transform = `translate3d(${(-panShift * 1.35).toFixed(1)}px, ${((1 - hWeights[2]) * 34).toFixed(1)}px, 0)`;
+      }
+
+      const nearestIdx = t > 0.52 ? nextIdx : idx;
+      if (nearestIdx !== activeChapterIdx) {
+        activeChapterIdx = nearestIdx;
+        if (hudStepEl) hudStepEl.textContent = `0${nearestIdx + 1} / 06`;
+        if (hudTitleEl) hudTitleEl.textContent = BIOME_CHAPTERS[nearestIdx].title;
+        hudDots.forEach((d, di) => d.classList.toggle('active', di === nearestIdx));
+      }
     }
 
-    const hWeights = lerpArr(chA.horizons, chB.horizons, t);
-    const panShift = (globalProgress - 0.5) * 140;
+    const activeMode = BIOME_CHAPTERS[t > 0.52 ? nextIdx : idx].mode;
+    const warpLen = Math.min(22, Math.abs(vel) * 0.65);
 
-    if (mountainsEl) {
-      mountainsEl.style.opacity = hWeights[0].toFixed(2);
-      mountainsEl.style.transform = `translate3d(${(-panShift * 0.8).toFixed(1)}px, ${((1 - hWeights[0]) * 45).toFixed(1)}px, 0)`;
-    }
-    if (canopyEl) {
-      canopyEl.style.opacity = hWeights[1].toFixed(2);
-      canopyEl.style.transform = `translate3d(${(panShift * 1.1).toFixed(1)}px, ${((1 - hWeights[1]) * 38).toFixed(1)}px, 0)`;
-    }
-    if (wavesEl) {
-      wavesEl.style.opacity = hWeights[2].toFixed(2);
-      wavesEl.style.transform = `translate3d(${(-panShift * 1.35).toFixed(1)}px, ${((1 - hWeights[2]) * 34).toFixed(1)}px, 0)`;
-    }
-
-    const nearestIdx = t > 0.52 ? nextIdx : idx;
-    activeMode = BIOME_CHAPTERS[nearestIdx].mode;
-    if (nearestIdx !== activeChapterIdx) {
-      activeChapterIdx = nearestIdx;
-      if (hudStepEl) hudStepEl.textContent = `0${nearestIdx + 1} / 06`;
-      if (hudTitleEl) hudTitleEl.textContent = BIOME_CHAPTERS[nearestIdx].title;
-      hudDots.forEach((d, di) => d.classList.toggle('active', di === nearestIdx));
-    }
-  }
-
-  window.addEventListener(
-    'scroll',
-    () => {
-      const dy = window.scrollY - lastScrollY;
-      lastScrollY = window.scrollY;
-      scrollVelocity = Math.max(-22, Math.min(22, dy * 0.32));
-      applyScrollBiomeState();
-    },
-    { passive: true }
-  );
-
-  document.getElementById('theme-toggle-btn')?.addEventListener('click', () => {
-    requestAnimationFrame(applyScrollBiomeState);
-  });
-
-  function renderBiomeCanvas(time) {
-    ctx.clearRect(0, 0, width, height);
-
-    const motionPaused = document.documentElement.getAttribute('data-parallax') === 'off';
-    scrollVelocity *= 0.9;
-
-    const [r, g, b] = currentParticleRGB;
-
+    // 4. Render 3D Z-Depth Particles + Scroll-Velocity Light-Warp Streaks
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
 
       if (!motionPaused) {
         const sway = Math.sin(time * 0.0014 + p.phase) * 0.35 * p.z;
-        p.x += p.vx + sway;
-        p.y += p.vy - scrollVelocity * 0.42 * p.z;
+        p.x += p.vx + sway - sharedScrollState.smoothMouseX * 0.18 * p.z;
+        p.y += p.vy - vel * 0.48 * p.z;
 
-        // Gentle 3D cursor repulsion ripple on desktop
         const cdx = p.x - pointerX;
         const cdy = p.y - pointerY;
         const cDistSq = cdx * cdx + cdy * cdy;
@@ -2759,27 +3116,36 @@ function initScrollMorphingBackground() {
           p.y += (cdy / cDist) * push;
         }
 
-        if (p.y < -16) p.y = height + 16;
-        if (p.y > height + 16) p.y = -16;
-        if (p.x < -16) p.x = width + 16;
-        if (p.x > width + 16) p.x = -16;
+        if (p.y < -20) p.y = height + 20;
+        if (p.y > height + 20) p.y = -20;
+        if (p.x < -20) p.x = width + 20;
+        if (p.x > width + 20) p.x = -20;
       }
 
       const twinkle =
         activeMode === 'fireflies'
-          ? 0.22 + Math.abs(Math.sin(time * 0.003 + p.phase)) * 0.65
-          : 0.42;
+          ? 0.24 + Math.abs(Math.sin(time * 0.003 + p.phase)) * 0.65
+          : 0.44;
 
-      ctx.beginPath();
-      if (activeMode === 'bubbles') {
-        ctx.arc(p.x, p.y, p.r * 1.45, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.48)`;
-        ctx.lineWidth = 1.3;
+      if (warpLen > 2.2 && !motionPaused) {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p.x, p.y + (vel > 0 ? warpLen : -warpLen) * p.z);
+        ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${(twinkle * 0.65).toFixed(2)})`;
+        ctx.lineWidth = Math.max(1, p.r * 0.9);
         ctx.stroke();
       } else {
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${twinkle.toFixed(2)})`;
-        ctx.fill();
+        ctx.beginPath();
+        if (activeMode === 'bubbles') {
+          ctx.arc(p.x, p.y, p.r * 1.4, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.48)`;
+          ctx.lineWidth = 1.25;
+          ctx.stroke();
+        } else {
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${twinkle.toFixed(2)})`;
+          ctx.fill();
+        }
       }
 
       if (activeMode === 'neural') {
@@ -2788,8 +3154,8 @@ function initScrollMorphingBackground() {
           const dx = p.x - q.x;
           const dy = p.y - q.y;
           const distSq = dx * dx + dy * dy;
-          if (distSq < 13500) {
-            const alpha = (1 - distSq / 13500) * 0.22;
+          if (distSq < 12500) {
+            const alpha = (1 - distSq / 12500) * 0.22;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
@@ -2801,10 +3167,18 @@ function initScrollMorphingBackground() {
       }
     }
 
-    requestAnimationFrame(renderBiomeCanvas);
+    if (!document.hidden) {
+      requestAnimationFrame(renderBiomeCanvas);
+    }
   }
 
-  applyScrollBiomeState();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      forceHorizonSync = true;
+      requestAnimationFrame(renderBiomeCanvas);
+    }
+  });
+
   requestAnimationFrame(renderBiomeCanvas);
 }
 

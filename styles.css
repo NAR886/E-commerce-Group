@@ -5606,3 +5606,171 @@ main > section,
     transform: none !important;
   }
 }
+
+
+/* ==========================================================================
+   17. 60FPS HARDWARE-ACCELERATED DEEP 3D PARALLAX DIORAMA ENGINE
+   - Zero per-scroll-pixel Gaussian blur repaints (sky & aurora rendered on GPU canvas)
+   - Zero multi-card backdrop-filter thrashing on 30+ scrolling 3D cards
+   - Pure compositor-only transform3d across headings, badges, toolbars, cards & horizons
+   ========================================================================== */
+
+/* 17.1 Offload moving sky + 85px blurred aurora DOM layers to the single GPU canvas */
+html.canvas-biome-active .bg-sky-gradient,
+html.canvas-biome-active .bg-aurora-ribbon {
+  display: none !important;
+}
+
+.bg-celestial-orb {
+  filter: none;
+  background: radial-gradient(
+    circle,
+    rgba(251, 191, 36, 0.42) 0%,
+    rgba(52, 211, 153, 0.14) 44%,
+    transparent 70%
+  );
+  backface-visibility: hidden;
+}
+
+/* 17.2 3D Perspective Cyber-Eco Horizon Floor Grid (Pure GPU translate3d) */
+.bg-perspective-plane {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46vh;
+  max-height: 390px;
+  overflow: hidden;
+  perspective: 440px;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.52) 42%, rgba(0, 0, 0, 0.92) 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.52) 42%, rgba(0, 0, 0, 0.92) 100%);
+}
+
+.bg-perspective-grid {
+  position: absolute;
+  left: -24%;
+  right: -24%;
+  top: -30%;
+  bottom: -45%;
+  background-image:
+    linear-gradient(to right, rgba(16, 185, 129, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.16) 1px, transparent 1px);
+  background-size: 56px 56px;
+  transform-origin: 50% 0%;
+  transform: rotateX(73deg) translate3d(0, 0, 0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+[data-theme='dark'] .bg-perspective-grid {
+  background-image:
+    linear-gradient(to right, rgba(52, 211, 153, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.18) 1px, transparent 1px);
+}
+
+/* 17.3 Replace expensive 38x per-card backdrop-filter blurs with ultra-crisp, zero-overdraw
+   layered glassmorphic surfaces so 3D scrolling runs at locked 60-120fps */
+.ai-engine-card,
+.catalog-toolbar,
+.product-card,
+.ai-rec-card,
+.sdg-card,
+.step-card,
+.testimonial-card,
+.faq-block,
+.about-card,
+.team-card,
+.contact-form {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(248, 252, 255, 0.9) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    var(--shadow-sm);
+  contain: layout style;
+}
+
+[data-theme='dark'] .ai-engine-card,
+[data-theme='dark'] .catalog-toolbar,
+[data-theme='dark'] .product-card,
+[data-theme='dark'] .ai-rec-card,
+[data-theme='dark'] .sdg-card,
+[data-theme='dark'] .step-card,
+[data-theme='dark'] .testimonial-card,
+[data-theme='dark'] .faq-block,
+[data-theme='dark'] .about-card,
+[data-theme='dark'] .team-card,
+[data-theme='dark'] .contact-form {
+  background: linear-gradient(
+    160deg,
+    rgba(17, 33, 56, 0.93) 0%,
+    rgba(12, 24, 42, 0.9) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(148, 163, 184, 0.16),
+    var(--shadow-sm);
+}
+
+/* 17.4 Compositor-Driven 3D Parallax Actor Base
+   JS writes direct perspective() + translate3d() + rotateX/Y() + scale3d() with zero CSS transition lag */
+.p3d-actor {
+  backface-visibility: hidden;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* Disable competing CSS transform transitions on JS-driven 60fps lerp actors */
+.js-60fps-3d .p3d-actor,
+.js-60fps-3d .p3d-actor.reveal-up,
+.js-60fps-3d .p3d-actor.tilt-3d-surface,
+.js-60fps-3d .p3d-actor.mobile-3d-scroll-card {
+  opacity: 1;
+  transition: box-shadow 0.26s ease, border-color 0.26s ease, background-color 0.26s ease !important;
+}
+
+/* Preserve Rich Stereoscopic Inner Z-Depth Layers When Cards Tilt in 3D on Desktop */
+@media (hover: hover) and (pointer: fine) {
+  .p3d-card-3d {
+    transform-style: preserve-3d;
+  }
+
+  .ai-rec-card.p3d-card-3d .ai-rec-thumb,
+  .ai-rec-card.p3d-card-3d .ai-match-score {
+    transform: translateZ(22px);
+  }
+
+  .testimonial-card.p3d-card-3d .testimonial-stars,
+  .testimonial-card.p3d-card-3d .author-monogram {
+    transform: translateZ(24px);
+  }
+
+  .driver-feature-card.p3d-card-3d .driver-tag {
+    transform: translateZ(20px);
+  }
+
+  .driver-feature-card.p3d-card-3d .driver-highlights li {
+    transform: translateZ(24px);
+  }
+
+  .product-card.p3d-card-3d .price-now {
+    display: inline-block;
+    transform: translateZ(18px);
+  }
+}
+
+[data-parallax='off'] .p3d-actor,
+[data-parallax='off'] .bg-perspective-grid {
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p3d-actor,
+  .bg-perspective-grid {
+    transform: none !important;
+  }
+}

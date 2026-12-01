@@ -19,7 +19,7 @@
   />
 
   <!-- Main Stylesheet (versioned so Android & iOS browsers never serve stale cached CSS) -->
-  <link rel="stylesheet" href="styles.css?v=20261201-3d" />
+  <link rel="stylesheet" href="styles.css?v=20261201-60fps3d" />
 </head>
 <body>
   <!-- Scroll Depth Progress Indicator -->
@@ -41,8 +41,13 @@
     <!-- Orbiting Sun / Moon Celestial Body (Arcs over Pantai Sungai Pagar) -->
     <div class="bg-celestial-orb" id="bg-celestial-orb"></div>
 
-    <!-- 60fps Interactive Biome Particle Canvas -->
+    <!-- 60fps Interactive Biome Sky, Aurora & 3D Depth Particle Canvas -->
     <canvas class="biome-particle-canvas" id="biome-particle-canvas"></canvas>
+
+    <!-- GPU-Composited 3D Perspective Cyber-Eco Horizon Grid -->
+    <div class="bg-perspective-plane" aria-hidden="true">
+      <div class="bg-perspective-grid" id="bg-perspective-grid"></div>
+    </div>
 
     <!-- Shifting Multi-Biome UMSKAL Coastal & Campus Horizon Silhouettes -->
     <div class="bg-horizon-wrap">
@@ -858,6 +863,10 @@
          7B. VERIFIED UMSKAL CAMPUS VOICES & INTERACTIVE FAQ
          ===================================================================== -->
     <section class="social-proof-section parallax-scene" id="campus-voices">
+      <div class="section-3d-stage" aria-hidden="true">
+        <div class="floating-3d-ring ring-emerald" data-parallax-speed="0.2" data-mouse-depth="-18"></div>
+        <div class="floating-3d-cube cube-ocean" data-parallax-speed="-0.18" data-mouse-depth="20"></div>
+      </div>
       <div class="container">
         <div class="section-header reveal-up">
           <span class="eyebrow">Trusted Across FCI, FKAL &amp; UMSKAL Residential Colleges</span>
@@ -1034,6 +1043,10 @@
 
     <!-- ========== CONTACT US ========== -->
     <section class="contact-section parallax-scene" id="contact">
+      <div class="section-3d-stage" aria-hidden="true">
+        <div class="floating-3d-ring ring-cyan" data-parallax-speed="-0.18" data-mouse-depth="16"></div>
+        <div class="floating-3d-cube cube-ai" data-parallax-speed="0.16" data-mouse-depth="-16"></div>
+      </div>
       <div class="container">
         <div class="section-header reveal-up">
           <span class="eyebrow">We Reply On WhatsApp</span>
@@ -1584,6 +1597,6 @@
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
   <!-- Main Application Script (versioned so Android & iOS browsers never serve stale cached JS) -->
-  <script src="main.js?v=20261201-3d"></script>
+  <script src="main.js?v=20261201-60fps3d"></script>
 </body>
 </html>
