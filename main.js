@@ -29,15 +29,15 @@
 const INITIAL_PRODUCTS = [
   {
     id: 'umskal-01',
-    title: 'E-Commerce & Enterprise Systems Reference Pack (IE12103 / HC13)',
+    title: 'E-Commerce and Enterprise Systems Reference Pack (IE12103 HC13)',
     category: 'fci',
-    categoryLabel: 'FCI Tech & Multimedia',
+    categoryLabel: 'FCI Tech and Multimedia',
     price: 38,
     originalPrice: 115,
     co2Saved: 4.2,
     condition: 'Pre-Loved',
-    conditionNote: 'Like New (9.5/10) • Zero Highlighter Marks',
-    sellerName: 'Hafizuddin R. (BI22160084 • HC13)',
+    conditionNote: 'Like New (9.5/10), Zero Highlighter Marks',
+    sellerName: 'Hafizuddin R. (BI22160084, HC13)',
     sellerType: 'UMSKAL Student Seller',
     hub: 'Menara UMSKAL Lobby EcoLocker',
     rating: 4.9,
@@ -48,19 +48,19 @@ const INITIAL_PRODUCTS = [
     sdgs: ['SDG 12', 'SDG 4'],
     tags: ['fci', 'hc13', 'ie12103', 'textbook', 'book', 'coding', 'software', 'ecommerce', 'study'],
     description:
-      'Complete 2-book reference bundle covering digital e-commerce architecture, UI/UX design systems, and business computing for FCI UMSKAL HC13 coursework.'
+      'Complete 2 book reference bundle covering digital e-commerce architecture, UI and UX design systems, and business computing for FCI UMSKAL HC13 coursework.'
   },
   {
     id: 'umskal-02',
-    title: 'Wacom Intuos Pen Tablet + Extra Nibs (Tested for HC12 Multimedia)',
+    title: 'Wacom Intuos Pen Tablet with Extra Nibs (Tested for HC12 Multimedia)',
     category: 'fci',
-    categoryLabel: 'FCI Tech & Multimedia',
+    categoryLabel: 'FCI Tech and Multimedia',
     price: 68,
     originalPrice: 165,
     co2Saved: 6.8,
     condition: 'Pre-Loved',
-    conditionNote: '100% Pressure-Tested • USB Cable & Nib Kit Included',
-    sellerName: 'Alicia Liew (BI22160192 • HC12)',
+    conditionNote: '100% Pressure Tested, USB Cable and Nib Kit Included',
+    sellerName: 'Alicia Liew (BI22160192, HC12)',
     sellerType: 'UMSKAL Student Seller',
     hub: 'Menara UMSKAL Lobby EcoLocker',
     rating: 5.0,
@@ -71,19 +71,19 @@ const INITIAL_PRODUCTS = [
     sdgs: ['SDG 12', 'SDG 9', 'SDG 13'],
     tags: ['fci', 'hc12', 'multimedia', 'wacom', 'tablet', 'drawing', 'design', 'graphics', 'tech'],
     description:
-      '4096-level pressure-sensitive graphics tablet rehomed by a graduating FCI HC12 Multimedia Technology senior—saves a full week of Labuan courier wait time.'
+      '4096 level pressure sensitive graphics tablet rehomed by a graduating FCI HC12 Multimedia Technology senior, saving a full week of Labuan courier wait time.'
   },
   {
     id: 'umskal-03',
-    title: 'Ergonomic Foldable Aluminum Laptop Stand + 5-in-1 USB-C Hub',
+    title: 'Ergonomic Foldable Aluminum Laptop Stand and USB C Hub',
     category: 'fci',
-    categoryLabel: 'FCI Tech & Multimedia',
+    categoryLabel: 'FCI Tech and Multimedia',
     price: 42,
     originalPrice: 95,
     co2Saved: 5.1,
     condition: 'Pre-Loved',
-    conditionNote: '9/10 Condition • Anodized Recycled Aluminum',
-    sellerName: 'Danial Hakim (BI23160045 • HC13)',
+    conditionNote: '9/10 Condition, Anodized Recycled Aluminum',
+    sellerName: 'Danial Hakim (BI23160045, HC13)',
     sellerType: 'UMSKAL Student Seller',
     hub: 'Perpustakaan UMSKAL Foyer',
     rating: 4.8,
@@ -94,19 +94,19 @@ const INITIAL_PRODUCTS = [
     sdgs: ['SDG 12', 'SDG 3'],
     tags: ['fci', 'hc12', 'hc13', 'fkal', 'laptop', 'stand', 'usb', 'hub', 'ergonomic', 'tech', 'desk'],
     description:
-      '6-level height-adjustable aluminum stand paired with an HDMI + USB 3.0 Type-C hub for Podium/Dewan Utama presentations and Perpustakaan UMSKAL study sessions.'
+      '6 level height adjustable aluminum stand paired with an HDMI and USB 3.0 Type C hub for Podium, Dewan Utama presentations, and Perpustakaan UMSKAL study sessions.'
   },
   {
     id: 'umskal-04',
-    title: 'Casio fx-570EX ClassWiz Scientific & Statistical Calculator',
+    title: 'Casio fx 570EX ClassWiz Scientific and Statistical Calculator',
     category: 'fkal',
-    categoryLabel: 'FKAL Finance & Pitching',
+    categoryLabel: 'FKAL Finance and Pitching',
     price: 46,
     originalPrice: 105,
     co2Saved: 3.4,
     condition: 'Pre-Loved',
-    conditionNote: 'Authentic Hologram • Exam Compliant for FKAL & FCI',
-    sellerName: 'Siti Nurhaliza M. (BG22110311 • HE19)',
+    conditionNote: 'Authentic Hologram, Exam Compliant for FKAL and FCI',
+    sellerName: 'Siti Nurhaliza M. (BG22110311, HE19)',
     sellerType: 'UMSKAL Student Seller',
     hub: 'Perpustakaan UMSKAL Foyer',
     rating: 4.9,
@@ -117,19 +117,19 @@ const INITIAL_PRODUCTS = [
     sdgs: ['SDG 12', 'SDG 4'],
     tags: ['fkal', 'he19', 'he20', 'he21', 'he22', 'he23', 'calculator', 'casio', 'finance', 'statistics', 'exam'],
     description:
-      'Official UMSKAL examination-approved calculator essential for FKAL Quantitative Finance, Econometrics (HE23), and FCI Discrete Mathematics.'
+      'Official UMSKAL examination approved calculator essential for FKAL Quantitative Finance, Econometrics (HE23), and FCI Discrete Mathematics.'
   },
   {
     id: 'umskal-05',
-    title: 'KK Beta Rechargeable 3-Tone LED Eye-Care Study Desk Lamp',
+    title: 'KK Beta Rechargeable 3 Tone LED Eye Care Study Desk Lamp',
     category: 'dorm',
-    categoryLabel: 'KK Alpha, Beta & Mutiara',
+    categoryLabel: 'KK Alpha, Beta and Mutiara',
     price: 24,
     originalPrice: 59,
     co2Saved: 3.9,
     condition: 'Pre-Loved',
-    conditionNote: '9.5/10 • 4000mAh USB-C Battery Backup',
-    sellerName: 'Kelvin Liew (BI23160067 • KK Beta)',
+    conditionNote: '9.5/10, 4000mAh USB C Battery Backup',
+    sellerName: 'Kelvin Liew (BI23160067, KK Beta)',
     sellerType: 'UMSKAL Student Seller',
     hub: 'Kolej Kediaman Alpha & Beta Hub',
     rating: 4.8,
@@ -140,19 +140,19 @@ const INITIAL_PRODUCTS = [
     sdgs: ['SDG 12', 'SDG 7'],
     tags: ['lamp', 'led', 'hostel', 'dorm', 'alpha', 'beta', 'mutiara', 'light', 'study', 'desk'],
     description:
-      'Flicker-free warm/neutral/cool LED desk lamp with touch dimmer and rechargeable battery—ideal for late-night revision at Kolej Kediaman Alpha, Beta, or Mutiara.'
+      'Flicker free warm, neutral, and cool LED desk lamp with touch dimmer and rechargeable battery, ideal for late night revision at Kolej Kediaman Alpha, Beta, or Mutiara.'
   },
   {
     id: 'umskal-06',
-    title: 'KK Alpha Hostel-Safe 1.2L Non-Stick Multi-Cooker + Steamer (SIRIM)',
+    title: 'KK Alpha Hostel Safe 1.2L Non Stick Multi Cooker and Steamer (SIRIM)',
     category: 'dorm',
-    categoryLabel: 'KK Alpha, Beta & Mutiara',
+    categoryLabel: 'KK Alpha, Beta and Mutiara',
     price: 39,
     originalPrice: 88,
     co2Saved: 8.5,
     condition: 'Pre-Loved',
-    conditionNote: 'Sanitized • Low-Wattage 450W SIRIM Certified',
-    sellerName: 'Farah Nabila (BG22110150 • KK Alpha)',
+    conditionNote: 'Sanitized, Low Wattage 450W SIRIM Certified',
+    sellerName: 'Farah Nabila (BG22110150, KK Alpha)',
     sellerType: 'UMSKAL Student Seller',
     hub: 'Kolej Kediaman Alpha & Beta Hub',
     rating: 4.7,
@@ -163,19 +163,19 @@ const INITIAL_PRODUCTS = [
     sdgs: ['SDG 12', 'SDG 2'],
     tags: ['cooker', 'kettle', 'pot', 'hostel', 'dorm', 'alpha', 'beta', 'mutiara', 'cooking'],
     description:
-      'Low-wattage 450W dual-heat multi-cooker for quick dorm meals while cutting down single-use takeaway containers across UMSKAL residential blocks.'
+      'Low wattage 450W dual heat multi cooker for quick dorm meals while cutting down single use takeaway containers across UMSKAL residential blocks.'
   },
   {
     id: 'umskal-07',
-    title: 'KK Mutiara Foldable Bamboo Study Table + Mesh Lumbar Cushion',
+    title: 'KK Mutiara Foldable Bamboo Study Table with Mesh Lumbar Cushion',
     category: 'dorm',
-    categoryLabel: 'KK Alpha, Beta & Mutiara',
+    categoryLabel: 'KK Alpha, Beta and Mutiara',
     price: 32,
     originalPrice: 75,
     co2Saved: 6.2,
     condition: 'Pre-Loved',
-    conditionNote: 'Sturdy Frame • Cup & Tablet Slot Included',
-    sellerName: 'Mohd Syafiq (BG22110209 • KK Mutiara)',
+    conditionNote: 'Sturdy Frame, Cup and Tablet Slot Included',
+    sellerName: 'Mohd Syafiq (BG22110209, KK Mutiara)',
     sellerType: 'UMSKAL Student Seller',
     hub: 'Kolej Kediaman Mutiara & Anjung Siswa',
     rating: 4.8,
@@ -186,18 +186,18 @@ const INITIAL_PRODUCTS = [
     sdgs: ['SDG 12', 'SDG 11'],
     tags: ['table', 'desk', 'cushion', 'hostel', 'dorm', 'mutiara', 'alpha', 'beta', 'foldable', 'study'],
     description:
-      'Space-saving foldable bamboo bed/floor desk bundled with a breathable ergonomic backrest cushion—rehomed from Kolej Kediaman Mutiara.'
+      'Space saving foldable bamboo bed and floor desk bundled with a breathable ergonomic backrest cushion, rehomed from Kolej Kediaman Mutiara.'
   },
   {
     id: 'umskal-08',
-    title: 'UMSKAL EcoCampus Vacuum Insulated Tumbler 750ml (Navy & Gold)',
+    title: 'UMSKAL EcoCampus Vacuum Insulated Tumbler 750ml (Navy and Gold)',
     category: 'zerowaste',
-    categoryLabel: 'Anjung Siswa Zero-Waste',
+    categoryLabel: 'Anjung Siswa Zero Waste',
     price: 29,
     originalPrice: 45,
     co2Saved: 12.4,
     condition: 'New Eco-Product',
-    conditionNote: 'Brand New • Food-Grade 304 Recycled Steel',
+    conditionNote: 'Brand New, Food Grade 304 Recycled Steel',
     sellerName: 'UMSKAL Anjung Siswa Co-op',
     sellerType: 'UMSKAL Anjung Siswa Co-op',
     hub: 'Kolej Kediaman Mutiara & Anjung Siswa',
@@ -209,18 +209,18 @@ const INITIAL_PRODUCTS = [
     sdgs: ['SDG 12', 'SDG 13', 'SDG 14'],
     tags: ['tumbler', 'bottle', 'flask', 'umskal', 'anjung siswa', 'zero waste', 'plastic free', 'drink'],
     description:
-      'Official UMSKAL 24-hour cold insulated tumbler designed for Labuan’s coastal heat. Replaces 150+ single-use plastic cups per year at Anjung Siswa & hostel cafés.'
+      'Official UMSKAL 24 hour cold insulated tumbler designed for Labuan’s coastal heat. Replaces over 150 single use plastic cups per year at Anjung Siswa and hostel cafes.'
   },
   {
     id: 'umskal-09',
-    title: 'Collapsible Silicone "Zero-Tapau" Lunchbox + Wheat-Straw Cutlery',
+    title: 'Collapsible Silicone Zero Tapau Lunchbox with Wheat Straw Cutlery',
     category: 'zerowaste',
-    categoryLabel: 'Anjung Siswa Zero-Waste',
+    categoryLabel: 'Anjung Siswa Zero Waste',
     price: 22,
     originalPrice: 38,
     co2Saved: 9.6,
     condition: 'New Eco-Product',
-    conditionNote: 'Brand New • BPA-Free Microwave Safe',
+    conditionNote: 'Brand New, BPA Free Microwave Safe',
     sellerName: 'UMSKAL Anjung Siswa Co-op',
     sellerType: 'UMSKAL Anjung Siswa Co-op',
     hub: 'Kolej Kediaman Alpha & Beta Hub',
@@ -232,18 +232,18 @@ const INITIAL_PRODUCTS = [
     sdgs: ['SDG 12', 'SDG 11', 'SDG 13'],
     tags: ['tapau', 'dabao', 'lunchbox', 'container', 'cutlery', 'zero waste', 'plastic free', 'anjung siswa'],
     description:
-      'Folds flat to 3cm in your lecture bag! Eliminates polystyrene and plastic tapau bags at Kafe KK Alpha, KK Beta, KK Mutiara, and Anjung Siswa.'
+      'Folds flat to 3cm in your lecture bag. Eliminates polystyrene and plastic tapau bags at Kafe KK Alpha, KK Beta, KK Mutiara, and Anjung Siswa.'
   },
   {
     id: 'umskal-10',
-    title: 'UMSKAL Coastal 10,000mAh Solar-Assist Recycled Powerbank',
+    title: 'UMSKAL Coastal 10,000mAh Solar Assist Recycled Powerbank',
     category: 'zerowaste',
-    categoryLabel: 'Anjung Siswa Zero-Waste',
+    categoryLabel: 'Anjung Siswa Zero Waste',
     price: 64,
     originalPrice: 112,
     co2Saved: 7.3,
     condition: 'New Eco-Product',
-    conditionNote: 'Brand New • Recycled ABS Shell + Dual Fast Charge',
+    conditionNote: 'Brand New, Recycled ABS Shell with Dual Fast Charge',
     sellerName: 'UMSKAL Anjung Siswa Co-op',
     sellerType: 'UMSKAL Anjung Siswa Co-op',
     hub: 'Menara UMSKAL Lobby EcoLocker',
@@ -255,19 +255,19 @@ const INITIAL_PRODUCTS = [
     sdgs: ['SDG 7', 'SDG 12', 'SDG 13'],
     tags: ['solar', 'powerbank', 'charger', 'battery', 'sungai pagar', 'tech', 'zero waste'],
     description:
-      'Post-consumer recycled shell with monocrystalline solar trickle-charging—handy for full-day classes across Podium, Menara UMSKAL, and Sungai Pagar outdoor events.'
+      'Post consumer recycled shell with monocrystalline solar trickle charging, handy for full day classes across Podium, Menara UMSKAL, and Sungai Pagar outdoor events.'
   },
   {
     id: 'umskal-11',
-    title: 'Executive Corporate Pitching & Viva Blazer (Unisex M/L, Navy)',
+    title: 'Executive Corporate Pitching and Viva Blazer (Unisex M and L, Navy)',
     category: 'fkal',
-    categoryLabel: 'FKAL Finance & Pitching',
+    categoryLabel: 'FKAL Finance and Pitching',
     price: 35,
     originalPrice: 98,
     co2Saved: 5.7,
     condition: 'Pre-Loved',
-    conditionNote: 'Dry-Cleaned & Steam-Pressed • Zero Wear Marks',
-    sellerName: 'Azri Syahmi (BG22110098 • HE20)',
+    conditionNote: 'Dry Cleaned and Steam Pressed, Zero Wear Marks',
+    sellerName: 'Azri Syahmi (BG22110098, HE20)',
     sellerType: 'UMSKAL Student Seller',
     hub: 'Dewan Utama (DU) & Podium Atrium',
     rating: 4.9,
@@ -282,14 +282,14 @@ const INITIAL_PRODUCTS = [
   },
   {
     id: 'umskal-12',
-    title: 'International Finance, Banking & Islamic Fin. Pack (HE19/20/21)',
+    title: 'International Finance, Banking and Islamic Finance Pack (HE19 to HE21)',
     category: 'fkal',
-    categoryLabel: 'FKAL Finance & Pitching',
+    categoryLabel: 'FKAL Finance and Pitching',
     price: 28,
     originalPrice: 78,
     co2Saved: 3.8,
     condition: 'Pre-Loved',
-    conditionNote: 'Includes Past-Year Tutorial Solutions + Recycled Pad',
+    conditionNote: 'Includes Past Year Tutorial Solutions and Recycled Pad',
     sellerName: 'FKAL Dean’s List Study Circle',
     sellerType: 'UMSKAL Student Seller',
     hub: 'Perpustakaan UMSKAL Foyer',
@@ -301,18 +301,18 @@ const INITIAL_PRODUCTS = [
     sdgs: ['SDG 12', 'SDG 4'],
     tags: ['fkal', 'he19', 'he20', 'he21', 'he22', 'he23', 'finance', 'banking', 'islamic', 'book', 'notes'],
     description:
-      'Curated Labuan IOFC offshore banking, corporate finance, and Shariah governance reference book + 100% recycled summary pad for FKAL undergraduates.'
+      'Curated Labuan IOFC offshore banking, corporate finance, and Shariah governance reference book with a 100% recycled summary pad for FKAL undergraduates.'
   },
   {
     id: 'umskal-13',
     title: 'Refurbished Keychron Wireless Mechanical Keyboard (Quiet Tactile)',
     category: 'fci',
-    categoryLabel: 'FCI Tech & Multimedia',
+    categoryLabel: 'FCI Tech and Multimedia',
     price: 78,
     originalPrice: 169,
     co2Saved: 9.1,
     condition: 'Pre-Loved',
-    conditionNote: 'Cleaned & Lubed Switches • Mac/Windows Dual Layout',
+    conditionNote: 'Cleaned and Lubed Switches, Mac and Windows Layout',
     sellerName: 'PMFKI UMSKAL Tech Rehab',
     sellerType: 'UMSKAL Student Seller',
     hub: 'Menara UMSKAL Lobby EcoLocker',
@@ -324,19 +324,19 @@ const INITIAL_PRODUCTS = [
     sdgs: ['SDG 12', 'SDG 9'],
     tags: ['fci', 'hc12', 'hc13', 'pmfki', 'keyboard', 'mechanical', 'coding', 'programming', 'wireless', 'tech'],
     description:
-      'Refurbished by FCI UMSKAL student association (PMFKI) technicians to eliminate island e-waste. Quiet tactile switches suitable for Perpustakaan UMSKAL.'
+      'Refurbished by FCI UMSKAL student association (PMFKI) technicians to eliminate island electronic waste. Quiet tactile switches suitable for Perpustakaan UMSKAL.'
   },
   {
     id: 'umskal-14',
-    title: 'Sungai Pagar Upcycled Sea-Glass & Paracord UMSKAL Matric Lanyard',
+    title: 'Sungai Pagar Upcycled Sea Glass and Paracord UMSKAL Matric Lanyard',
     category: 'coastal',
     categoryLabel: 'Sungai Pagar Coastal Crafts',
     price: 18,
     originalPrice: 28,
     co2Saved: 1.9,
     condition: 'New Eco-Product',
-    conditionNote: 'Handcrafted at UMSKAL • Recycled Marine Cord & ID Sleeve',
-    sellerName: 'UMSKAL Sungai Pagar Eco-Makers',
+    conditionNote: 'Handcrafted at UMSKAL, Recycled Marine Cord and ID Sleeve',
+    sellerName: 'UMSKAL Sungai Pagar Eco Makers',
     sellerType: 'UMSKAL Coastal Maker',
     hub: 'Dewan Utama (DU) & Podium Atrium',
     rating: 5.0,
@@ -347,7 +347,7 @@ const INITIAL_PRODUCTS = [
     sdgs: ['SDG 14', 'SDG 12', 'SDG 11'],
     tags: ['sungai pagar', 'coastal', 'lanyard', 'matric', 'id', 'craft', 'gift', 'umskal', 'ocean'],
     description:
-      'Braided from recovered marine cordage with smooth Pantai Sungai Pagar sea-glass accents and a dual-slot UMSKAL student matric & hostel access card holder.'
+      'Braided from recovered marine cordage with smooth Pantai Sungai Pagar sea glass accents and a dual slot UMSKAL student matric and hostel access card holder.'
   },
   {
     id: 'umskal-15',
@@ -358,8 +358,8 @@ const INITIAL_PRODUCTS = [
     originalPrice: 44,
     co2Saved: 4.6,
     condition: 'New Eco-Product',
-    conditionNote: 'Diverts 18 Shoreline PET Bottles • Padded Laptop Sleeve',
-    sellerName: 'UMSKAL Beach Clean-Up Collective',
+    conditionNote: 'Diverts 18 Shoreline PET Bottles, Padded Laptop Sleeve',
+    sellerName: 'UMSKAL Beach Clean Up Collective',
     sellerType: 'UMSKAL Coastal Maker',
     hub: 'Kolej Kediaman Mutiara & Anjung Siswa',
     rating: 4.9,
@@ -370,19 +370,19 @@ const INITIAL_PRODUCTS = [
     sdgs: ['SDG 14', 'SDG 12', 'SDG 13'],
     tags: ['sungai pagar', 'pantai', 'ocean', 'plastic', 'tote', 'bag', 'coastal', 'craft', 'hc12', 'zero waste'],
     description:
-      'Heavy-duty lecture tote woven from South China Sea plastic bottles collected during UMSKAL student beach clean-ups, screen-printed by HC12 Multimedia designers.'
+      'Heavy duty lecture tote woven from South China Sea plastic bottles collected during UMSKAL student beach clean ups, screen printed by HC12 Multimedia designers.'
   },
   {
     id: 'umskal-16',
-    title: 'Labuan Upcycled Driftwood & Pandan Desk Caddy Set (HC12 Studio)',
+    title: 'Labuan Upcycled Driftwood and Pandan Desk Caddy Set (HC12 Studio)',
     category: 'coastal',
     categoryLabel: 'Sungai Pagar Coastal Crafts',
     price: 32,
     originalPrice: 50,
     co2Saved: 3.5,
     condition: 'New Eco-Product',
-    conditionNote: 'Reclaimed Sungai Pagar Driftwood • Zero Varnish VOCs',
-    sellerName: 'HC12 Creative Eco-Studio UMSKAL',
+    conditionNote: 'Reclaimed Sungai Pagar Driftwood, Zero Varnish VOCs',
+    sellerName: 'HC12 Creative Eco Studio UMSKAL',
     sellerType: 'UMSKAL Coastal Maker',
     hub: 'Menara UMSKAL Lobby EcoLocker',
     rating: 4.9,
@@ -393,7 +393,7 @@ const INITIAL_PRODUCTS = [
     sdgs: ['SDG 14', 'SDG 15', 'SDG 12'],
     tags: ['sungai pagar', 'driftwood', 'pandan', 'organizer', 'desk', 'hostel', 'craft', 'gift', 'hc12'],
     description:
-      'Stationery & phone stand crafted from sun-cured Pantai Sungai Pagar driftwood paired with two handwoven pandan mug coasters for hostel desks or Menara offices.'
+      'Stationery and phone stand crafted from sun cured Pantai Sungai Pagar driftwood paired with two handwoven pandan mug coasters for hostel desks or Menara offices.'
   }
 ];
 
@@ -759,9 +759,9 @@ function renderCatalog() {
 
   if (statusEl) {
     const parts = [`Showing ${results.length} of ${state.products.length} verified UMSKAL items`];
-    if (summaryNote) parts.push(`✦ ${summaryNote}`);
-    if (state.wishlistOnly) parts.push('♥ Saved Wishlist Filter Active');
-    statusEl.textContent = parts.join(' • ');
+    if (summaryNote) parts.push(summaryNote);
+    if (state.wishlistOnly) parts.push('Saved Wishlist Filter Active');
+    statusEl.textContent = parts.join(', ');
   }
 
   if (!grid) return;
@@ -795,8 +795,8 @@ function renderCatalog() {
         <article class="product-card tilt-3d-surface mobile-3d-scroll-card" data-id="${escapeHTML(item.id)}">
           <div class="product-art-wrap" data-quickview="${escapeHTML(item.id)}">
             <div class="product-badges-top">
-              <span class="badge-condition">${escapeHTML(item.condition)}</span>
-              ${discountPct > 0 ? `<span class="badge-discount">-${discountPct}%</span>` : ''}
+              <span class="badge-condition">${escapeHTML(item.condition.replace(/-/g, ' '))}</span>
+              ${discountPct > 0 ? `<span class="badge-discount">Save ${discountPct}%</span>` : ''}
             </div>
             <button
               type="button"
@@ -806,7 +806,7 @@ function renderCatalog() {
             >
               ${isSaved ? '♥' : '♡'}
             </button>
-            <span class="product-co2-chip">−${item.co2Saved.toFixed(1)} kg CO₂e</span>
+            <span class="product-co2-chip">${item.co2Saved.toFixed(1)} kg CO₂e saved</span>
             ${renderProductSVG(item.artType)}
           </div>
 
@@ -827,7 +827,7 @@ function renderCatalog() {
 
             <div class="product-stock-row">
               <span class="stock-pill ${isUniquePreLoved ? 'scarce' : ''}">
-                ● ${isUniquePreLoved ? '1 Left (Single Pre-Loved)' : 'In Anjung Siswa Stock'}
+                ${isUniquePreLoved ? '1 Left (Single Pre Loved)' : 'In Anjung Siswa Stock'}
               </span>
               <span class="hub-micro-tag">${escapeHTML(shortHub)}</span>
             </div>
@@ -844,7 +844,7 @@ function renderCatalog() {
                   Inspect
                 </button>
                 <button type="button" class="btn btn-sm btn-primary" data-addcart="${escapeHTML(item.id)}">
-                  + Add
+                  Add
                 </button>
               </div>
             </div>
@@ -899,16 +899,16 @@ function runSmartAIRecommender() {
   const programmeBadges = {
     hc13: 'FCI HC13 Match',
     hc12: 'FCI HC12 Match',
-    fkal_fin: 'FKAL HE19/20 Match',
-    fkal_isl: 'FKAL HE21–23 Match',
-    hostel: 'KK Alpha/Beta/Mutiara',
+    fkal_fin: 'FKAL HE19 and HE20 Match',
+    fkal_isl: 'FKAL HE21 to HE23 Match',
+    hostel: 'KK Alpha, Beta and Mutiara',
     staff: 'UMSKAL Staff Pick'
   };
 
   const goalLabels = {
-    semester: 'Coursework & Viva',
+    semester: 'Coursework and Viva',
     hostel: 'Hostel Comfort',
-    zerowaste: 'Anjung Siswa Zero-Waste',
+    zerowaste: 'Anjung Siswa Zero Waste',
     coastal: 'Sungai Pagar Craft'
   };
 
@@ -991,18 +991,18 @@ function runSmartAIRecommender() {
     summaryBanner.innerHTML = `
       <div class="ai-summary-copy">
         <h3>
-          <span>✦ Curated ${chosen.length}-Item UMSKAL Kit Ready</span>
+          <span>Curated ${chosen.length} Item UMSKAL Kit Ready</span>
           <span class="ai-confidence-pill">${avgConfidence}% Confidence Score</span>
         </h3>
         <p>
-          Bundle Subtotal: <strong>RM ${runningTotal.toFixed(2)}</strong> &rarr;
+          Bundle Subtotal: <strong>RM ${runningTotal.toFixed(2)}</strong>,
           With 10% AI Bundle Promo (<code>AIBUNDLE10</code>):
-          <strong class="text-emerald">RM ${discountedTotal}</strong> &bull;
+          <strong class="text-emerald">RM ${discountedTotal}</strong>,
           Avoids <strong>${bundleCo2.toFixed(1)} kg CO₂e</strong>
         </p>
       </div>
       <button type="button" class="btn btn-primary" id="add-ai-bundle-btn">
-        Add Full UMSKAL Kit (-10% Off)
+        Add Full UMSKAL Kit (10% Off)
       </button>
     `;
 
@@ -1017,7 +1017,7 @@ function runSmartAIRecommender() {
       };
       updateCartUI();
       openCartDrawer();
-      showToast(`Added ${chosen.length}-item UMSKAL AI Kit + 10% AIBUNDLE10 discount!`);
+      showToast(`Added ${chosen.length} item UMSKAL AI Kit with 10% AIBUNDLE10 discount`);
     });
   }
 
@@ -1032,7 +1032,7 @@ function runSmartAIRecommender() {
                 ${renderProductSVG(product.artType)}
               </div>
               <div>
-                <span class="ai-match-score">✦ ${matchConfidence}% AI Match</span>
+                <span class="ai-match-score">${matchConfidence}% AI Match</span>
                 <h4 class="ai-rec-title" data-quickview="${escapeHTML(product.id)}">
                   ${escapeHTML(product.title)}
                 </h4>
@@ -1049,7 +1049,7 @@ function runSmartAIRecommender() {
               <span class="price-old">RM ${product.originalPrice}</span>
             </div>
             <button type="button" class="btn btn-sm btn-primary" data-addcart="${escapeHTML(product.id)}">
-              + Add Item
+              Add Item
             </button>
           </div>
         </article>
@@ -1128,7 +1128,7 @@ function addToCart(productId, qty = 1, silent = false) {
   }
 
   if (!silent) {
-    showToast(`Added "${product.title.slice(0, 34)}..." (−${product.co2Saved}kg CO₂e)`);
+    showToast(`Added "${product.title.slice(0, 34)}..." (${product.co2Saved}kg CO₂e saved)`);
   }
 }
 
@@ -1218,13 +1218,13 @@ function updateCartUI() {
         <div class="cart-item-info">
           <div class="cart-item-title">${escapeHTML(item.title)}</div>
           <div class="cart-item-sub">
-            RM ${item.price} each &bull; 🌿 ${(item.co2Saved * item.qty).toFixed(1)} kg CO₂e
+            RM ${item.price} each, ${(item.co2Saved * item.qty).toFixed(1)} kg CO₂e saved
           </div>
           <div class="cart-item-controls">
             <div class="qty-group">
-              <button type="button" class="qty-btn" data-qty-delta="-1" data-id="${escapeHTML(item.id)}">−</button>
+              <button type="button" class="qty-btn" data-qty-delta="-1" data-id="${escapeHTML(item.id)}" aria-label="Decrease quantity">-</button>
               <span class="qty-val">${item.qty}</span>
-              <button type="button" class="qty-btn" data-qty-delta="1" data-id="${escapeHTML(item.id)}">+</button>
+              <button type="button" class="qty-btn" data-qty-delta="1" data-id="${escapeHTML(item.id)}" aria-label="Increase quantity">+</button>
             </div>
             <button type="button" class="remove-btn" data-remove="${escapeHTML(item.id)}">Remove</button>
           </div>
@@ -1267,10 +1267,10 @@ function openQuickViewModal(productId) {
       <div>
         <div class="qv-art-box">${renderProductSVG(product.artType)}</div>
         <div class="qv-eco-box">
-          <strong>🌍 Verified UMSKAL Sustainability Breakdown</strong>
+          <strong>Verified UMSKAL Sustainability Breakdown</strong>
           <p style="margin-top: 5px;">
-            Choosing this item avoids <strong>${product.co2Saved.toFixed(1)} kg CO₂e</strong>—equivalent
-            to diverting ~<strong>${bottlesEquiv} plastic bottles</strong> from Pantai Sungai Pagar.
+            Choosing this item avoids <strong>${product.co2Saved.toFixed(1)} kg CO₂e</strong>, equivalent
+            to diverting about <strong>${bottlesEquiv} plastic bottles</strong> from Pantai Sungai Pagar.
           </p>
           <div style="margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap;">
             ${(product.sdgs || []).map((s) => `<code>${escapeHTML(s)}</code>`).join('')}
@@ -1283,10 +1283,9 @@ function openQuickViewModal(productId) {
         <h2 id="modal-product-title" style="font-size: 1.4rem; margin-bottom: 8px;">
           ${escapeHTML(product.title)}
         </h2>
-        <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 12px; font-size: 0.86rem;">
+        <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 12px; font-size: 0.86rem; flex-wrap: wrap;">
           <span class="product-rating">★ ${product.rating.toFixed(1)} (${product.reviews} UMSKAL reviews)</span>
-          <span>&bull;</span>
-          <strong>${escapeHTML(product.condition)}</strong>
+          <strong>${escapeHTML(product.condition.replace(/-/g, ' '))}</strong>
         </div>
 
         <div class="price-block" style="margin-bottom: 12px;">
@@ -1300,14 +1299,14 @@ function openQuickViewModal(productId) {
         </p>
 
         <div class="qv-seller-card">
-          <div><strong>✓ UMSKAL Seller:</strong> ${escapeHTML(product.sellerName)} (${escapeHTML(product.sellerType)})</div>
+          <div><strong>UMSKAL Seller:</strong> ${escapeHTML(product.sellerName)} (${escapeHTML(product.sellerType)})</div>
           <div style="margin-top: 4px;"><strong>Condition Note:</strong> ${escapeHTML(product.conditionNote)}</div>
-          <div style="margin-top: 4px;"><strong>📍 UMSKAL Pickup Hub:</strong> ${escapeHTML(product.hub)}</div>
+          <div style="margin-top: 4px;"><strong>UMSKAL Pickup Hub:</strong> ${escapeHTML(product.hub)}</div>
         </div>
 
         <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px;">
           <button type="button" class="btn btn-primary btn-lg" id="qv-add-btn">
-            Add to EcoCart — RM ${product.price}
+            Add to EcoCart (RM ${product.price})
           </button>
           <button type="button" class="btn btn-outline" id="qv-ask-ai-btn">
             Ask EcoBot About Item
@@ -1407,7 +1406,7 @@ function openCheckoutModal() {
   const successView = document.getElementById('order-success-view');
   const hubPreview = document.getElementById('checkout-hub-preview');
 
-  if (hubPreview) hubPreview.textContent = `${state.selectedHub} • Zero-Emission Pickup`;
+  if (hubPreview) hubPreview.textContent = `${state.selectedHub}, Zero Emission Pickup`;
   if (formView) formView.classList.remove('hidden');
   if (successView) successView.classList.add('hidden');
   document.getElementById('payment-step-view')?.classList.add('hidden');
@@ -1434,7 +1433,7 @@ function renderCheckoutSummaryBox() {
       discount > 0
         ? `<div style="display: flex; justify-content: space-between; margin-bottom: 5px; color: var(--eco-emerald-600);">
             <span>Promo Discount</span>
-            <span>-RM ${discount.toFixed(2)}</span>
+            <span>Save RM ${discount.toFixed(2)}</span>
            </div>`
         : ''
     }
@@ -1447,7 +1446,7 @@ function renderCheckoutSummaryBox() {
       <strong>RM ${finalPayable.toFixed(2)}</strong>
     </div>
     <div style="margin-top: 8px; font-size: 0.78rem; color: var(--eco-emerald-600); font-weight: 600;">
-      🌿 Order Carbon Offset: +${totalCo2.toFixed(1)} kg CO₂e logged to UMSKAL Ledger
+      Order Carbon Offset: ${totalCo2.toFixed(1)} kg CO₂e logged to UMSKAL Ledger
     </div>
   `;
 }
@@ -1467,12 +1466,12 @@ function handleSellItemSubmit(e) {
   const desc = document.getElementById('sell-desc').value.trim();
 
   const catMeta = {
-    fci: { label: 'FCI Tech & Multimedia', art: 'books', co2: 4.8 },
-    fkal: { label: 'FKAL Finance & Pitching', art: 'finbooks', co2: 4.2 },
-    dorm: { label: 'KK Alpha, Beta & Mutiara', art: 'lamp', co2: 5.2 },
-    zerowaste: { label: 'Anjung Siswa Zero-Waste', art: 'tumbler', co2: 8.4 },
+    fci: { label: 'FCI Tech and Multimedia', art: 'books', co2: 4.8 },
+    fkal: { label: 'FKAL Finance and Pitching', art: 'finbooks', co2: 4.2 },
+    dorm: { label: 'KK Alpha, Beta and Mutiara', art: 'lamp', co2: 5.2 },
+    zerowaste: { label: 'Anjung Siswa Zero Waste', art: 'tumbler', co2: 8.4 },
     coastal: { label: 'Sungai Pagar Coastal Crafts', art: 'totebag', co2: 3.9 }
-  }[category] || { label: 'UMSKAL Eco-Item', art: 'books', co2: 4.0 };
+  }[category] || { label: 'UMSKAL Eco Item', art: 'books', co2: 4.0 };
 
   const newItem = {
     id: `umskal-custom-${Date.now()}`,
@@ -1520,8 +1519,8 @@ function updateBotModeBadge() {
   const badge = document.getElementById('bot-mode-badge');
   if (!badge) return;
   badge.textContent = getSessionGeminiKey()
-    ? '⚡ Live Gemini 2.5 Flash Active'
-    : '● Smart Local AI Active';
+    ? 'Live Gemini 2.5 Flash Active'
+    : 'Smart Local AI Active';
 }
 
 function appendChatMessage(role, htmlContent, suggestedProducts = []) {
@@ -1542,10 +1541,10 @@ function appendChatMessage(role, htmlContent, suggestedProducts = []) {
           <div class="chat-mini-card">
             <div class="chat-mini-info">
               <strong>${escapeHTML(p.title)}</strong>
-              <span>RM ${p.price} &bull; −${p.co2Saved} kg CO₂e</span>
+              <span>RM ${p.price}, ${p.co2Saved} kg CO₂e saved</span>
             </div>
             <button type="button" class="btn btn-sm btn-primary" data-chat-add="${escapeHTML(p.id)}">
-              + Cart
+              Add
             </button>
           </div>
         `
@@ -1594,7 +1593,7 @@ function generateLocalSmartAIResponse(userMessage) {
   // 2. UMSKAL EcoLocker / Pickup / Payment Logistics
   if (q.includes('locker') || q.includes('ecolocker') || q.includes('pickup') || q.includes('where') || q.includes('menara') || q.includes('pay') || q.includes('duitnow')) {
     return {
-      html: `<strong>📍 UMSKAL Smart EcoLocker &amp; Payment Guide:</strong><br>• <strong>5 UMSKAL Hubs:</strong> Menara UMSKAL Lobby, Perpustakaan UMSKAL Foyer, Dewan Utama (DU) &amp; Podium Atrium, KK Alpha &amp; Beta, and KK Mutiara / Anjung Siswa.<br>• <strong>Collection:</strong> Pay via DuitNow QR or FPX to receive an instant <strong>6-digit Locker PIN</strong>.<br>• Need hostel block drop-off? Select <strong>UMSKAL Student Bicycle Runner (+RM 2.00)</strong>!`,
+      html: `<strong>UMSKAL Smart EcoLocker and Payment Guide:</strong><br>1. <strong>5 UMSKAL Hubs:</strong> Menara UMSKAL Lobby, Perpustakaan UMSKAL Foyer, Dewan Utama (DU) and Podium Atrium, KK Alpha and Beta, and KK Mutiara and Anjung Siswa.<br>2. <strong>Collection:</strong> Pay via DuitNow QR or FPX to receive an instant <strong>6 digit Locker PIN</strong>.<br>3. Need hostel block drop off? Select <strong>UMSKAL Student Bicycle Runner (RM 2.00)</strong>.`,
       products: []
     };
   }
@@ -1602,7 +1601,7 @@ function generateLocalSmartAIResponse(userMessage) {
   // 3. Selling / Listing Pre-Loved Items at UMSKAL
   if (q.includes('sell') || q.includes('list my') || q.includes('rehome')) {
     return {
-      html: `Any active <strong>FCI (HC12/HC13)</strong> or <strong>FKAL (HE19–HE23)</strong> student can list items free! Click <strong>"+ List Item"</strong> in the header, choose your UMSKAL drop-off locker, and your listing goes live immediately with a CO<sub>2</sub>e impact badge.`,
+      html: `Any active <strong>FCI (HC12 and HC13)</strong> or <strong>FKAL (HE19 to HE23)</strong> student can list items free. Click <strong>"List Item"</strong> in the header, choose your UMSKAL drop off locker, and your listing goes live immediately with a CO<sub>2</sub>e impact badge.`,
       products: []
     };
   }
@@ -1611,7 +1610,7 @@ function generateLocalSmartAIResponse(userMessage) {
   if (q.includes('co2') || q.includes('carbon') || q.includes('sdg') || q.includes('environment') || q.includes('biodiversity')) {
     const topEco = [...state.products].sort((a, b) => b.co2Saved - a.co2Saved).slice(0, 3);
     return {
-      html: `KALoop supports Malaysia’s <strong>Environment &amp; Biodiversity</strong> driver and <strong>UN SDGs 11, 12 &amp; 13</strong> across W.P. Labuan. Here are UMSKAL’s top 3 carbon-saving items:`,
+      html: `KALoop supports Malaysia’s <strong>Environment and Biodiversity</strong> driver and <strong>UN SDGs 11, 12 and 13</strong> across W.P. Labuan. Here are UMSKAL’s top 3 carbon saving items:`,
       products: topEco
     };
   }
@@ -1627,7 +1626,7 @@ function generateLocalSmartAIResponse(userMessage) {
       .filter((p) => (p.faculties.includes('hc13') || p.faculties.includes('hc12')) && p.price <= cap)
       .slice(0, 3);
     return {
-      html: `Here are my top <strong>FCI UMSKAL (HC12 Multimedia &amp; HC13 Business Computing / E-Commerce)</strong> picks ready at Menara UMSKAL &amp; Perpustakaan:`,
+      html: `Here are my top <strong>FCI UMSKAL (HC12 Multimedia and HC13 Business Computing and E-Commerce)</strong> picks ready at Menara UMSKAL and Perpustakaan:`,
       products: fciPicks
     };
   }
@@ -1636,7 +1635,7 @@ function generateLocalSmartAIResponse(userMessage) {
   if (q.includes('fkal') || q.includes('he19') || q.includes('he20') || q.includes('he21') || q.includes('he22') || q.includes('he23') || q.includes('finance') || q.includes('blazer') || q.includes('banking')) {
     const fkalPicks = state.products.filter((p) => p.category === 'fkal').slice(0, 3);
     return {
-      html: `For <strong>FKAL (HE19–HE23 International Finance &amp; Banking)</strong> presentations and exams at Dewan Utama &amp; Podium, here are our top verified items:`,
+      html: `For <strong>FKAL (HE19 to HE23 International Finance and Banking)</strong> presentations and exams at Dewan Utama and Podium, here are our top verified items:`,
       products: fkalPicks
     };
   }
@@ -1645,7 +1644,7 @@ function generateLocalSmartAIResponse(userMessage) {
   if (q.includes('sungai pagar') || q.includes('pantai') || q.includes('coastal') || q.includes('craft') || q.includes('tote') || q.includes('ocean')) {
     const coastalPicks = state.products.filter((p) => p.category === 'coastal');
     return {
-      html: `Our <strong>Pantai Sungai Pagar Coastal Collection</strong> turns UMSKAL beach clean-up plastics and driftwood into student-crafted campus essentials:`,
+      html: `Our <strong>Pantai Sungai Pagar Coastal Collection</strong> turns UMSKAL beach clean up plastics and driftwood into student crafted campus essentials:`,
       products: coastalPicks
     };
   }
@@ -1654,7 +1653,7 @@ function generateLocalSmartAIResponse(userMessage) {
   if (q.includes('hostel') || q.includes('dorm') || q.includes('alpha') || q.includes('beta') || q.includes('mutiara') || q.includes('tapau')) {
     const dormPicks = state.products.filter((p) => p.category === 'dorm' || p.id === 'umskal-09').slice(0, 3);
     return {
-      html: `Staying at <strong>Kolej Kediaman Alpha, Beta, or Mutiara</strong>? These SIRIM-certified &amp; zero-tapau dorm essentials are ready for campus pickup:`,
+      html: `Staying at <strong>Kolej Kediaman Alpha, Beta, or Mutiara</strong>? These SIRIM certified and zero tapau dorm essentials are ready for campus pickup:`,
       products: dormPicks
     };
   }
@@ -1692,7 +1691,7 @@ function generateLocalSmartAIResponse(userMessage) {
 
   const featured = [state.products[0], state.products[7], state.products[14]].filter(Boolean);
   return {
-    html: `Salam Sejahtera Warga <strong>UMSKAL</strong>! 🌿 Ask me for:<br>• <em>"HC13 E-Commerce kit under RM120"</em><br>• <em>"FKAL HE19 finance &amp; blazer"</em><br>• <em>"KK Alpha &amp; Beta hostel items under RM35"</em><br><br>Here are 3 top picks at Jalan Sungai Pagar:`,
+    html: `Salam Sejahtera Warga <strong>UMSKAL</strong>! Ask me for:<br>1. <em>"HC13 E-Commerce kit under RM120"</em><br>2. <em>"FKAL HE19 finance and blazer"</em><br>3. <em>"KK Alpha and Beta hostel items under RM35"</em><br><br>Here are 3 top picks at Jalan Sungai Pagar:`,
     products: featured
   };
 }
@@ -1766,7 +1765,7 @@ function initChatbotGreeting() {
   log.innerHTML = '';
   appendChatMessage(
     'bot',
-    `👋 <strong>Hello Warga UMSKAL!</strong> I’m your <strong>UMSKAL EcoBot AI</strong>. I can build bundles for <strong>FCI (HC12/HC13)</strong>, <strong>FKAL (HE19–23)</strong>, or <strong>KK Alpha, Beta &amp; Mutiara</strong>, track CO<sub>2</sub>e savings, and share promo codes!`,
+    `<strong>Hello Warga UMSKAL!</strong> I am your <strong>UMSKAL EcoBot AI</strong>. I can build bundles for <strong>FCI (HC12 and HC13)</strong>, <strong>FKAL (HE19 to HE23)</strong>, or <strong>KK Alpha, Beta and Mutiara</strong>, track CO<sub>2</sub>e savings, and share promo codes.`,
     []
   );
   updateBotModeBadge();
@@ -2432,7 +2431,7 @@ function initParallaxAndRevealEngine() {
   function syncParallaxToggleUI() {
     document.documentElement.setAttribute('data-parallax', parallaxEnabled ? 'on' : 'off');
     if (toggleBtn) {
-      toggleBtn.textContent = parallaxEnabled ? '✨ Parallax Motion: ON' : '✨ Parallax Motion: OFF';
+      toggleBtn.textContent = parallaxEnabled ? 'Parallax Motion: ON' : 'Parallax Motion: OFF';
     }
     if (!parallaxEnabled) {
       clearAllTransforms();
@@ -2534,11 +2533,12 @@ function initParallaxAndRevealEngine() {
     const my = sharedScrollState.smoothMouseY;
     const vel = sharedScrollState.velocity;
 
-    // 1. Update 3D Perspective Cyber-Eco Horizon Floor Grid (pure compositor translate3d)
+    // 1. Update 3D Perspective Cyber-Eco Horizon Floor Grid (pure compositor translate3d + velocity pitch)
     if (perspectiveGridEl) {
-      const gridY = ((sy * 0.48) % 56).toFixed(1);
-      const gridX = (mx * -16).toFixed(1);
-      perspectiveGridEl.style.transform = `rotateX(73deg) translate3d(${gridX}px, ${gridY}px, 0)`;
+      const gridY = ((sy * 0.54) % 56).toFixed(1);
+      const gridX = (mx * -18).toFixed(1);
+      const gridPitch = (72 - Math.max(-4, Math.min(4, vel * 0.14))).toFixed(2);
+      perspectiveGridEl.style.transform = `rotateX(${gridPitch}deg) translate3d(${gridX}px, ${gridY}px, 0)`;
     }
 
     // 2. Subtle velocity-reactive 3D ribbon pitch on partner marquee
@@ -2664,7 +2664,7 @@ function initParallaxAndRevealEngine() {
     parallaxEnabled = !parallaxEnabled;
     localStorage.setItem(PARALLAX_STORAGE_KEY, String(parallaxEnabled));
     syncParallaxToggleUI();
-    showToast(parallaxEnabled ? '✨ 60fps 3D Parallax Enabled' : 'Parallax Motion Paused');
+    showToast(parallaxEnabled ? '60fps 3D Parallax Enabled' : 'Parallax Motion Paused');
   });
 
   sharedScrollState.targetY = sharedScrollState.smoothY = window.scrollY || 0;
@@ -2725,11 +2725,11 @@ function initLiveStorefrontDynamics() {
   // Live UMSKAL Campus Activity Feed (Strictly UMSKAL Hubs & Programmes)
   const activityEl = document.getElementById('live-activity-text');
   const feedEvents = [
-    '<strong>Menara UMSKAL Locker:</strong> Hafiz (HC13) reserved E-Commerce Systems Pack &bull; <em>−4.2 kg CO₂e</em>',
-    '<strong>Anjung Siswa Hub:</strong> Alicia (HC12) collected Sungai Pagar Shoreline Tote &bull; <em>18 Bottles Saved</em>',
-    '<strong>Dewan Utama Atrium:</strong> Danial (HE19) reserved Corporate Pitching Blazer &bull; <em>−5.7 kg CO₂e</em>',
-    '<strong>KK Alpha &amp; Beta Hub:</strong> Farah (BG22) listed SIRIM Multi-Cooker &bull; <em>RM 39</em>',
-    '<strong>Perpustakaan UMSKAL:</strong> Syafiq (HC13) matched 3-Item UMSKAL AI Kit &bull; <em>Saved RM 114</em>'
+    '<strong>Menara UMSKAL Locker:</strong> Hafiz (HC13) reserved E-Commerce Systems Pack, <em>4.2 kg CO₂e saved</em>',
+    '<strong>Anjung Siswa Hub:</strong> Alicia (HC12) collected Sungai Pagar Shoreline Tote, <em>18 Bottles Saved</em>',
+    '<strong>Dewan Utama Atrium:</strong> Danial (HE19) reserved Corporate Pitching Blazer, <em>5.7 kg CO₂e saved</em>',
+    '<strong>KK Alpha and Beta Hub:</strong> Farah (BG22) listed SIRIM Multi Cooker, <em>RM 39</em>',
+    '<strong>Perpustakaan UMSKAL:</strong> Syafiq (HC13) matched 3 Item UMSKAL AI Kit, <em>Saved RM 114</em>'
   ];
 
   if (activityEl && !prefersReduced) {
@@ -2747,16 +2747,16 @@ function initLiveStorefrontDynamics() {
 }
 
 /* ============================================================================
-   MODULE 11: 60FPS GPU CANVAS 6-BIOME SKY, VOLUMETRIC AURORA & 3D WARP ENGINE
-   - Draws interpolated 6-biome sky gradients + volumetric aurora blooms directly
-     onto the single background <canvas> (eliminating :root style invalidation
-     and 85px Gaussian blur DOM repaints on scroll!)
-   - Caches section anchor offsets (zero offsetTop DOM reads during scroll)
-   - Renders 3D Z-depth particles with scroll-velocity warp trails & cursor vortex
+   MODULE 11: 60FPS GPU CANVAS 8-SECTION PARALLAX TRANSITION WORLD ENGINE
+   - Renders 8 distinct section worlds (#hero through #contact) with 3-plane
+     differential parallax transitions (far 0.34x, mid 0.72x, near 1.16x)
+   - Responds continuously to every scroll pixel, scroll velocity, and pointer/gyro
+   - Zero :root style invalidation, zero Gaussian blur repaints, zero DOM layout reads
    ============================================================================ */
 function initScrollMorphingBackground() {
   const canvas = document.getElementById('biome-particle-canvas');
   const orbEl = document.getElementById('bg-celestial-orb');
+  const gridEl = document.getElementById('bg-perspective-grid');
   const horizonWrapEl = document.querySelector('.bg-horizon-wrap');
   const mountainsEl = document.getElementById('bg-horizon-mountains');
   const canopyEl = document.getElementById('bg-horizon-canopy');
@@ -2775,145 +2775,241 @@ function initScrollMorphingBackground() {
     {
       selector: '#hero',
       title: 'Menara UMSKAL Sunrise',
+      scene: 'sunrise',
       mode: 'pollen',
-      horizons: [1.0, 0.32, 0.0],
+      gridAlpha: 0.72,
+      horizons: [1.0, 0.28, 0.0],
       light: {
-        sky1: [214, 234, 255],
-        sky2: [236, 253, 245],
-        sky3: [254, 243, 199],
-        ribbon1: [16, 185, 129, 0.22],
-        ribbon2: [245, 158, 11, 0.22],
-        horizon: [15, 41, 74, 0.09],
+        sky1: [206, 232, 255],
+        sky2: [232, 252, 243],
+        sky3: [254, 240, 195],
+        ribbon1: [16, 185, 129, 0.25],
+        ribbon2: [245, 158, 11, 0.25],
+        accent: [245, 158, 11],
+        accent2: [16, 185, 129],
+        horizon: [15, 41, 74, 0.12],
         particle: [217, 119, 6]
       },
       dark: {
-        sky1: [6, 17, 36],
-        sky2: [12, 36, 66],
-        sky3: [18, 45, 50],
-        ribbon1: [16, 185, 129, 0.2],
-        ribbon2: [245, 158, 11, 0.16],
-        horizon: [56, 189, 248, 0.11],
+        sky1: [6, 18, 38],
+        sky2: [12, 38, 68],
+        sky3: [20, 48, 52],
+        ribbon1: [16, 185, 129, 0.24],
+        ribbon2: [245, 158, 11, 0.2],
+        accent: [251, 191, 36],
+        accent2: [52, 211, 153],
+        horizon: [56, 189, 248, 0.14],
         particle: [251, 191, 36]
       }
     },
     {
       selector: '#ai-recommender',
-      title: 'FCI Labuan Neural Aurora',
+      title: 'FCI Neural Aurora',
+      scene: 'neural',
       mode: 'neural',
-      horizons: [0.55, 0.62, 0.1],
+      gridAlpha: 1.0,
+      horizons: [0.48, 0.55, 0.08],
       light: {
-        sky1: [224, 231, 255],
-        sky2: [237, 233, 254],
-        sky3: [209, 250, 229],
-        ribbon1: [99, 102, 241, 0.24],
-        ribbon2: [16, 185, 129, 0.2],
-        horizon: [49, 46, 129, 0.09],
+        sky1: [216, 224, 255],
+        sky2: [235, 228, 255],
+        sky3: [204, 251, 234],
+        ribbon1: [99, 102, 241, 0.28],
+        ribbon2: [16, 185, 129, 0.24],
+        accent: [99, 102, 241],
+        accent2: [16, 185, 129],
+        horizon: [49, 46, 129, 0.12],
         particle: [79, 70, 229]
       },
       dark: {
-        sky1: [14, 12, 42],
-        sky2: [28, 25, 72],
-        sky3: [10, 44, 52],
-        ribbon1: [99, 102, 241, 0.25],
-        ribbon2: [45, 212, 191, 0.18],
-        horizon: [129, 140, 248, 0.12],
+        sky1: [14, 11, 44],
+        sky2: [30, 24, 78],
+        sky3: [10, 46, 56],
+        ribbon1: [99, 102, 241, 0.3],
+        ribbon2: [45, 212, 191, 0.22],
+        accent: [129, 140, 248],
+        accent2: [45, 212, 191],
+        horizon: [129, 140, 248, 0.16],
         particle: [165, 180, 252]
       }
     },
     {
       selector: '#marketplace',
-      title: 'UMSKAL Green Campus',
+      title: 'UMSKAL Green Canopy',
+      scene: 'canopy',
       mode: 'spores',
-      horizons: [0.18, 1.0, 0.22],
+      gridAlpha: 0.58,
+      horizons: [0.16, 1.0, 0.18],
       light: {
-        sky1: [209, 250, 229],
-        sky2: [236, 253, 245],
-        sky3: [220, 252, 231],
-        ribbon1: [16, 185, 129, 0.25],
-        ribbon2: [132, 204, 22, 0.2],
-        horizon: [6, 95, 70, 0.1],
+        sky1: [198, 247, 224],
+        sky2: [232, 253, 242],
+        sky3: [217, 249, 214],
+        ribbon1: [16, 185, 129, 0.28],
+        ribbon2: [132, 204, 22, 0.24],
+        accent: [5, 150, 105],
+        accent2: [101, 163, 13],
+        horizon: [6, 95, 70, 0.13],
         particle: [5, 150, 105]
       },
       dark: {
-        sky1: [5, 26, 22],
-        sky2: [7, 48, 38],
-        sky3: [11, 38, 31],
-        ribbon1: [16, 185, 129, 0.24],
-        ribbon2: [52, 211, 153, 0.16],
-        horizon: [52, 211, 153, 0.12],
+        sky1: [5, 28, 22],
+        sky2: [8, 52, 40],
+        sky3: [12, 42, 32],
+        ribbon1: [16, 185, 129, 0.28],
+        ribbon2: [132, 204, 22, 0.2],
+        accent: [52, 211, 153],
+        accent2: [163, 230, 53],
+        horizon: [52, 211, 153, 0.15],
         particle: [52, 211, 153]
       }
     },
     {
       selector: '#sdg-impact',
       title: 'Sungai Pagar Sea',
+      scene: 'ocean',
       mode: 'bubbles',
-      horizons: [0.0, 0.24, 1.0],
+      gridAlpha: 0.45,
+      horizons: [0.0, 0.2, 1.0],
       light: {
-        sky1: [186, 230, 253],
-        sky2: [204, 251, 241],
-        sky3: [224, 242, 254],
-        ribbon1: [6, 182, 212, 0.25],
-        ribbon2: [20, 184, 166, 0.22],
-        horizon: [3, 105, 161, 0.11],
+        sky1: [176, 228, 254],
+        sky2: [198, 250, 242],
+        sky3: [218, 241, 255],
+        ribbon1: [6, 182, 212, 0.28],
+        ribbon2: [20, 184, 166, 0.25],
+        accent: [2, 132, 199],
+        accent2: [13, 148, 136],
+        horizon: [3, 105, 161, 0.14],
         particle: [2, 132, 199]
       },
       dark: {
-        sky1: [4, 26, 45],
-        sky2: [8, 50, 68],
-        sky3: [10, 62, 72],
-        ribbon1: [6, 182, 212, 0.24],
-        ribbon2: [45, 212, 191, 0.2],
-        horizon: [56, 189, 248, 0.14],
+        sky1: [4, 26, 48],
+        sky2: [7, 54, 74],
+        sky3: [9, 68, 78],
+        ribbon1: [6, 182, 212, 0.28],
+        ribbon2: [45, 212, 191, 0.24],
+        accent: [56, 189, 248],
+        accent2: [45, 212, 191],
+        horizon: [56, 189, 248, 0.17],
         particle: [103, 232, 249]
       }
     },
     {
       selector: '#how-it-works',
-      title: 'Pantai Sungai Pagar Sunset',
+      title: 'Pantai Sunset',
+      scene: 'sunset',
       mode: 'embers',
-      horizons: [0.46, 0.25, 0.85],
+      gridAlpha: 0.62,
+      horizons: [0.42, 0.22, 0.88],
       light: {
-        sky1: [254, 215, 170],
-        sky2: [254, 226, 226],
-        sky3: [254, 243, 199],
-        ribbon1: [249, 115, 22, 0.24],
-        ribbon2: [244, 63, 94, 0.18],
-        horizon: [154, 52, 18, 0.1],
+        sky1: [254, 208, 162],
+        sky2: [254, 222, 224],
+        sky3: [254, 241, 194],
+        ribbon1: [249, 115, 22, 0.27],
+        ribbon2: [244, 63, 94, 0.21],
+        accent: [234, 88, 12],
+        accent2: [225, 29, 72],
+        horizon: [154, 52, 18, 0.13],
         particle: [234, 88, 12]
       },
       dark: {
-        sky1: [36, 13, 32],
-        sky2: [64, 19, 35],
-        sky3: [56, 30, 15],
-        ribbon1: [249, 115, 22, 0.22],
-        ribbon2: [244, 63, 94, 0.18],
-        horizon: [251, 146, 60, 0.13],
+        sky1: [38, 13, 34],
+        sky2: [68, 20, 38],
+        sky3: [58, 31, 16],
+        ribbon1: [249, 115, 22, 0.26],
+        ribbon2: [244, 63, 94, 0.22],
+        accent: [251, 146, 60],
+        accent2: [251, 113, 133],
+        horizon: [251, 146, 60, 0.16],
         particle: [251, 146, 60]
       }
     },
     {
       selector: '#campus-voices',
-      title: 'Starlit KK Alpha & Beta',
+      title: 'Starlit Hostels',
+      scene: 'starlit',
       mode: 'fireflies',
-      horizons: [0.55, 0.88, 0.18],
+      gridAlpha: 0.68,
+      horizons: [0.58, 0.84, 0.14],
       light: {
-        sky1: [219, 234, 254],
-        sky2: [224, 231, 255],
-        sky3: [209, 250, 229],
-        ribbon1: [59, 130, 246, 0.2],
-        ribbon2: [16, 185, 129, 0.22],
-        horizon: [15, 41, 74, 0.1],
+        sky1: [210, 226, 255],
+        sky2: [222, 230, 255],
+        sky3: [206, 248, 232],
+        ribbon1: [59, 130, 246, 0.24],
+        ribbon2: [16, 185, 129, 0.24],
+        accent: [59, 130, 246],
+        accent2: [16, 185, 129],
+        horizon: [15, 41, 74, 0.13],
         particle: [16, 185, 129]
       },
       dark: {
-        sky1: [4, 9, 20],
-        sky2: [9, 19, 38],
-        sky3: [6, 32, 34],
-        ribbon1: [52, 211, 153, 0.18],
-        ribbon2: [99, 102, 241, 0.18],
-        horizon: [52, 211, 153, 0.12],
+        sky1: [4, 10, 24],
+        sky2: [10, 22, 46],
+        sky3: [7, 36, 38],
+        ribbon1: [52, 211, 153, 0.22],
+        ribbon2: [99, 102, 241, 0.22],
+        accent: [96, 165, 250],
+        accent2: [52, 211, 153],
+        horizon: [52, 211, 153, 0.15],
         particle: [110, 231, 183]
+      }
+    },
+    {
+      selector: '#about',
+      title: 'UMSKAL Circular Orbit',
+      scene: 'orbit',
+      mode: 'pollen',
+      gridAlpha: 0.88,
+      horizons: [0.72, 0.45, 0.15],
+      light: {
+        sky1: [216, 236, 252],
+        sky2: [238, 246, 255],
+        sky3: [220, 252, 235],
+        ribbon1: [15, 41, 74, 0.16],
+        ribbon2: [245, 158, 11, 0.23],
+        accent: [16, 185, 129],
+        accent2: [245, 158, 11],
+        horizon: [15, 41, 74, 0.12],
+        particle: [16, 185, 129]
+      },
+      dark: {
+        sky1: [7, 19, 38],
+        sky2: [14, 34, 62],
+        sky3: [10, 44, 42],
+        ribbon1: [56, 189, 248, 0.2],
+        ribbon2: [245, 158, 11, 0.2],
+        accent: [52, 211, 153],
+        accent2: [251, 191, 36],
+        horizon: [56, 189, 248, 0.15],
+        particle: [251, 191, 36]
+      }
+    },
+    {
+      selector: '#contact',
+      title: 'Labuan Signal Horizon',
+      scene: 'signal',
+      mode: 'neural',
+      gridAlpha: 0.95,
+      horizons: [0.35, 0.35, 0.72],
+      light: {
+        sky1: [204, 245, 238],
+        sky2: [224, 242, 254],
+        sky3: [236, 253, 245],
+        ribbon1: [16, 185, 129, 0.26],
+        ribbon2: [6, 182, 212, 0.24],
+        accent: [16, 185, 129],
+        accent2: [6, 182, 212],
+        horizon: [6, 95, 70, 0.13],
+        particle: [13, 148, 136]
+      },
+      dark: {
+        sky1: [5, 24, 32],
+        sky2: [8, 42, 56],
+        sky3: [6, 48, 42],
+        ribbon1: [16, 185, 129, 0.26],
+        ribbon2: [6, 182, 212, 0.24],
+        accent: [52, 211, 153],
+        accent2: [56, 189, 248],
+        horizon: [52, 211, 153, 0.16],
+        particle: [45, 212, 191]
       }
     }
   ];
@@ -2929,6 +3025,7 @@ function initScrollMorphingBackground() {
 
   const lerp = (a, b, t) => a + (b - a) * t;
   const lerpArr = (arrA, arrB, t) => arrA.map((v, i) => lerp(v, arrB[i], t));
+  const smoothstep = (t) => t * t * (3 - 2 * t);
 
   let width = (canvas.width = document.documentElement.clientWidth || window.innerWidth);
   let height = (canvas.height = document.documentElement.clientHeight || window.innerHeight);
@@ -2944,7 +3041,7 @@ function initScrollMorphingBackground() {
 
   const particleCount = width < 768 ? 34 : 68;
   const particles = Array.from({ length: particleCount }, () => {
-    const z = 0.38 + Math.random() * 1.5; // 3D depth plane
+    const z = 0.38 + Math.random() * 1.5;
     return {
       x: Math.random() * width,
       y: Math.random() * height,
@@ -2995,7 +3092,7 @@ function initScrollMorphingBackground() {
   });
 
   function computeBiomeScrollPosition(scrollY) {
-    const probeY = scrollY + height * 0.42;
+    const probeY = scrollY + height * 0.44;
     if (!chapterAnchors.length || probeY <= chapterAnchors[0]) return { idx: 0, t: 0 };
     for (let i = 0; i < chapterAnchors.length - 1; i++) {
       const start = chapterAnchors[i];
@@ -3007,6 +3104,416 @@ function initScrollMorphingBackground() {
     return { idx: BIOME_CHAPTERS.length - 1, t: 0 };
   }
 
+  // Draws each section's signature 3-plane parallax backdrop (Far 0.34x, Mid 0.72x, Near 1.16x)
+  // transitionShift: 0 = active center, -1 = scrolled past above, +1 = entering from below
+  function drawSectionParallaxWorld(chapter, pal, weight, transitionShift, sy, vel, time, isDark, motionPaused) {
+    if (weight <= 0.015) return;
+
+    const mx = motionPaused ? 0 : sharedScrollState.smoothMouseX;
+    const my = motionPaused ? 0 : sharedScrollState.smoothMouseY;
+    const [ar, ag, ab] = pal.accent;
+    const [br, bg, bb] = pal.accent2;
+    const baseVis = isDark ? 0.26 : 0.21;
+    const alpha = weight * baseVis;
+
+    // 3 Parallax Depth Offsets for Section-to-Section Transitions + Continuous Scroll Reactivity
+    const farY = transitionShift * height * 0.32 + my * -10;
+    const farX = mx * -12;
+    const midY = transitionShift * height * 0.68 + my * -18;
+    const midX = mx * -22;
+    const nearY = transitionShift * height * 1.14 + my * -28;
+    const nearX = mx * -34;
+    const depthScale = 1 - Math.abs(transitionShift) * 0.08;
+    const tSec = motionPaused ? 0 : time * 0.001;
+    const scrollPhase = sy * 0.0022;
+
+    ctx.save();
+    if (Math.abs(1 - depthScale) > 0.002) {
+      ctx.translate(width * 0.5, height * 0.5);
+      ctx.scale(depthScale, depthScale);
+      ctx.translate(-width * 0.5, -height * 0.5);
+    }
+
+    switch (chapter.scene) {
+      case 'sunrise': {
+        // FAR PLANE: Rotating Menara UMSKAL Sunrise Crepuscular Rays
+        const sunX = width * 0.72 + farX;
+        const sunY = height * 0.34 + farY - (sy * 0.06) % (height * 0.22);
+        const maxRay = Math.max(width, height) * 0.85;
+        ctx.save();
+        ctx.translate(sunX, sunY);
+        ctx.rotate(scrollPhase * 0.45 + tSec * 0.06);
+        for (let i = 0; i < 10; i++) {
+          const ang = (i * Math.PI) / 5;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.arc(0, 0, maxRay, ang, ang + 0.14);
+          ctx.closePath();
+          ctx.fillStyle = `rgba(${ar}, ${ag}, ${ab}, ${(alpha * 0.38).toFixed(3)})`;
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // MID PLANE: Menara UMSKAL Architectural Spire & Podium Backdrop
+        const baseH = height * 0.84 + midY;
+        const towerX = width * 0.72 + midX;
+        ctx.fillStyle = `rgba(${br}, ${bg}, ${bb}, ${(alpha * 0.45).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.rect(towerX - 38, baseH - height * 0.36, 76, height * 0.36);
+        ctx.rect(towerX - 95, baseH - height * 0.14, 190, height * 0.14);
+        ctx.moveTo(towerX - 44, baseH - height * 0.36);
+        ctx.lineTo(towerX, baseH - height * 0.45);
+        ctx.lineTo(towerX + 44, baseH - height * 0.36);
+        ctx.fill();
+
+        // NEAR PLANE: Drifting Coastal Morning Cloud Ribbons
+        for (let c = 0; c < 3; c++) {
+          const cx = ((width * (0.2 + c * 0.34) + sy * (0.14 + c * 0.05) + tSec * 14) % (width + 320)) - 160 + nearX;
+          const cy = height * (0.24 + c * 0.18) + nearY;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, 150 + c * 35, 22 + c * 5, 0, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${ar}, ${ag}, ${ab}, ${(alpha * 0.34).toFixed(3)})`;
+          ctx.fill();
+        }
+        break;
+      }
+
+      case 'neural': {
+        // FAR PLANE: 3D Tilted FCI Neural Telemetry Ellipses Driven by Scroll
+        const cx = width * 0.5 + farX;
+        const cy = height * 0.46 + farY;
+        for (let ring = 0; ring < 3; ring++) {
+          const rx = Math.min(width, height) * (0.24 + ring * 0.13);
+          const ry = rx * 0.44;
+          const rot = scrollPhase * (ring % 2 === 0 ? 0.8 : -0.65) + ring * 0.5 + tSec * 0.12;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, rx, ry, rot, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${ar}, ${ag}, ${ab}, ${(alpha * (0.85 - ring * 0.18)).toFixed(3)})`;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+
+          // Orbiting telemetry node on each ellipse
+          const nodeAng = scrollPhase * 1.6 + ring * 2.1 + tSec * 0.5;
+          const nx = cx + Math.cos(nodeAng) * rx * Math.cos(rot) - Math.sin(nodeAng) * ry * Math.sin(rot);
+          const ny = cy + Math.cos(nodeAng) * rx * Math.sin(rot) + Math.sin(nodeAng) * ry * Math.cos(rot);
+          ctx.beginPath();
+          ctx.arc(nx, ny, 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${br}, ${bg}, ${bb}, ${(alpha * 1.45).toFixed(3)})`;
+          ctx.fill();
+        }
+
+        // MID PLANE: Floating Isometric Hexagons Responding to Scroll Offset
+        for (let h = 0; h < 5; h++) {
+          const hx = width * (0.14 + h * 0.18) + midX;
+          const hy = height * (0.22 + ((h * 37) % 52) * 0.01) + midY + Math.sin(scrollPhase + h) * 28;
+          const rad = 28 + (h % 3) * 14;
+          ctx.beginPath();
+          for (let v = 0; v < 6; v++) {
+            const va = (v * Math.PI) / 3 + scrollPhase * 0.5;
+            const px = hx + Math.cos(va) * rad;
+            const py = hy + Math.sin(va) * rad;
+            if (v === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.strokeStyle = `rgba(${br}, ${bg}, ${bb}, ${(alpha * 0.72).toFixed(3)})`;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        }
+
+        // NEAR PLANE: Scroll-Reactive Vertical Data Pulse Columns
+        for (let col = 0; col < 6; col++) {
+          const lx = width * (0.1 + col * 0.16) + nearX;
+          const ly = ((sy * (0.45 + col * 0.08) + col * 140) % (height + 160)) - 80 + nearY * 0.35;
+          ctx.beginPath();
+          ctx.moveTo(lx, ly);
+          ctx.lineTo(lx, ly + 56 + Math.abs(vel) * 1.8);
+          ctx.strokeStyle = `rgba(${ar}, ${ag}, ${ab}, ${(alpha * 0.65).toFixed(3)})`;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+        break;
+      }
+
+      case 'canopy': {
+        // FAR PLANE: Diagonal Borneo Forest Sunbeams Shifting with Scroll
+        for (let b = 0; b < 5; b++) {
+          const bx = width * (0.08 + b * 0.21) + Math.sin(scrollPhase * 0.7 + b) * 42 + farX;
+          ctx.beginPath();
+          ctx.moveTo(bx, -30 + farY * 0.4);
+          ctx.lineTo(bx + 75, -30 + farY * 0.4);
+          ctx.lineTo(bx + width * 0.22 + 120, height + 30);
+          ctx.lineTo(bx + width * 0.22, height + 30);
+          ctx.closePath();
+          ctx.fillStyle = `rgba(${br}, ${bg}, ${bb}, ${(alpha * 0.32).toFixed(3)})`;
+          ctx.fill();
+        }
+
+        // MID PLANE: Multi-Ridge UMSKAL Botanical Canopy Hills
+        for (let layer = 0; layer < 2; layer++) {
+          const baseY = height * (0.68 + layer * 0.12) + midY * (0.75 + layer * 0.3);
+          const phase = sy * (0.0018 + layer * 0.001) + layer * 1.7;
+          ctx.beginPath();
+          ctx.moveTo(-40, height + 80);
+          for (let x = -40; x <= width + 60; x += 80) {
+            const y = baseY + Math.sin(x * 0.0045 + phase) * 34 + Math.cos(x * 0.009 - phase) * 16;
+            ctx.lineTo(x + midX * (layer + 1) * 0.5, y);
+          }
+          ctx.lineTo(width + 60, height + 80);
+          ctx.closePath();
+          ctx.fillStyle = `rgba(${ar}, ${ag}, ${ab}, ${(alpha * (0.34 + layer * 0.16)).toFixed(3)})`;
+          ctx.fill();
+        }
+
+        // NEAR PLANE: Floating Eco-Diamond Botanical Prisms Rotating on Scroll
+        for (let d = 0; d < 6; d++) {
+          const dx = width * (0.12 + d * 0.15) + nearX;
+          const dy = height * (0.2 + ((d * 29) % 55) * 0.01) + nearY + Math.cos(scrollPhase * 1.2 + d) * 32;
+          const sz = 16 + (d % 3) * 8;
+          ctx.save();
+          ctx.translate(dx, dy);
+          ctx.rotate(scrollPhase * 0.9 + d * 0.8 + tSec * 0.25);
+          ctx.beginPath();
+          ctx.moveTo(0, -sz);
+          ctx.lineTo(sz * 0.68, 0);
+          ctx.lineTo(0, sz);
+          ctx.lineTo(-sz * 0.68, 0);
+          ctx.closePath();
+          ctx.strokeStyle = `rgba(${ar}, ${ag}, ${ab}, ${(alpha * 0.88).toFixed(3)})`;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.restore();
+        }
+        break;
+      }
+
+      case 'ocean': {
+        // FAR PLANE: Underwater Caustic Light Shafts
+        for (let s = 0; s < 5; s++) {
+          const sx = width * (0.14 + s * 0.18) + Math.sin(scrollPhase + s) * 35 + farX;
+          ctx.beginPath();
+          ctx.moveTo(sx - 24, farY * 0.3);
+          ctx.lineTo(sx + 24, farY * 0.3);
+          ctx.lineTo(sx + 85, height * 0.85);
+          ctx.lineTo(sx - 55, height * 0.85);
+          ctx.closePath();
+          ctx.fillStyle = `rgba(${ar}, ${ag}, ${ab}, ${(alpha * 0.3).toFixed(3)})`;
+          ctx.fill();
+        }
+
+        // MID PLANE: 3 Parallax South China Sea Wave Swells Driven by Scroll
+        for (let w = 0; w < 3; w++) {
+          const wyBase = height * (0.52 + w * 0.14) + midY * (0.65 + w * 0.28);
+          const dir = w % 2 === 0 ? 1 : -1;
+          const wPhase = sy * 0.0032 * dir + tSec * 0.7 * dir + w * 1.4;
+          ctx.beginPath();
+          for (let x = -40; x <= width + 60; x += 48) {
+            const wy = wyBase + Math.sin(x * 0.006 + wPhase) * (22 + w * 6);
+            if (x === -40) ctx.moveTo(x + midX * 0.5, wy);
+            else ctx.lineTo(x + midX * 0.5, wy);
+          }
+          ctx.strokeStyle = `rgba(${br}, ${bg}, ${bb}, ${(alpha * (0.95 - w * 0.18)).toFixed(3)})`;
+          ctx.lineWidth = 2.2 - w * 0.3;
+          ctx.stroke();
+        }
+
+        // NEAR PLANE: Buoyant Multi-Depth Coastal Rings Rising with Scroll
+        for (let b = 0; b < 7; b++) {
+          const bx = width * (0.1 + b * 0.13) + Math.sin(scrollPhase + b * 1.7) * 24 + nearX;
+          const by = height - (((sy * (0.38 + (b % 3) * 0.14) + b * 130) % (height + 120)) - 60) + nearY * 0.4;
+          const brRad = 8 + (b % 4) * 6;
+          ctx.beginPath();
+          ctx.arc(bx, by, brRad, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${ar}, ${ag}, ${ab}, ${(alpha * 0.82).toFixed(3)})`;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+        break;
+      }
+
+      case 'sunset': {
+        // FAR PLANE: Pantai Sungai Pagar Setting Sun Disc & Concentric Dusk Halos
+        const sunX = width * 0.5 + farX;
+        const sunY = height * 0.44 + farY + Math.sin(scrollPhase * 0.5) * 26;
+        const sunR = Math.min(width, height) * 0.16;
+        for (let h = 2; h >= 0; h--) {
+          ctx.beginPath();
+          ctx.arc(sunX, sunY, sunR * (1 + h * 0.42), 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${ar}, ${ag}, ${ab}, ${(alpha * (0.38 - h * 0.1)).toFixed(3)})`;
+          ctx.fill();
+        }
+
+        // MID PLANE: Labuan Offshore Island Headlands Flanking Sunset Horizon
+        const horizonY = height * 0.64 + midY;
+        ctx.fillStyle = `rgba(${br}, ${bg}, ${bb}, ${(alpha * 0.42).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(-30, horizonY + 90);
+        ctx.quadraticCurveTo(width * 0.18 + midX, horizonY - 48, width * 0.42 + midX, horizonY + 22);
+        ctx.lineTo(-30, horizonY + 90);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(width + 30, horizonY + 90);
+        ctx.quadraticCurveTo(width * 0.8 + midX, horizonY - 54, width * 0.56 + midX, horizonY + 24);
+        ctx.lineTo(width + 30, horizonY + 90);
+        ctx.fill();
+
+        // NEAR PLANE: Shimmering Sunset Sea Reflection Bars Rippling on Scroll
+        for (let rIdx = 0; rIdx < 8; rIdx++) {
+          const ry = horizonY + 18 + rIdx * 18 + (nearY - midY) * 0.35;
+          const spread = (1 - rIdx / 9) * (width * 0.22) + Math.sin(scrollPhase * 2.2 + rIdx) * 22;
+          const rxShift = Math.cos(scrollPhase * 1.6 + rIdx * 0.9) * 18 + nearX * 0.6;
+          ctx.beginPath();
+          ctx.roundRect
+            ? ctx.roundRect(sunX - spread * 0.5 + rxShift, ry, Math.max(24, spread), 4, 2)
+            : ctx.rect(sunX - spread * 0.5 + rxShift, ry, Math.max(24, spread), 4);
+          ctx.fillStyle = `rgba(${ar}, ${ag}, ${ab}, ${(alpha * (0.85 - rIdx * 0.08)).toFixed(3)})`;
+          ctx.fill();
+        }
+        break;
+      }
+
+      case 'starlit': {
+        // FAR PLANE: Crescent Moon Halo & Constellation Arcs
+        const moonX = width * 0.78 + farX;
+        const moonY = height * 0.24 + farY;
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, 36, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(${ar}, ${ag}, ${ab}, ${(alpha * 0.9).toFixed(3)})`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Scroll-reactive shooting star streaks
+        for (let s = 0; s < 3; s++) {
+          const prog = ((sy * 0.0025 + tSec * 0.22 + s * 0.37) % 1);
+          const sx = width * (0.85 - prog * 0.65) + s * 70 + farX;
+          const syPos = height * (0.12 + prog * 0.36) + s * 40 + farY * 0.5;
+          ctx.beginPath();
+          ctx.moveTo(sx, syPos);
+          ctx.lineTo(sx + 48, syPos - 24);
+          ctx.strokeStyle = `rgba(${br}, ${bg}, ${bb}, ${(alpha * (1 - Math.abs(prog - 0.5) * 2) * 1.2).toFixed(3)})`;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        }
+
+        // MID PLANE: Kolej Kediaman Alpha, Beta & Mutiara Skyline with Lit Windows
+        const baseH = height * 0.86 + midY;
+        const blocks = [
+          { x: 0.14, w: 96, h: 130 },
+          { x: 0.28, w: 112, h: 165 },
+          { x: 0.68, w: 108, h: 150 },
+          { x: 0.82, w: 92, h: 120 }
+        ];
+        blocks.forEach((blk, bi) => {
+          const bx = width * blk.x - blk.w * 0.5 + midX;
+          const by = baseH - blk.h;
+          ctx.fillStyle = `rgba(${ar}, ${ag}, ${ab}, ${(alpha * 0.36).toFixed(3)})`;
+          ctx.fillRect(bx, by, blk.w, blk.h);
+
+          // Glowing student hostel windows
+          ctx.fillStyle = `rgba(251, 191, 36, ${(alpha * 0.85).toFixed(3)})`;
+          for (let row = 0; row < 4; row++) {
+            for (let col = 0; col < 3; col++) {
+              if ((row + col + bi) % 2 === 0) {
+                ctx.fillRect(bx + 16 + col * 26, by + 18 + row * 26, 10, 8);
+              }
+            }
+          }
+        });
+
+        // NEAR PLANE: Bioluminescent Firefly Halos
+        for (let f = 0; f < 5; f++) {
+          const fx = width * (0.18 + f * 0.16) + Math.sin(scrollPhase + f * 2) * 30 + nearX;
+          const fy = height * (0.36 + (f % 3) * 0.14) + Math.cos(scrollPhase * 1.3 + f) * 24 + nearY;
+          ctx.beginPath();
+          ctx.arc(fx, fy, 12 + (f % 2) * 6, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${br}, ${bg}, ${bb}, ${(alpha * 0.48).toFixed(3)})`;
+          ctx.fill();
+        }
+        break;
+      }
+
+      case 'orbit': {
+        // FAR & MID PLANES: Counter-Rotating UMSKAL Circular-Economy Astrolabe Rings Driven by Scroll
+        const cx = width * 0.5 + farX;
+        const cy = height * 0.5 + farY * 0.8;
+        const baseR = Math.min(width, height) * 0.22;
+        for (let rIdx = 0; rIdx < 3; rIdx++) {
+          const rad = baseR * (0.75 + rIdx * 0.42);
+          const dir = rIdx % 2 === 0 ? 1 : -1;
+          const startAng = scrollPhase * 1.1 * dir + tSec * 0.18 * dir + rIdx;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, startAng, startAng + Math.PI * 1.45);
+          ctx.strokeStyle =
+            rIdx === 1
+              ? `rgba(${br}, ${bg}, ${bb}, ${(alpha * 0.92).toFixed(3)})`
+              : `rgba(${ar}, ${ag}, ${ab}, ${(alpha * 0.85).toFixed(3)})`;
+          ctx.lineWidth = 2.2 - rIdx * 0.3;
+          ctx.stroke();
+
+          // Orbiting circular satellite badge node
+          const satX = cx + Math.cos(startAng) * rad + (midX - farX) * 0.4;
+          const satY = cy + Math.sin(startAng) * rad + (midY - farY) * 0.4;
+          ctx.beginPath();
+          ctx.arc(satX, satY, 6, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${br}, ${bg}, ${bb}, ${(alpha * 1.35).toFixed(3)})`;
+          ctx.fill();
+        }
+
+        // NEAR PLANE: Floating Circular Loop Rings at Corners
+        for (let k = 0; k < 4; k++) {
+          const kx = width * (k < 2 ? 0.16 : 0.84) + nearX;
+          const ky = height * (k % 2 === 0 ? 0.26 : 0.72) + nearY + Math.sin(scrollPhase + k) * 22;
+          ctx.beginPath();
+          ctx.arc(kx, ky, 22 + k * 4, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${ar}, ${ag}, ${ab}, ${(alpha * 0.65).toFixed(3)})`;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+        break;
+      }
+
+      case 'signal': {
+        // FAR & MID PLANES: Expanding Concentric Labuan Signal Ripple Arcs from Horizon
+        const originX = width * 0.5 + midX * 0.6;
+        const originY = height * 0.88 + midY * 0.6;
+        const maxRip = Math.max(width, height) * 0.78;
+        const scrollPulse = ((sy * 0.35 + (motionPaused ? 0 : time * 0.045)) % 140) / 140;
+
+        for (let rIdx = 0; rIdx < 5; rIdx++) {
+          const norm = (rIdx + scrollPulse) / 5;
+          const rad = norm * maxRip;
+          const ripAlpha = alpha * (1 - norm) * 1.25;
+          ctx.beginPath();
+          ctx.arc(originX, originY, Math.max(8, rad), Math.PI * 1.06, Math.PI * 1.94);
+          ctx.strokeStyle =
+            rIdx % 2 === 0
+              ? `rgba(${ar}, ${ag}, ${ab}, ${ripAlpha.toFixed(3)})`
+              : `rgba(${br}, ${bg}, ${bb}, ${ripAlpha.toFixed(3)})`;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
+        // NEAR PLANE: Ascending Signal Beacon Sparks
+        for (let p = 0; p < 6; p++) {
+          const px = width * (0.2 + p * 0.12) + nearX;
+          const py = height - (((sy * 0.5 + p * 110) % (height * 0.85))) + nearY * 0.35;
+          ctx.beginPath();
+          ctx.moveTo(px, py - 10);
+          ctx.lineTo(px + 6, py);
+          ctx.lineTo(px, py + 10);
+          ctx.lineTo(px - 6, py);
+          ctx.closePath();
+          ctx.fillStyle = `rgba(${ar}, ${ag}, ${ab}, ${(alpha * 0.78).toFixed(3)})`;
+          ctx.fill();
+        }
+        break;
+      }
+    }
+
+    ctx.restore();
+  }
+
   function renderBiomeCanvas(time) {
     const motionPaused = document.documentElement.getAttribute('data-parallax') === 'off';
     const sy = motionPaused ? (window.scrollY || 0) : sharedScrollState.smoothY;
@@ -3014,97 +3521,121 @@ function initScrollMorphingBackground() {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
 
     const { idx, t } = computeBiomeScrollPosition(sy);
+    const smoothT = smoothstep(t);
     const nextIdx = Math.min(BIOME_CHAPTERS.length - 1, idx + 1);
     const chA = BIOME_CHAPTERS[idx];
     const chB = BIOME_CHAPTERS[nextIdx];
     const palA = isDark ? chA.dark : chA.light;
     const palB = isDark ? chB.dark : chB.light;
 
-    const sky1 = lerpArr(palA.sky1, palB.sky1, t);
-    const sky2 = lerpArr(palA.sky2, palB.sky2, t);
-    const sky3 = lerpArr(palA.sky3, palB.sky3, t);
-    const rib1 = lerpArr(palA.ribbon1, palB.ribbon1, t);
-    const rib2 = lerpArr(palA.ribbon2, palB.ribbon2, t);
-    const [r, g, b] = lerpArr(palA.particle, palB.particle, t).map(Math.round);
+    const sky1 = lerpArr(palA.sky1, palB.sky1, smoothT);
+    const sky2 = lerpArr(palA.sky2, palB.sky2, smoothT);
+    const sky3 = lerpArr(palA.sky3, palB.sky3, smoothT);
+    const rib1 = lerpArr(palA.ribbon1, palB.ribbon1, smoothT);
+    const rib2 = lerpArr(palA.ribbon2, palB.ribbon2, smoothT);
+    const [r, g, b] = lerpArr(palA.particle, palB.particle, smoothT).map(Math.round);
 
-    // 1. Hardware-accelerated 3-stop Biome Sky Fill on Canvas (zero DOM style invalidation!)
-    const skyGrad = ctx.createLinearGradient(0, 0, width * 0.35, height);
+    // 1. Hardware-accelerated 3-stop Biome Sky Fill on Canvas (tilts angle subtly with scroll!)
+    const gradShiftX = width * (0.25 + Math.sin(sy * 0.0008) * 0.22);
+    const skyGrad = ctx.createLinearGradient(0, 0, gradShiftX, height);
     skyGrad.addColorStop(0, `rgb(${sky1[0] | 0}, ${sky1[1] | 0}, ${sky1[2] | 0})`);
     skyGrad.addColorStop(0.52, `rgb(${sky2[0] | 0}, ${sky2[1] | 0}, ${sky2[2] | 0})`);
     skyGrad.addColorStop(1, `rgb(${sky3[0] | 0}, ${sky3[1] | 0}, ${sky3[2] | 0})`);
     ctx.fillStyle = skyGrad;
     ctx.fillRect(0, 0, width, height);
 
-    // 2. Volumetric Drifting Aurora Ribbons Drawn Directly on Canvas (replaces 85px DOM blur!)
-    const driftA = motionPaused ? 0 : Math.sin(time * 0.00035) * width * 0.07;
-    const driftB = motionPaused ? 0 : Math.cos(time * 0.00028) * height * 0.06;
-    const radA = Math.max(width, height) * 0.48;
-    const aurA = ctx.createRadialGradient(width * 0.2 + driftA, height * 0.18 - driftB, 0, width * 0.2 + driftA, height * 0.18 - driftB, radA);
+    // 2. Scroll-Parallaxed Volumetric Aurora Ribbons Drawn on Canvas
+    const scrollAuroraShiftY = ((sy * 0.14) % (height * 0.45)) - height * 0.22;
+    const driftA = motionPaused ? 0 : Math.sin(time * 0.00035 + sy * 0.0006) * width * 0.08;
+    const driftB = motionPaused ? 0 : Math.cos(time * 0.00028 + sy * 0.0005) * height * 0.07;
+    const radA = Math.max(width, height) * 0.5;
+    const aurAX = width * 0.22 + driftA;
+    const aurAY = height * 0.22 - driftB - scrollAuroraShiftY * 0.5;
+    const aurA = ctx.createRadialGradient(aurAX, aurAY, 0, aurAX, aurAY, radA);
     aurA.addColorStop(0, `rgba(${rib1[0] | 0}, ${rib1[1] | 0}, ${rib1[2] | 0}, ${rib1[3].toFixed(2)})`);
     aurA.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.fillStyle = aurA;
     ctx.fillRect(0, 0, width, height);
 
-    const aurB = ctx.createRadialGradient(width * 0.82 - driftA, height * 0.8 + driftB, 0, width * 0.82 - driftA, height * 0.8 + driftB, radA);
+    const aurBX = width * 0.8 - driftA;
+    const aurBY = height * 0.78 + driftB + scrollAuroraShiftY * 0.5;
+    const aurB = ctx.createRadialGradient(aurBX, aurBY, 0, aurBX, aurBY, radA);
     aurB.addColorStop(0, `rgba(${rib2[0] | 0}, ${rib2[1] | 0}, ${rib2[2] | 0}, ${rib2[3].toFixed(2)})`);
     aurB.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.fillStyle = aurB;
     ctx.fillRect(0, 0, width, height);
 
-    // 3. Update SVG Horizon Silhouettes & HUD Only When Scroll Actually Changed
-    if (forceHorizonSync || Math.abs(sy - lastHorizonScroll) > 0.25) {
+    // 3. Multi-Plane Section-to-Section Parallax Transition Worlds!
+    // Outgoing section recedes upward (-smoothT) while incoming section rises from below (1 - smoothT)
+    if (idx === nextIdx || smoothT < 0.01) {
+      drawSectionParallaxWorld(chA, palA, 1, 0, sy, vel, time, isDark, motionPaused);
+    } else if (smoothT > 0.99) {
+      drawSectionParallaxWorld(chB, palB, 1, 0, sy, vel, time, isDark, motionPaused);
+    } else {
+      drawSectionParallaxWorld(chA, palA, 1 - smoothT, -smoothT, sy, vel, time, isDark, motionPaused);
+      drawSectionParallaxWorld(chB, palB, smoothT, 1 - smoothT, sy, vel, time, isDark, motionPaused);
+    }
+
+    // 4. Update SVG Horizon Silhouettes, Perspective Grid Depth & 8-Chapter HUD
+    if (forceHorizonSync || Math.abs(sy - lastHorizonScroll) > 0.2) {
       forceHorizonSync = false;
       lastHorizonScroll = sy;
 
-      const hor = lerpArr(palA.horizon, palB.horizon, t);
+      const hor = lerpArr(palA.horizon, palB.horizon, smoothT);
       if (horizonWrapEl) {
         horizonWrapEl.style.color = `rgba(${hor[0] | 0}, ${hor[1] | 0}, ${hor[2] | 0}, ${hor[3].toFixed(2)})`;
       }
 
+      if (gridEl) {
+        gridEl.style.opacity = lerp(chA.gridAlpha, chB.gridAlpha, smoothT).toFixed(2);
+      }
+
       const globalProgress = Math.min(1, Math.max(0, sy / Math.max(1, sharedScrollState.maxScroll)));
       if (orbEl) {
-        const orbX = lerp(width * 0.16, width * 0.84, globalProgress);
+        const orbX = lerp(width * 0.14, width * 0.86, globalProgress);
         const arcHeight = Math.sin(globalProgress * Math.PI);
-        const orbY = height * 0.52 - arcHeight * (height * 0.34);
+        const orbY = height * 0.54 - arcHeight * (height * 0.36);
         orbEl.style.transform = `translate3d(${orbX.toFixed(1)}px, ${orbY.toFixed(1)}px, 0)`;
       }
 
-      const hWeights = lerpArr(chA.horizons, chB.horizons, t);
-      const panShift = (globalProgress - 0.5) * 150 + sharedScrollState.smoothMouseX * 18;
+      const hWeights = lerpArr(chA.horizons, chB.horizons, smoothT);
+      const panShift = (globalProgress - 0.5) * 185 + sharedScrollState.smoothMouseX * 22;
 
       if (mountainsEl) {
         mountainsEl.style.opacity = hWeights[0].toFixed(2);
-        mountainsEl.style.transform = `translate3d(${(-panShift * 0.8).toFixed(1)}px, ${((1 - hWeights[0]) * 45).toFixed(1)}px, 0)`;
+        mountainsEl.style.transform = `translate3d(${(-panShift * 0.85).toFixed(1)}px, ${((1 - hWeights[0]) * 52).toFixed(1)}px, 0)`;
       }
       if (canopyEl) {
         canopyEl.style.opacity = hWeights[1].toFixed(2);
-        canopyEl.style.transform = `translate3d(${(panShift * 1.1).toFixed(1)}px, ${((1 - hWeights[1]) * 38).toFixed(1)}px, 0)`;
+        canopyEl.style.transform = `translate3d(${(panShift * 1.15).toFixed(1)}px, ${((1 - hWeights[1]) * 44).toFixed(1)}px, 0)`;
       }
       if (wavesEl) {
         wavesEl.style.opacity = hWeights[2].toFixed(2);
-        wavesEl.style.transform = `translate3d(${(-panShift * 1.35).toFixed(1)}px, ${((1 - hWeights[2]) * 34).toFixed(1)}px, 0)`;
+        wavesEl.style.transform = `translate3d(${(-panShift * 1.45).toFixed(1)}px, ${((1 - hWeights[2]) * 38).toFixed(1)}px, 0)`;
       }
 
-      const nearestIdx = t > 0.52 ? nextIdx : idx;
+      const nearestIdx = smoothT > 0.5 ? nextIdx : idx;
       if (nearestIdx !== activeChapterIdx) {
         activeChapterIdx = nearestIdx;
-        if (hudStepEl) hudStepEl.textContent = `0${nearestIdx + 1} / 06`;
+        const totalStr = String(BIOME_CHAPTERS.length).padStart(2, '0');
+        const stepStr = String(nearestIdx + 1).padStart(2, '0');
+        if (hudStepEl) hudStepEl.textContent = `${stepStr} / ${totalStr}`;
         if (hudTitleEl) hudTitleEl.textContent = BIOME_CHAPTERS[nearestIdx].title;
         hudDots.forEach((d, di) => d.classList.toggle('active', di === nearestIdx));
       }
     }
 
-    const activeMode = BIOME_CHAPTERS[t > 0.52 ? nextIdx : idx].mode;
-    const warpLen = Math.min(22, Math.abs(vel) * 0.65);
+    const activeMode = BIOME_CHAPTERS[smoothT > 0.5 ? nextIdx : idx].mode;
+    const warpLen = Math.min(24, Math.abs(vel) * 0.72);
 
-    // 4. Render 3D Z-Depth Particles + Scroll-Velocity Light-Warp Streaks
+    // 5. Render 3D Z-Depth Particles + Scroll-Velocity Light-Warp Streaks
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
 
       if (!motionPaused) {
         const sway = Math.sin(time * 0.0014 + p.phase) * 0.35 * p.z;
-        p.x += p.vx + sway - sharedScrollState.smoothMouseX * 0.18 * p.z;
-        p.y += p.vy - vel * 0.48 * p.z;
+        p.x += p.vx + sway - sharedScrollState.smoothMouseX * 0.2 * p.z;
+        p.y += p.vy - vel * 0.55 * p.z;
 
         const cdx = p.x - pointerX;
         const cdy = p.y - pointerY;
@@ -3125,20 +3656,20 @@ function initScrollMorphingBackground() {
       const twinkle =
         activeMode === 'fireflies'
           ? 0.24 + Math.abs(Math.sin(time * 0.003 + p.phase)) * 0.65
-          : 0.44;
+          : 0.46;
 
-      if (warpLen > 2.2 && !motionPaused) {
+      if (warpLen > 2.0 && !motionPaused) {
         ctx.beginPath();
         ctx.moveTo(p.x, p.y);
         ctx.lineTo(p.x, p.y + (vel > 0 ? warpLen : -warpLen) * p.z);
-        ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${(twinkle * 0.65).toFixed(2)})`;
+        ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${(twinkle * 0.68).toFixed(2)})`;
         ctx.lineWidth = Math.max(1, p.r * 0.9);
         ctx.stroke();
       } else {
         ctx.beginPath();
         if (activeMode === 'bubbles') {
           ctx.arc(p.x, p.y, p.r * 1.4, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.48)`;
+          ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.5)`;
           ctx.lineWidth = 1.25;
           ctx.stroke();
         } else {
@@ -3355,9 +3886,9 @@ function initDraggableChatbot() {
     header.addEventListener('dblclick', (e) => {
       if (!e.target.closest('button')) resetPosition();
     });
-    header.title = 'Drag to move • double-click to reset position';
+    header.title = 'Drag to move, double click to reset position';
   }
-  launcher.title = 'Drag to move • click to chat';
+  launcher.title = 'Drag to move or click to chat';
 
   /* ---- Keep chat window on-screen whenever it opens, and on resize ---- */
   new MutationObserver(positionPanel).observe(panel, { attributes: true, attributeFilter: ['class'] });
@@ -3544,7 +4075,7 @@ function renderPaymentStep(order) {
 
   payView.innerHTML = `
     <div class="modal-header-block">
-      <span class="eyebrow">Step 2 of 2 &bull; Order ${escapeHTML(order.id)}</span>
+      <span class="eyebrow">Step 2 of 2, Order ${escapeHTML(order.id)}</span>
       <h2>${isCash ? 'Reserve Your Order' : 'Complete Your Payment'}</h2>
     </div>
     <div class="pay-grid">
@@ -3552,24 +4083,24 @@ function renderPaymentStep(order) {
       <div class="pay-box">
         <strong>Your order</strong>
         <ul class="pay-items">
-          ${order.items.map((it) => `<li><span>${it.qty}× ${escapeHTML(it.title)}</span><span>RM ${(it.price * it.qty).toFixed(2)}</span></li>`).join('')}
+          ${order.items.map((it) => `<li><span>${it.qty}x ${escapeHTML(it.title)}</span><span>RM ${(it.price * it.qty).toFixed(2)}</span></li>`).join('')}
         </ul>
         <div class="pay-total"><span>Total</span><strong>RM ${order.amount.toFixed(2)}</strong></div>
         ${
           isCash
             ? ''
             : `<div class="form-group" style="margin-top:12px;">
-                 <label for="pay-txn-ref">Transaction ID / last 4 digits (optional)</label>
+                 <label for="pay-txn-ref">Transaction ID or last 4 digits (optional)</label>
                  <input type="text" id="pay-txn-ref" class="form-control" maxlength="30" placeholder="e.g., 8842" autocomplete="off" />
                </div>`
         }
         <button type="button" class="btn btn-primary btn-block btn-lg" id="confirm-paid-btn">
-          ${isCash ? 'Reserve &amp; Message Seller on WhatsApp' : "✅ I've Paid — Send Proof via WhatsApp"}
+          ${isCash ? 'Reserve and Message Seller on WhatsApp' : "I Have Paid, Send Proof via WhatsApp"}
         </button>
         <p class="pay-hint">WhatsApp will open with your order details filled in.
         ${isCash ? '' : '<strong>Attach your payment screenshot</strong> before pressing send. '}
         The seller confirms your order once they see the payment.</p>
-        <button type="button" class="btn btn-outline btn-block" id="back-to-checkout-btn">← Back to checkout</button>
+        <button type="button" class="btn btn-outline btn-block" id="back-to-checkout-btn">Back to checkout</button>
       </div>
     </div>`;
 
@@ -3643,12 +4174,12 @@ function finalizeOrder(order, txnRef) {
   successView.classList.remove('hidden');
   successView.innerHTML = `
     <div class="receipt-wrap">
-      <div class="receipt-check">⏳</div>
-      <span class="eyebrow">Order ${escapeHTML(order.id)} &bull; ${isCash ? 'Reserved' : 'Awaiting Payment Verification'}</span>
+      <div class="receipt-check">✓</div>
+      <span class="eyebrow">Order ${escapeHTML(order.id)}, ${isCash ? 'Reserved' : 'Awaiting Payment Verification'}</span>
       <h2>Thank You, ${escapeHTML(order.buyerName)}!</h2>
       <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px;">
-        ID: <code>${escapeHTML(order.buyerMatric)}</code> &bull; RM ${order.amount.toFixed(2)} via ${escapeHTML(order.paymentMethod)}
-        ${txnRef ? `&bull; Ref: <code>${escapeHTML(txnRef)}</code>` : ''}
+        ID: <code>${escapeHTML(order.buyerMatric)}</code>, RM ${order.amount.toFixed(2)} via ${escapeHTML(order.paymentMethod)}
+        ${txnRef ? `, Ref: <code>${escapeHTML(txnRef)}</code>` : ''}
       </p>
 
       <div class="pay-status-box">
@@ -3785,7 +4316,7 @@ function initMobileSupport() {
       if (mobileSelect) mobileSelect.value = state.selectedHub;
       if (checkoutSelect) checkoutSelect.value = state.selectedHub;
       const hubPreview = document.getElementById('checkout-hub-preview');
-      if (hubPreview) hubPreview.textContent = `${state.selectedHub} • Zero-Emission Pickup`;
+      if (hubPreview) hubPreview.textContent = `${state.selectedHub}, Zero Emission Pickup`;
     };
 
     headerSelect.addEventListener('change', syncAllHubSelects);
