@@ -792,7 +792,7 @@ function renderCatalog() {
         .replace('Kolej Kediaman ', 'KK ');
 
       return `
-        <article class="product-card" data-id="${escapeHTML(item.id)}">
+        <article class="product-card tilt-3d-surface mobile-3d-scroll-card" data-id="${escapeHTML(item.id)}">
           <div class="product-art-wrap" data-quickview="${escapeHTML(item.id)}">
             <div class="product-badges-top">
               <span class="badge-condition">${escapeHTML(item.condition)}</span>
@@ -1006,7 +1006,8 @@ function runSmartAIRecommender() {
       </button>
     `;
 
-    document.getElementById('add-ai-bundle-btn')?.addEventListener('click', () => {
+    document.getElementById('add-ai-bundle-btn')?.addEventListener('click', (e) => {
+      launchFlyToCartOrb(e.currentTarget);
       chosen.forEach((entry) => addToCart(entry.product.id, 1, true));
       state.appliedPromo = {
         code: 'AIBUNDLE10',
@@ -1024,7 +1025,7 @@ function runSmartAIRecommender() {
     recGrid.innerHTML = chosen
       .map(
         ({ product, matchConfidence, reasons }) => `
-        <article class="ai-rec-card">
+        <article class="ai-rec-card tilt-3d-surface mobile-3d-scroll-card">
           <div>
             <div class="ai-rec-top">
               <div class="ai-rec-thumb" data-quickview="${escapeHTML(product.id)}">
@@ -1318,7 +1319,8 @@ function openQuickViewModal(productId) {
 
   modalOverlay.classList.remove('hidden');
 
-  document.getElementById('qv-add-btn')?.addEventListener('click', () => {
+  document.getElementById('qv-add-btn')?.addEventListener('click', (e) => {
+    launchFlyToCartOrb(e.currentTarget);
     addToCart(product.id, 1);
     modalOverlay.classList.add('hidden');
     openCartDrawer();
@@ -1329,6 +1331,46 @@ function openQuickViewModal(productId) {
     openChatbotPanel();
     handleUserChatSubmission(`Tell me if "${product.title}" is worth buying at UMSKAL and what pairs well with it.`);
   });
+}
+
+function launchFlyToCartOrb(sourceEl) {
+  if (!sourceEl || document.documentElement.getAttribute('data-parallax') === 'off') return;
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return;
+  const cartBtn = document.getElementById('open-cart-btn');
+  if (!cartBtn) return;
+
+  const sRect = sourceEl.getBoundingClientRect();
+  const tRect = cartBtn.getBoundingClientRect();
+  const startX = sRect.left + sRect.width * 0.5;
+  const startY = sRect.top + sRect.height * 0.5;
+  const endX = tRect.left + tRect.width * 0.5;
+  const endY = tRect.top + tRect.height * 0.5;
+  const ctrlX = (startX + endX) * 0.5 + (startX < endX ? -48 : 48);
+  const ctrlY = Math.min(startY, endY) - 110;
+
+  const orb = document.createElement('span');
+  orb.className = 'fly-cart-orb';
+  orb.style.transform = `translate3d(${startX.toFixed(1)}px, ${startY.toFixed(1)}px, 0) scale(1.15)`;
+  document.body.appendChild(orb);
+
+  const duration = 560;
+  const t0 = performance.now();
+  const step = (now) => {
+    const u = Math.min(1, (now - t0) / duration);
+    const e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+    const inv = 1 - e;
+    const x = inv * inv * startX + 2 * inv * e * ctrlX + e * e * endX;
+    const y = inv * inv * startY + 2 * inv * e * ctrlY + e * e * endY;
+    const sc = 1.15 - e * 0.72;
+    orb.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${sc.toFixed(2)})`;
+    orb.style.opacity = String((1 - u * 0.25).toFixed(2));
+    if (u < 1) {
+      requestAnimationFrame(step);
+    } else {
+      orb.remove();
+    }
+  };
+  requestAnimationFrame(step);
 }
 
 function updateCampusStatsUI() {
@@ -1852,6 +1894,7 @@ function bindEventListeners() {
   document.addEventListener('click', (e) => {
     const addBtn = e.target.closest('[data-addcart]');
     if (addBtn) {
+      launchFlyToCartOrb(addBtn);
       addToCart(addBtn.getAttribute('data-addcart'), 1);
       if (!addBtn.dataset.animating) {
         const origText = addBtn.textContent;
@@ -1882,6 +1925,7 @@ function bindEventListeners() {
 
     const chatAddBtn = e.target.closest('[data-chat-add]');
     if (chatAddBtn) {
+      launchFlyToCartOrb(chatAddBtn);
       addToCart(chatAddBtn.getAttribute('data-chat-add'), 1);
       return;
     }
@@ -2059,11 +2103,45 @@ function initParallaxAndRevealEngine() {
   const progressBar = document.getElementById('scroll-progress-bar');
   const toggleBtn = document.getElementById('toggle-parallax-btn');
   const parallaxNodes = Array.from(document.querySelectorAll('[data-parallax-speed], [data-mouse-depth]'));
-  const tiltCards = Array.from(document.querySelectorAll('[data-tilt-card]'));
+
+  // Upgrade cards site-wide with 3D perspective tilt, holographic glare & staggered cascade delays
+  const static3DCards = document.querySelectorAll(
+    '.hero-impact-card, .driver-feature-card, .sdg-card, .step-card, .testimonial-card, .about-card, .team-card'
+  );
+  static3DCards.forEach((card) => {
+    card.classList.add('tilt-3d-surface', 'mobile-3d-scroll-card');
+  });
+
+  // Staggered 3D entrance delays within multi-card grids
+  document
+    .querySelectorAll('.sdg-bento-grid, .steps-grid, .testimonials-grid, .about-values, .team-grid')
+    .forEach((grid) => {
+      Array.from(grid.querySelectorAll('.reveal-up')).forEach((el, idx) => {
+        el.style.setProperty('--stagger-delay', `${Math.min(idx * 75, 300)}ms`);
+      });
+    });
+
+  // Magnetic CTA buttons on fine-pointer desktops
+  document.querySelectorAll('.hero-cta-group .btn, .btn-sell-nav').forEach((btn) => {
+    btn.classList.add('btn-magnetic');
+    btn.addEventListener('pointermove', (e) => {
+      if (!parallaxEnabled || e.pointerType === 'touch' || window.innerWidth <= 768) return;
+      const r = btn.getBoundingClientRect();
+      const dx = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 10;
+      const dy = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 8;
+      btn.style.setProperty('--mag-x', `${dx.toFixed(1)}px`);
+      btn.style.setProperty('--mag-y', `${dy.toFixed(1)}px`);
+    });
+    btn.addEventListener('pointerleave', () => {
+      btn.style.setProperty('--mag-x', '0px');
+      btn.style.setProperty('--mag-y', '0px');
+    });
+  });
 
   let mouseNormX = 0;
   let mouseNormY = 0;
   let rafPending = false;
+  let activeTiltedCard = null;
 
   function syncParallaxToggleUI() {
     document.documentElement.setAttribute('data-parallax', parallaxEnabled ? 'on' : 'off');
@@ -2074,9 +2152,11 @@ function initParallaxAndRevealEngine() {
       parallaxNodes.forEach((node) => {
         node.style.transform = '';
       });
-      tiltCards.forEach((card) => {
+      document.querySelectorAll('.tilt-3d-surface, .mobile-3d-scroll-card').forEach((card) => {
         card.style.setProperty('--tilt-x', '0deg');
         card.style.setProperty('--tilt-y', '0deg');
+        card.style.setProperty('--scroll-rx', '0deg');
+        card.style.setProperty('--scroll-ry', '0px');
       });
     } else {
       requestParallaxTick();
@@ -2109,15 +2189,28 @@ function initParallaxAndRevealEngine() {
 
       if (rect.bottom < -160 || rect.top > vh + 160) continue;
 
-      const speed = parseFloat(node.dataset.parallaxSpeed || '0') * (isMobile ? 0.45 : 1);
+      const speed = parseFloat(node.dataset.parallaxSpeed || '0') * (isMobile ? 0.5 : 1);
       const mouseDepth = isMobile ? 0 : parseFloat(node.dataset.mouseDepth || '0');
 
       const centerDelta = rect.top + rect.height * 0.5 - vh * 0.5;
-      const scrollYOffset = Math.max(-92, Math.min(92, -centerDelta * speed));
+      const scrollYOffset = Math.max(-96, Math.min(96, -centerDelta * speed));
       const mouseXOffset = mouseDepth ? mouseNormX * mouseDepth : 0;
       const mouseYOffset = mouseDepth ? mouseNormY * mouseDepth * 0.65 : 0;
 
       node.style.transform = `translate3d(${mouseXOffset.toFixed(1)}px, ${(scrollYOffset + mouseYOffset).toFixed(1)}px, 0)`;
+    }
+
+    // Mobile & Touch Scroll-Driven 3D Perspective Wave (width-safe on both Android & iPhone)
+    if (isMobile) {
+      const mobileCards = document.querySelectorAll('.mobile-3d-scroll-card');
+      for (const card of mobileCards) {
+        if (card.classList.contains('reveal-up') && !card.classList.contains('is-visible')) continue;
+        const r = card.getBoundingClientRect();
+        if (r.bottom < -40 || r.top > vh + 40) continue;
+        const norm = Math.max(-1, Math.min(1, (r.top + r.height * 0.5 - vh * 0.5) / (vh * 0.55)));
+        card.style.setProperty('--scroll-rx', `${(-norm * 5).toFixed(2)}deg`);
+        card.style.setProperty('--scroll-ry', `${(Math.abs(norm) * 5).toFixed(1)}px`);
+      }
     }
   }
 
@@ -2142,21 +2235,42 @@ function initParallaxAndRevealEngine() {
     { passive: true }
   );
 
-  tiltCards.forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      if (!parallaxEnabled || window.innerWidth < 768) return;
+  // Event-delegated 3D tilt & glare so both static AND dynamically rendered cards respond smoothly
+  document.addEventListener(
+    'pointermove',
+    (e) => {
+      if (!parallaxEnabled || e.pointerType === 'touch' || window.innerWidth <= 768) return;
+      const card = e.target.closest?.('.tilt-3d-surface');
+      if (activeTiltedCard && activeTiltedCard !== card) {
+        activeTiltedCard.style.setProperty('--tilt-x', '0deg');
+        activeTiltedCard.style.setProperty('--tilt-y', '0deg');
+        activeTiltedCard = null;
+      }
+      if (!card) return;
+      activeTiltedCard = card;
       const rect = card.getBoundingClientRect();
       const relX = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
       const relY = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
-      card.style.setProperty('--tilt-x', `${(-relY * 5.5).toFixed(2)}deg`);
-      card.style.setProperty('--tilt-y', `${(relX * 5.5).toFixed(2)}deg`);
-    });
+      const maxDeg = card.classList.contains('driver-feature-card') ? 4 : 7.5;
+      card.style.setProperty('--tilt-x', `${(-relY * maxDeg).toFixed(2)}deg`);
+      card.style.setProperty('--tilt-y', `${(relX * maxDeg).toFixed(2)}deg`);
+      card.style.setProperty('--spot-x', `${(e.clientX - rect.left).toFixed(0)}px`);
+      card.style.setProperty('--spot-y', `${(e.clientY - rect.top).toFixed(0)}px`);
+    },
+    { passive: true }
+  );
 
-    card.addEventListener('pointerleave', () => {
-      card.style.setProperty('--tilt-x', '0deg');
-      card.style.setProperty('--tilt-y', '0deg');
-    });
-  });
+  document.addEventListener(
+    'pointerleave',
+    () => {
+      if (activeTiltedCard) {
+        activeTiltedCard.style.setProperty('--tilt-x', '0deg');
+        activeTiltedCard.style.setProperty('--tilt-y', '0deg');
+        activeTiltedCard = null;
+      }
+    },
+    { passive: true }
+  );
 
   document.documentElement.classList.add('js-parallax-ready');
   const revealTargets = document.querySelectorAll('.reveal-up');
@@ -2467,15 +2581,31 @@ function initScrollMorphingBackground() {
   let width = (canvas.width = window.innerWidth);
   let height = (canvas.height = window.innerHeight);
 
-  const particleCount = window.innerWidth < 768 ? 28 : 52;
-  const particles = Array.from({ length: particleCount }, () => ({
-    x: Math.random() * width,
-    y: Math.random() * height,
-    r: 1.6 + Math.random() * 2.8,
-    vx: (Math.random() - 0.5) * 0.42,
-    vy: -0.25 - Math.random() * 0.45,
-    phase: Math.random() * Math.PI * 2
-  }));
+  const particleCount = window.innerWidth < 768 ? 32 : 64;
+  const particles = Array.from({ length: particleCount }, () => {
+    const z = 0.4 + Math.random() * 1.45; // 3D depth plane (0.4 = far, 1.85 = near foreground)
+    return {
+      x: Math.random() * width,
+      y: Math.random() * height,
+      z,
+      r: (1.2 + Math.random() * 2.2) * z,
+      vx: (Math.random() - 0.5) * 0.36 * z,
+      vy: (-0.2 - Math.random() * 0.42) * z,
+      phase: Math.random() * Math.PI * 2
+    };
+  });
+
+  let pointerX = -9999;
+  let pointerY = -9999;
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      if (e.pointerType === 'touch') return;
+      pointerX = e.clientX;
+      pointerY = e.clientY;
+    },
+    { passive: true }
+  );
 
   window.addEventListener(
     'resize',
@@ -2614,14 +2744,25 @@ function initScrollMorphingBackground() {
       const p = particles[i];
 
       if (!motionPaused) {
-        const sway = Math.sin(time * 0.0014 + p.phase) * 0.35;
+        const sway = Math.sin(time * 0.0014 + p.phase) * 0.35 * p.z;
         p.x += p.vx + sway;
-        p.y += p.vy - scrollVelocity * 0.38;
+        p.y += p.vy - scrollVelocity * 0.42 * p.z;
 
-        if (p.y < -12) p.y = height + 12;
-        if (p.y > height + 12) p.y = -12;
-        if (p.x < -12) p.x = width + 12;
-        if (p.x > width + 12) p.x = -12;
+        // Gentle 3D cursor repulsion ripple on desktop
+        const cdx = p.x - pointerX;
+        const cdy = p.y - pointerY;
+        const cDistSq = cdx * cdx + cdy * cdy;
+        if (cDistSq > 1 && cDistSq < 16900) {
+          const cDist = Math.sqrt(cDistSq);
+          const push = ((130 - cDist) / 130) * 1.35 * p.z;
+          p.x += (cdx / cDist) * push;
+          p.y += (cdy / cDist) * push;
+        }
+
+        if (p.y < -16) p.y = height + 16;
+        if (p.y > height + 16) p.y = -16;
+        if (p.x < -16) p.x = width + 16;
+        if (p.x > width + 16) p.x = -16;
       }
 
       const twinkle =

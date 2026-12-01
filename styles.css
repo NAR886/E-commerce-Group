@@ -5024,3 +5024,585 @@ code {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* ==========================================================================
+   16. ANDROID + IPHONE VIEWPORT PARITY & FULL-SITE 3D PARALLAX FX ENGINE
+   ========================================================================== */
+
+/* 16.1 Cross-Engine Viewport Lock (Android Chrome, Samsung Internet, WebView & iOS Safari)
+   Prevents Android Blink "shrink-to-fit" zoom-out even under Large System Font Size (130%+) */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@supports not (overflow-x: clip) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.top-bar,
+.site-header,
+main,
+main > section,
+.partner-marquee-strip,
+.site-footer {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  /* Allow brand-logo to shrink gracefully on Android phones with Large System Font Size */
+  .site-header .brand-logo {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .site-header .brand-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .site-header .brand-subtitle {
+    display: none !important;
+  }
+
+  .site-header .header-actions {
+    flex: 0 0 auto;
+  }
+}
+
+/* 16.2 Animated Shimmering Aurora Typography & Sweeping Light-Sheen Buttons */
+.text-gradient {
+  background: linear-gradient(
+    120deg,
+    var(--eco-emerald-500) 0%,
+    #0ea5e9 30%,
+    var(--ums-gold-400) 58%,
+    #34d399 82%,
+    var(--eco-emerald-500) 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: auroraTextFlow 6.5s linear infinite;
+}
+
+@keyframes auroraTextFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 240% 50%; }
+}
+
+.btn-primary,
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-primary::before,
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -45%;
+  width: 38%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: skewX(-24deg);
+  pointer-events: none;
+  animation: btnLightSweep 4.8s ease-in-out infinite;
+}
+
+.btn-gold::before {
+  animation-delay: 2.2s;
+}
+
+@keyframes btnLightSweep {
+  0%, 62% { left: -45%; opacity: 0; }
+  70% { opacity: 1; }
+  100% { left: 135%; opacity: 0; }
+}
+
+/* Magnetic button spring motion on desktop */
+.btn-magnetic {
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+/* 16.3 Hero 3D Orbital Eco-Gyroscope & Floating Holographic Prisms */
+.hero-3d-orbit-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 1100px;
+}
+
+.orbit-gyro {
+  position: absolute;
+  top: 10%;
+  right: 6%;
+  width: 340px;
+  height: 340px;
+  transform-style: preserve-3d;
+  animation: gyroFloat 9s ease-in-out infinite;
+}
+
+@keyframes gyroFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) rotateZ(0deg); }
+  50% { transform: translate3d(0, -16px, 20px) rotateZ(6deg); }
+}
+
+.orbit-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+}
+
+.orbit-ring-a {
+  border: 2px solid rgba(16, 185, 129, 0.32);
+  box-shadow: 0 0 28px rgba(16, 185, 129, 0.18), inset 0 0 18px rgba(16, 185, 129, 0.12);
+  animation: spinOrbitA 16s linear infinite;
+}
+
+.orbit-ring-b {
+  inset: 28px;
+  border: 1.8px dashed rgba(245, 158, 11, 0.36);
+  box-shadow: 0 0 22px rgba(245, 158, 11, 0.15);
+  animation: spinOrbitB 22s linear infinite reverse;
+}
+
+.orbit-ring-c {
+  inset: 58px;
+  border: 1.8px solid rgba(56, 189, 248, 0.32);
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.16);
+  animation: spinOrbitC 13s linear infinite;
+}
+
+.orbit-core-gem {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.55), rgba(56, 189, 248, 0.55));
+  box-shadow: 0 0 28px rgba(16, 185, 129, 0.5);
+  animation: spinCoreGem 8s linear infinite;
+}
+
+@keyframes spinOrbitA {
+  0% { transform: rotateX(68deg) rotateY(16deg) rotateZ(0deg); }
+  100% { transform: rotateX(68deg) rotateY(16deg) rotateZ(360deg); }
+}
+
+@keyframes spinOrbitB {
+  0% { transform: rotateX(-56deg) rotateY(38deg) rotateZ(0deg); }
+  100% { transform: rotateX(-56deg) rotateY(38deg) rotateZ(360deg); }
+}
+
+@keyframes spinOrbitC {
+  0% { transform: rotateY(66deg) rotateX(24deg) rotateZ(0deg); }
+  100% { transform: rotateY(66deg) rotateX(24deg) rotateZ(360deg); }
+}
+
+@keyframes spinCoreGem {
+  0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(45deg); }
+  100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(405deg); }
+}
+
+.holo-prism {
+  position: absolute;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.22),
+    rgba(99, 102, 241, 0.18),
+    rgba(245, 158, 11, 0.2)
+  );
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 14px 32px rgba(15, 41, 74, 0.14);
+}
+
+.prism-1 {
+  width: 54px;
+  height: 54px;
+  top: 22%;
+  left: 46%;
+  animation: floatPrismA 11s ease-in-out infinite;
+}
+
+.prism-2 {
+  width: 40px;
+  height: 40px;
+  bottom: 18%;
+  right: 36%;
+  animation: floatPrismB 13s ease-in-out infinite;
+}
+
+.leaf-3 {
+  top: 64%;
+  left: 42%;
+  animation-delay: 4.1s;
+}
+
+@keyframes floatPrismA {
+  0%, 100% { transform: perspective(600px) rotateX(22deg) rotateY(-18deg) rotateZ(12deg) translateY(0); }
+  50% { transform: perspective(600px) rotateX(-24deg) rotateY(32deg) rotateZ(48deg) translateY(-18px); }
+}
+
+@keyframes floatPrismB {
+  0%, 100% { transform: perspective(600px) rotateX(-18deg) rotateY(28deg) rotateZ(-15deg) translateY(0); }
+  50% { transform: perspective(600px) rotateX(28deg) rotateY(-26deg) rotateZ(-52deg) translateY(-14px); }
+}
+
+/* 16.4 Contained Section-Wide 3D Floating Sculptures (Zero Overflow Guaranteed) */
+.section-3d-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  perspective: 1000px;
+}
+
+.floating-3d-ring {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 2px dashed rgba(16, 185, 129, 0.24);
+  box-shadow: 0 0 34px rgba(16, 185, 129, 0.12);
+}
+
+.floating-3d-ring::after {
+  content: '';
+  position: absolute;
+  inset: 26px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  opacity: 0.35;
+  animation: spinOrbitA 18s linear infinite;
+}
+
+.ring-indigo {
+  top: 10%;
+  left: -70px;
+  color: #6366f1;
+  border-color: rgba(99, 102, 241, 0.28);
+}
+
+.ring-emerald {
+  top: 8%;
+  right: -75px;
+  color: #10b981;
+  border-color: rgba(16, 185, 129, 0.28);
+}
+
+.ring-cyan {
+  bottom: 8%;
+  left: -65px;
+  color: #0ea5e9;
+  border-color: rgba(14, 165, 233, 0.28);
+}
+
+.ring-gold {
+  top: 14%;
+  right: -70px;
+  color: #f59e0b;
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.floating-3d-cube {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  animation: floatPrismA 12s ease-in-out infinite;
+}
+
+.cube-ai {
+  bottom: 12%;
+  right: 5%;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.24), rgba(16, 185, 129, 0.18));
+}
+
+.cube-eco {
+  bottom: 16%;
+  left: 4%;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(245, 158, 11, 0.18));
+}
+
+.cube-ocean {
+  top: 14%;
+  right: 6%;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.26), rgba(45, 212, 191, 0.2));
+}
+
+/* Living Wave Motion in Panoramic Interlude Banners */
+.pw-ocean-waves-back svg {
+  animation: waveSwaySlow 9s ease-in-out infinite alternate;
+}
+
+.pw-ocean-waves-front svg {
+  animation: waveSwayFast 6.5s ease-in-out infinite alternate-reverse;
+}
+
+.pw-canopy-hills svg {
+  animation: waveSwaySlow 11s ease-in-out infinite alternate;
+}
+
+@keyframes waveSwaySlow {
+  0% { transform: scaleX(1.04) translateY(0); }
+  100% { transform: scaleX(1.1) translateY(-10px); }
+}
+
+@keyframes waveSwayFast {
+  0% { transform: scaleX(1.06) translateY(4px); }
+  100% { transform: scaleX(1.12) translateY(-8px); }
+}
+
+/* 16.5 Staggered 3D Perspective Scroll-Reveal Entrance */
+.js-parallax-ready .reveal-up {
+  opacity: 0;
+  transform: perspective(1050px) translate3d(0, 34px, -28px) rotateX(9deg);
+  transform-origin: center bottom;
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms),
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms);
+}
+
+.js-parallax-ready .reveal-up.is-visible {
+  opacity: 1;
+  transform: perspective(1050px) translate3d(0, 0, 0) rotateX(0deg);
+}
+
+/* 16.6 Full-Site 3D Card Tilt, True Z-Depth Pop-Out & Holographic Specular Glare */
+@media (hover: hover) and (pointer: fine) {
+  .tilt-3d-surface {
+    position: relative;
+    transform: perspective(1100px)
+      rotateX(var(--tilt-x, 0deg))
+      rotateY(var(--tilt-y, 0deg))
+      translate3d(0, var(--hover-lift, 0px), 0);
+    transform-style: preserve-3d;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.28s ease,
+      border-color 0.28s ease;
+    will-change: transform;
+  }
+
+  .tilt-3d-surface:hover {
+    --hover-lift: -5px;
+    box-shadow:
+      0 22px 46px rgba(15, 41, 74, 0.16),
+      0 0 0 1px rgba(16, 185, 129, 0.32);
+  }
+
+  [data-theme='dark'] .tilt-3d-surface:hover {
+    box-shadow:
+      0 24px 52px rgba(0, 0, 0, 0.62),
+      0 0 24px rgba(16, 185, 129, 0.16);
+  }
+
+  /* Dynamic Holographic Specular Glare Overlay */
+  .tilt-3d-surface::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(255, 255, 255, 0.34) 0%,
+      rgba(16, 185, 129, 0.12) 34%,
+      rgba(99, 102, 241, 0.08) 56%,
+      transparent 74%
+    );
+    opacity: 0;
+    transition: opacity 0.26s ease;
+    z-index: 3;
+  }
+
+  [data-theme='dark'] .tilt-3d-surface::after {
+    background: radial-gradient(
+      360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(52, 211, 153, 0.16) 36%,
+      rgba(99, 102, 241, 0.12) 58%,
+      transparent 76%
+    );
+  }
+
+  .tilt-3d-surface:hover::after {
+    opacity: 1;
+  }
+
+  /* True 3D Z-Axis Pop-Out Layers Inside Tilted Cards */
+  .hero-impact-card.tilt-3d-surface .impact-card-header {
+    transform: translateZ(18px);
+  }
+
+  .hero-impact-card.tilt-3d-surface .metric-box {
+    transform: translateZ(24px);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .hero-impact-card.tilt-3d-surface:hover .metric-box {
+    box-shadow: 0 10px 22px rgba(15, 41, 74, 0.08);
+  }
+
+  .hero-impact-card.tilt-3d-surface .featured-flash-banner {
+    transform: translateZ(20px);
+  }
+
+  .product-card.tilt-3d-surface .product-badges-top,
+  .product-card.tilt-3d-surface .product-co2-chip,
+  .product-card.tilt-3d-surface .wishlist-card-btn {
+    transform: translateZ(26px);
+  }
+
+  .product-card.tilt-3d-surface:hover .product-art-wrap svg {
+    transform: scale(1.06);
+  }
+
+  .step-card.tilt-3d-surface .step-num {
+    transform: translateZ(26px);
+    text-shadow: 0 8px 18px rgba(16, 185, 129, 0.28);
+  }
+
+  .sdg-card.tilt-3d-surface .sdg-icon,
+  .about-card.tilt-3d-surface .about-icon,
+  .team-card.tilt-3d-surface .team-avatar {
+    transform: translateZ(24px);
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .team-card.tilt-3d-surface:hover .team-avatar,
+  .about-card.tilt-3d-surface:hover .about-icon,
+  .sdg-card.tilt-3d-surface:hover .sdg-icon {
+    transform: translateZ(34px) scale(1.08);
+  }
+}
+
+/* 16.7 Mobile & Touch Scroll-Driven 3D Depth Wave (100% Width-Safe on Android & iPhone!)
+   Uses only rotateX + translateY (zero X-axis expansion, zero horizontal overflow) */
+@media (max-width: 768px) {
+  .orbit-gyro {
+    width: 210px;
+    height: 210px;
+    top: 4%;
+    right: -32px;
+    opacity: 0.68;
+  }
+
+  .holo-prism,
+  .floating-3d-cube {
+    width: 32px;
+    height: 32px;
+    opacity: 0.65;
+  }
+
+  .floating-3d-ring {
+    width: 165px;
+    height: 165px;
+    opacity: 0.65;
+  }
+
+  .mobile-3d-scroll-card {
+    transform: perspective(900px)
+      rotateX(var(--scroll-rx, 0deg))
+      translate3d(0, var(--scroll-ry, 0px), 0);
+    transform-origin: center center;
+    will-change: transform;
+  }
+}
+
+/* 16.8 Fly-to-Cart Parabolic Energy Orb & Celebration Pulse */
+.fly-cart-orb {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 32%, #fef08a 0%, #10b981 55%, #047857 100%);
+  box-shadow:
+    0 0 18px rgba(16, 185, 129, 0.9),
+    0 0 34px rgba(245, 158, 11, 0.55);
+  pointer-events: none;
+  z-index: 300;
+  will-change: transform, opacity;
+}
+
+/* Respect Parallax Toggle-Off & Reduced Motion Across All New 3D Animations */
+[data-parallax='off'] .orbit-gyro,
+[data-parallax='off'] .orbit-ring,
+[data-parallax='off'] .orbit-core-gem,
+[data-parallax='off'] .holo-prism,
+[data-parallax='off'] .floating-3d-ring::after,
+[data-parallax='off'] .floating-3d-cube,
+[data-parallax='off'] .pw-ocean-waves-back svg,
+[data-parallax='off'] .pw-ocean-waves-front svg,
+[data-parallax='off'] .pw-canopy-hills svg,
+[data-parallax='off'] .text-gradient,
+[data-parallax='off'] .btn-primary::before,
+[data-parallax='off'] .btn-gold::before {
+  animation: none !important;
+}
+
+[data-parallax='off'] .tilt-3d-surface,
+[data-parallax='off'] .mobile-3d-scroll-card,
+[data-parallax='off'] .btn-magnetic {
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-gyro,
+  .orbit-ring,
+  .orbit-core-gem,
+  .holo-prism,
+  .floating-3d-ring::after,
+  .floating-3d-cube,
+  .pw-ocean-waves-back svg,
+  .pw-ocean-waves-front svg,
+  .pw-canopy-hills svg,
+  .text-gradient,
+  .btn-primary::before,
+  .btn-gold::before {
+    animation: none !important;
+  }
+
+  .tilt-3d-surface,
+  .mobile-3d-scroll-card,
+  .btn-magnetic {
+    transform: none !important;
+  }
+}

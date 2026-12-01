@@ -18,8 +18,8 @@
     rel="stylesheet"
   />
 
-  <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="styles.css" />
+  <!-- Main Stylesheet (versioned so Android & iOS browsers never serve stale cached CSS) -->
+  <link rel="stylesheet" href="styles.css?v=20261201-3d" />
 </head>
 <body>
   <!-- Scroll Depth Progress Indicator -->
@@ -261,13 +261,26 @@
           </svg>
         </div>
 
-        <!-- Foreground Floating Botanical Orbs (Counter-Scroll + Mouse Drift) -->
+        <!-- Foreground Floating Botanical Orbs & 3D Orbital Gyroscope Rings -->
         <div class="parallax-layer hero-layer-spores" data-parallax-speed="-0.16" data-mouse-depth="22">
           <span class="floating-orb orb-1"></span>
           <span class="floating-orb orb-2"></span>
           <span class="floating-orb orb-3"></span>
           <span class="floating-leaf leaf-1">🌿</span>
           <span class="floating-leaf leaf-2">🍃</span>
+          <span class="floating-leaf leaf-3">♻️</span>
+        </div>
+
+        <!-- 3D Perspective Orbital Eco-Gyroscope Stage -->
+        <div class="hero-3d-orbit-stage" data-parallax-speed="0.14" data-mouse-depth="-26">
+          <div class="orbit-gyro">
+            <span class="orbit-ring orbit-ring-a"></span>
+            <span class="orbit-ring orbit-ring-b"></span>
+            <span class="orbit-ring orbit-ring-c"></span>
+            <span class="orbit-core-gem"></span>
+          </div>
+          <span class="holo-prism prism-1"></span>
+          <span class="holo-prism prism-2"></span>
         </div>
       </div>
 
@@ -473,7 +486,11 @@
          4. MANDATORY AI FEATURE #1: SMART AI KIT & PRODUCT RECOMMENDER
          ===================================================================== -->
     <section class="ai-recommender-section parallax-scene" id="ai-recommender">
-      <div class="ambient-parallax-orb ambient-orb-indigo" data-parallax-speed="-0.15" aria-hidden="true"></div>
+      <div class="section-3d-stage" aria-hidden="true">
+        <div class="ambient-parallax-orb ambient-orb-indigo" data-parallax-speed="-0.15"></div>
+        <div class="floating-3d-ring ring-indigo" data-parallax-speed="0.24" data-mouse-depth="20"></div>
+        <div class="floating-3d-cube cube-ai" data-parallax-speed="-0.2" data-mouse-depth="-18"></div>
+      </div>
       <div class="container">
         <div class="section-header-split reveal-up">
           <div>
@@ -563,7 +580,11 @@
          5. FULL MARKETPLACE CATALOG WITH INTELLIGENT NATURAL-LANGUAGE FILTER
          ===================================================================== -->
     <section class="marketplace-section parallax-scene" id="marketplace">
-      <div class="ambient-parallax-orb ambient-orb-emerald" data-parallax-speed="0.16" aria-hidden="true"></div>
+      <div class="section-3d-stage" aria-hidden="true">
+        <div class="ambient-parallax-orb ambient-orb-emerald" data-parallax-speed="0.16"></div>
+        <div class="floating-3d-ring ring-emerald" data-parallax-speed="-0.22" data-mouse-depth="24"></div>
+        <div class="floating-3d-cube cube-eco" data-parallax-speed="0.18" data-mouse-depth="-16"></div>
+      </div>
       <div class="container">
         <div class="section-header reveal-up">
           <span class="eyebrow">Verified UMSKAL Student &amp; Anjung Siswa Eco-Vendor Storefront</span>
@@ -705,6 +726,10 @@
          6. MALAYSIAN SOCIO-ECONOMIC DRIVER & UN SDG MAPPING SECTION
          ===================================================================== -->
     <section class="sdg-section parallax-scene" id="sdg-impact">
+      <div class="section-3d-stage" aria-hidden="true">
+        <div class="floating-3d-ring ring-cyan" data-parallax-speed="0.22" data-mouse-depth="-20"></div>
+        <div class="floating-3d-cube cube-ocean" data-parallax-speed="-0.18" data-mouse-depth="18"></div>
+      </div>
       <div class="container">
         <div class="section-header reveal-up">
           <span class="eyebrow">10-10 MySTIE Framework &amp; United Nations 2030 Agenda</span>
@@ -783,6 +808,9 @@
          7. HOW IT WORKS (USER FLOW SUMMARY FOR UMSKAL BUYERS & SELLERS)
          ===================================================================== -->
     <section class="workflow-section parallax-scene" id="how-it-works">
+      <div class="section-3d-stage" aria-hidden="true">
+        <div class="floating-3d-ring ring-gold" data-parallax-speed="-0.2" data-mouse-depth="22"></div>
+      </div>
       <div class="container">
         <div class="section-header reveal-up">
           <span class="eyebrow">Frictionless UMSKAL E-Commerce Architecture</span>
@@ -921,6 +949,10 @@
 
     <!-- ========== ABOUT US / GET TO KNOW US ========== -->
     <section class="about-section parallax-scene" id="about">
+      <div class="section-3d-stage" aria-hidden="true">
+        <div class="floating-3d-ring ring-indigo" data-parallax-speed="0.18" data-mouse-depth="-18"></div>
+        <div class="floating-3d-cube cube-eco" data-parallax-speed="-0.16" data-mouse-depth="16"></div>
+      </div>
       <div class="container">
         <div class="section-header reveal-up">
           <span class="eyebrow">Get To Know Us</span>
@@ -1551,7 +1583,7 @@
   <!-- Toast Notification Region -->
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
-  <!-- Main Application Script -->
-  <script src="main.js"></script>
+  <!-- Main Application Script (versioned so Android & iOS browsers never serve stale cached JS) -->
+  <script src="main.js?v=20261201-3d"></script>
 </body>
 </html>
