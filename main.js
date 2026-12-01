@@ -1815,7 +1815,7 @@ function bindEventListeners() {
   document.getElementById('wishlist-filter-btn')?.addEventListener('click', () => {
     state.wishlistOnly = !state.wishlistOnly;
     renderCatalog();
-    document.getElementById('marketplace')?.scrollIntoView({ behavior: 'smooth' });
+    scrollToSectionExact('#marketplace');
   });
 
   const searchInput = document.getElementById('search-input');
@@ -1862,7 +1862,9 @@ function bindEventListeners() {
       btn.classList.toggle('active', isSelected);
       btn.setAttribute('aria-selected', String(isSelected));
     });
-    tab.scrollIntoView?.({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    if (window.innerWidth > 768) {
+      tab.scrollIntoView?.({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
     renderCatalog();
   });
 
@@ -2090,17 +2092,19 @@ function bindEventListeners() {
 }
 
 /* ============================================================================
-   MODULE 9: UNIFIED 60FPS SPATIAL-CACHED DEEP 3D PARALLAX DIORAMA ENGINE
-   Architecture for Complexity + Locked 60fps Efficiency:
-   - Untransformed layout coordinates (offsetTop/offsetLeft) are cached ONCE on
-     boot & ResizeObserver — ZERO getBoundingClientRect() layout reads on scroll!
-   - Inertial lerp damping (smoothScrollY + velocity + damped cursor/gyro) gives
-     silky 60/120fps camera glide even on stepped mouse wheels.
-   - Viewport frustum culling skips off-screen elements in 2 comparisons.
-   - Writes direct compositor-only transform3d + perspective + rotateX/Y strings
-     across 75+ elements (headings, badges, Hero stack, AI cards, 16 product cards,
-     SDG bento, 4 workflow steps, testimonials, FAQ, About, Team & Footer) while
-     keeping <select> containers untransformed so native OS menus align 100%.
+   MODULE 9: MULTI-STYLE 60FPS 3D SECTION PARALLAX & SCROLLSPY NAVIGATION ENGINE
+   6 Distinct Section-Specific 3D Modes (via section[data-parallax="..."]):
+   1. hero-depth        : Multi-layer background/midground/foreground speed split + scroll-out scale/fade
+   2. isometric-tilt    : Perspective + scroll-linked & cursor-hover rotateX/rotateY 3D isometric tilt
+   3. staggered-planes  : Anchored form/control column while companion cards glide at staggered speeds
+   4. z-focus-zoom      : Z-axis translateZ/scale focal zoom with depth-of-field fade at viewport edges
+   5. atmospheric-drift : Lateral + vertical opposing scroll drift across panoramic banner layers
+   6. perspective-deck  : Staggered 3D perspective unstacking (rotateX/translateY) + row z-index overlap
+   UX & Performance Guarantees:
+   - IntersectionObserver gates active sections so off-screen sections use zero CPU
+   - Central touch/reading deadzone locks cards to 0px/0deg identity where users tap/click
+   - Single toggleable class `body.no-parallax` + `prefers-reduced-motion` support
+   - Exact header-compensated smooth anchor jumps + live ScrollSpy `.nav-link.is-active`
    ============================================================================ */
 const PARALLAX_STORAGE_KEY = 'kaloop_umskal_parallax_v1';
 let requestSceneCacheRebuild = null;
@@ -2134,8 +2138,33 @@ function getUntransformedBox(el) {
   };
 }
 
+function scrollToSectionExact(selector) {
+  if (!selector || selector === '#') return;
+  const target = document.querySelector(selector);
+  if (!target) return;
+
+  const primaryNav = document.getElementById('primary-nav');
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  if (primaryNav?.classList.contains('mobile-open')) {
+    primaryNav.classList.remove('mobile-open');
+    mobileBtn?.setAttribute('aria-expanded', 'false');
+  }
+
+  const headerEl = document.getElementById('main-header');
+  const headerH = headerEl ? headerEl.offsetHeight : 68;
+  const rawTop = selector === '#hero' ? 0 : Math.max(0, getUntransformedBox(target).top - headerH - 6);
+  const noMotion =
+    document.body.classList.contains('no-parallax') ||
+    Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+
+  window.scrollTo({
+    top: rawTop,
+    behavior: noMotion ? 'auto' : 'smooth'
+  });
+}
+
 function initParallaxAndRevealEngine() {
-  const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+  const prefersReduced = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
   const savedPref = localStorage.getItem(PARALLAX_STORAGE_KEY);
   let parallaxEnabled = savedPref !== null ? savedPref === 'true' : !prefersReduced;
 
@@ -2143,72 +2172,146 @@ function initParallaxAndRevealEngine() {
   const toggleBtn = document.getElementById('toggle-parallax-btn');
   const perspectiveGridEl = document.getElementById('bg-perspective-grid');
   const marqueeTrackEl = document.querySelector('.marquee-track');
+  const heroSectionEl = document.getElementById('hero');
 
   document.documentElement.classList.add('js-parallax-ready', 'js-60fps-3d');
 
-  // Magnetic CTA buttons on fine-pointer desktops
+  // Magnetic CTA buttons on fine-pointer desktops (cleared on pointerdown so clicks never shift)
   document.querySelectorAll('.hero-cta-group .btn, .btn-sell-nav').forEach((btn) => {
     btn.classList.add('btn-magnetic');
     btn.addEventListener('pointermove', (e) => {
       if (!parallaxEnabled || e.pointerType === 'touch' || sharedScrollState.vw <= 768) return;
       const r = btn.getBoundingClientRect();
-      const dx = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 10;
-      const dy = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 8;
+      const dx = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 8;
+      const dy = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 6;
       btn.style.setProperty('--mag-x', `${dx.toFixed(1)}px`);
       btn.style.setProperty('--mag-y', `${dy.toFixed(1)}px`);
     });
-    btn.addEventListener('pointerleave', () => {
+    const resetMag = () => {
       btn.style.setProperty('--mag-x', '0px');
       btn.style.setProperty('--mag-y', '0px');
-    });
+    };
+    btn.addEventListener('pointerdown', resetMag, { passive: true });
+    btn.addEventListener('pointerleave', resetMag, { passive: true });
   });
+
+  // IntersectionObserver tracks ONLY visible [data-parallax] sections so off-screen sections cost 0 CPU
+  const visibleSections = new Set();
+  const observedSections = Array.from(document.querySelectorAll('section[data-parallax]'));
+  if ('IntersectionObserver' in window) {
+    const secObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visibleSections.add(entry.target);
+          else visibleSections.delete(entry.target);
+        });
+        wakeRenderLoop();
+      },
+      { rootMargin: '260px 0px 260px 0px', threshold: 0 }
+    );
+    observedSections.forEach((sec) => {
+      visibleSections.add(sec);
+      secObserver.observe(sec);
+    });
+  } else {
+    observedSections.forEach((sec) => visibleSections.add(sec));
+  }
 
   let stageActors = [];
   let contentActors = [];
+  let navSpyTargets = [];
+  let cachedHeaderH = 68;
+  let heroBox = { top: 0, height: 700 };
   let actorMap = new WeakMap();
   let hoveredActor = null;
+  let activeNavHref = '';
 
-  function registerContentGroup(selector, preset) {
+  const navLinks = Array.from(document.querySelectorAll('#primary-nav .nav-link[href^="#"]')).filter(
+    (a) => a.getAttribute('href') !== '#'
+  );
+
+  // Exact header-compensated smooth scrolling for all internal #hash links
+  document.addEventListener('click', (e) => {
+    const hashLink = e.target.closest?.('a[href^="#"]');
+    if (!hashLink) return;
+    const href = hashLink.getAttribute('href');
+    if (!href || href === '#') return;
+    if (document.querySelector(href)) {
+      e.preventDefault();
+      scrollToSectionExact(href);
+    }
+  });
+
+  function updateScrollSpy(scrollY) {
+    if (!navSpyTargets.length) return;
+    const probe = scrollY + cachedHeaderH + Math.min(220, sharedScrollState.vh * 0.28);
+    const nearBottom = scrollY >= sharedScrollState.maxScroll - 48;
+
+    let matchedHref = '';
+    if (nearBottom) {
+      matchedHref = navSpyTargets[navSpyTargets.length - 1].href;
+    } else {
+      for (let i = navSpyTargets.length - 1; i >= 0; i--) {
+        if (probe >= navSpyTargets[i].top) {
+          matchedHref = navSpyTargets[i].href;
+          break;
+        }
+      }
+    }
+
+    if (matchedHref !== activeNavHref) {
+      activeNavHref = matchedHref;
+      navLinks.forEach((link) => {
+        const isCurrent = link.getAttribute('href') === matchedHref;
+        link.classList.toggle('is-active', isCurrent);
+        if (isCurrent) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+  }
+
+  function registerSectionActors(selector, mode, preset = {}) {
     const nodes = Array.from(document.querySelectorAll(selector));
     if (!nodes.length) return;
-    const count = nodes.length;
+    const vw = Math.max(320, sharedScrollState.vw);
+
     nodes.forEach((el, idx) => {
       if (actorMap.has(el)) return;
       el.classList.add('p3d-actor');
       if (preset.isCard) {
-        el.classList.add('tilt-3d-surface', 'p3d-card-3d');
+        el.classList.add('tilt-3d-surface');
       }
       if (el.classList.contains('reveal-up')) {
         el.classList.add('is-visible');
       }
 
+      const section = el.closest('section[data-parallax]');
       const box = getUntransformedBox(el);
-      const vw = Math.max(320, sharedScrollState.vw);
       const centerX = box.left + box.width * 0.5;
-      // Normalized horizontal column offset (-1 = left column, 0 = center, +1 = right column)
       const colNorm = Math.max(-1, Math.min(1, (centerX - vw * 0.5) / Math.max(180, vw * 0.34)));
-      // Alternating column wave so adjacent cards in a row glide at counter-depths
-      const colWave = count > 1 ? ((idx % 3) - 1) * (preset.colWave ?? 0.65) : 0;
+      const cols = preset.cols || 3;
+      const rowIdx = Math.floor(idx / cols);
+      const colIdx = idx % cols;
+
+      if (mode === 'perspective-deck') {
+        el.style.zIndex = String(Math.max(1, 30 - rowIdx));
+      }
 
       const actor = {
         el,
+        section,
+        mode,
+        idx,
+        rowIdx,
+        colIdx,
         top: box.top,
         bottom: box.top + box.height,
         centerY: box.top + box.height * 0.5,
-        width: box.width,
-        height: box.height,
         colNorm,
-        colWave,
-        ampY: preset.ampY ?? 26,
-        zPeak: preset.zPeak ?? 22,
-        zEdge: preset.zEdge ?? 24,
-        rotXMul: preset.rotXMul ?? 7.5,
-        rotYMul: preset.rotYMul ?? -7,
-        mouseMul: preset.mouseMul ?? 6,
-        mouseRotY: preset.mouseRotY ?? 2.2,
-        velTilt: preset.velTilt ?? 0.14,
+        speed: preset.speed ?? 0.18,
+        fadeOut: Boolean(preset.fadeOut),
         isCard: Boolean(preset.isCard),
-        maxHoverDeg: preset.maxHoverDeg ?? 8,
+        maxHoverDeg: preset.maxHoverDeg ?? 6.5,
         hoverTiltX: 0,
         hoverTiltY: 0,
         hoverLiftZ: 0,
@@ -2225,22 +2328,40 @@ function initParallaxAndRevealEngine() {
     sharedScrollState.vw = document.documentElement.clientWidth || window.innerWidth || 1280;
     sharedScrollState.vh = document.documentElement.clientHeight || window.innerHeight || 800;
     sharedScrollState.maxScroll = Math.max(1, document.documentElement.scrollHeight - sharedScrollState.vh);
+    cachedHeaderH = document.getElementById('main-header')?.offsetHeight || 68;
+
+    if (heroSectionEl) {
+      heroBox = getUntransformedBox(heroSectionEl);
+    }
+
+    // Cache ScrollSpy section positions (zero layout reads during scroll!)
+    navSpyTargets = navLinks
+      .map((link) => {
+        const href = link.getAttribute('href');
+        const sec = href ? document.querySelector(href) : null;
+        return sec ? { href, top: getUntransformedBox(sec).top } : null;
+      })
+      .filter(Boolean)
+      .sort((a, b) => a.top - b.top);
 
     stageActors = [];
     contentActors = [];
     actorMap = new WeakMap();
 
-    // 1. Background & Mid-Ground Stage Layers ([data-parallax-speed], [data-mouse-depth])
+    // 1. Background & Panoramic Banner Layers ([data-parallax-speed], [data-mouse-depth])
     document.querySelectorAll('[data-parallax-speed], [data-mouse-depth]').forEach((node) => {
-      // Skip foreground wrappers whose inner elements now have richer individual 3D actors
-      if (node.classList.contains('hero-card-stage') || node.classList.contains('pw-content')) {
+      if (node.classList.contains('hero-card-stage')) {
         node.style.transform = '';
         return;
       }
+      const section = node.closest('section[data-parallax]');
       const anchor = node.closest('.parallax-window, .parallax-scene') || node;
       const box = getUntransformedBox(anchor);
+      const isAtmosphericBanner = section?.getAttribute('data-parallax') === 'atmospheric-drift';
       stageActors.push({
         el: node,
+        section,
+        isAtmosphericBanner,
         top: box.top,
         bottom: box.top + box.height,
         centerY: box.top + box.height * 0.5,
@@ -2249,167 +2370,64 @@ function initParallaxAndRevealEngine() {
       });
     });
 
-    // 2. Hero Multi-Plane 3D Stack
-    registerContentGroup('.hero-badges', { ampY: -34, zPeak: 28, zEdge: 14, rotXMul: 5, mouseMul: 12, mouseRotY: 3 });
-    registerContentGroup('.hero-title', { ampY: -22, zPeak: 20, zEdge: 18, rotXMul: 6.5, mouseMul: 9, mouseRotY: 2.5 });
-    registerContentGroup('.hero-subtitle', { ampY: -10, zPeak: 12, zEdge: 14, rotXMul: 4.5, mouseMul: 5, mouseRotY: 1.5 });
-    registerContentGroup('.hero-cta-group', { ampY: -16, zPeak: 24, zEdge: 16, rotXMul: 5, mouseMul: 8, mouseRotY: 2 });
-    registerContentGroup('.live-activity-pill', { ampY: 12, zPeak: 18, zEdge: 16, rotXMul: 5, mouseMul: -6, mouseRotY: -2 });
-    registerContentGroup('.hero-trust-row', { ampY: 20, zPeak: 10, zEdge: 12, rotXMul: 4, mouseMul: -4, mouseRotY: -1.5 });
-    registerContentGroup('.hero-scroll-cue', { ampY: 26, zPeak: 22, zEdge: 14, rotXMul: 6, mouseMul: -5 });
-    registerContentGroup('.pw-content', { ampY: -28, zPeak: 30, zEdge: 20, rotXMul: 7, mouseMul: 10, mouseRotY: 2.5 });
-    registerContentGroup('.hero-impact-card', {
+    // MODE 1: Hero Multi-Layer Depth Parallax (bg/mid/fg vertical speed split + scroll-out fade/scale)
+    // Note: .hero-cta-group stays at exact 1:1 layout position so Hero CTA taps never shift!
+    registerSectionActors('.hero-badges', 'hero-depth', { speed: -0.26, fadeOut: true });
+    registerSectionActors('.hero-title', 'hero-depth', { speed: -0.18, fadeOut: true });
+    registerSectionActors('.hero-subtitle', 'hero-depth', { speed: -0.11, fadeOut: true });
+    registerSectionActors('.live-activity-pill, .hero-trust-row', 'hero-depth', { speed: 0.08, fadeOut: true });
+
+    // MODE 2: Stats / Impact / Ledger — 3D Isometric Tilt (scroll-linked + cursor-hover rotateX/rotateY)
+    registerSectionActors('.hero-impact-card', 'isometric-tilt', { isCard: true, maxHoverDeg: 7 });
+    registerSectionActors('#sdg-impact .driver-feature-card, #sdg-impact .sdg-card', 'isometric-tilt', {
       isCard: true,
-      ampY: 36,
-      zPeak: 38,
-      zEdge: 32,
-      rotXMul: 9.5,
-      rotYMul: -8,
-      mouseMul: -14,
-      mouseRotY: -4.5,
-      velTilt: 0.18,
-      maxHoverDeg: 8.5
+      maxHoverDeg: 6.5
     });
 
-    // 3. Panoramic 3D Portal Windows (Kickers, Headlines & Fanned Depth Pills)
-    registerContentGroup('.pw-kicker', { ampY: -30, zPeak: 30, zEdge: 18, rotXMul: 6, mouseMul: 10 });
-    registerContentGroup('.pw-content h2', { ampY: -16, zPeak: 20, zEdge: 18, rotXMul: 7, mouseMul: 6 });
-    registerContentGroup('.pw-pill-row span', { ampY: 22, zPeak: 26, zEdge: 20, rotXMul: 6, rotYMul: -9, colWave: 1.1, mouseMul: -8 });
-
-    // 4. Tri-Plane Section Headers Site-Wide (Eyebrow -> Title -> Subtitle -> Split CTA)
-    registerContentGroup('.section-header .eyebrow, .section-header-split .eyebrow', {
-      ampY: -28,
-      zPeak: 26,
-      zEdge: 14,
-      rotXMul: 6,
-      mouseMul: 9
-    });
-    registerContentGroup('.section-title', { ampY: -14, zPeak: 16, zEdge: 16, rotXMul: 6.5, mouseMul: 5 });
-    registerContentGroup('.section-desc', { ampY: 10, zPeak: 8, zEdge: 12, rotXMul: 4, mouseMul: -3 });
-    registerContentGroup('#open-chat-from-ai-btn', { ampY: -20, zPeak: 22, zEdge: 16, rotXMul: 5, mouseMul: -7 });
-
-    // 5. AI Recommender Banner & 3-Column AI Bundle Fan (keeps <select> form untransformed)
-    registerContentGroup('.ai-summary-banner', { ampY: -16, zPeak: 18, zEdge: 16, rotXMul: 5.5, mouseMul: 5 });
-    registerContentGroup('.ai-rec-card', {
+    // MODE 3: Split / Recommender / Contact — Staggered Offset Planes
+    // (#ai-recommender-form and #contact-form stay 100% anchored so <select> & inputs align 1:1!)
+    registerSectionActors('#ai-recommender .ai-rec-card', 'staggered-planes', {
       isCard: true,
-      ampY: 30,
-      zPeak: 30,
-      zEdge: 28,
-      rotXMul: 9,
-      rotYMul: -8.5,
-      colWave: 0.9,
-      mouseMul: -7,
-      maxHoverDeg: 8
+      cols: 3,
+      maxHoverDeg: 6
     });
-
-    // 6. Marketplace Search/Pills & 3-Column Cylindrical 3D Product Grid (all 16+ items)
-    registerContentGroup('.smart-search-box, .quick-query-chips, .category-tabs', {
-      ampY: -12,
-      zPeak: 14,
-      zEdge: 14,
-      rotXMul: 4,
-      mouseMul: 4
-    });
-    registerContentGroup('.product-card', {
+    registerSectionActors('#contact .contact-item', 'staggered-planes', {
       isCard: true,
-      ampY: 32,
-      zPeak: 28,
-      zEdge: 28,
-      rotXMul: 8.5,
-      rotYMul: -8,
-      colWave: 1.0,
-      mouseMul: -6,
-      velTilt: 0.16,
-      maxHoverDeg: 8
-    });
-
-    // 7. Socio-Economic Driver & SDG Bento Grid
-    registerContentGroup('.driver-feature-card', {
-      isCard: true,
-      ampY: 24,
-      zPeak: 26,
-      zEdge: 24,
-      rotXMul: 6.5,
-      rotYMul: -4,
-      mouseMul: -8,
+      cols: 1,
       maxHoverDeg: 4.5
     });
-    registerContentGroup('.sdg-card', {
+
+    // MODE 4: Hubs / Workflow & About Showcase — Z-Axis Focus Zoom (translateZ / scale focal depth)
+    registerSectionActors('#how-it-works .step-card', 'z-focus-zoom', {
       isCard: true,
-      ampY: 32,
-      zPeak: 30,
-      zEdge: 26,
-      rotXMul: 8.5,
-      rotYMul: -8,
-      colWave: 0.95,
-      mouseMul: -7,
-      maxHoverDeg: 8
+      cols: 4,
+      maxHoverDeg: 6
+    });
+    registerSectionActors('#about .about-card, #about .team-card', 'z-focus-zoom', {
+      isCard: true,
+      cols: 4,
+      maxHoverDeg: 6
     });
 
-    // 8. How It Works 4-Step Progressive 3D Staircase
-    registerContentGroup('.step-card', {
+    // MODE 6: Marketplace & Testimonials — Perspective Deck / Z-Index Overlap
+    // (.catalog-toolbar and .faq-block stay 100% anchored so search, chips, tabs & accordions align 1:1!)
+    registerSectionActors('#marketplace .product-card', 'perspective-deck', {
       isCard: true,
-      ampY: 34,
-      zPeak: 28,
-      zEdge: 26,
-      rotXMul: 9,
-      rotYMul: -7.5,
-      colWave: 1.15,
-      mouseMul: -6,
-      maxHoverDeg: 8
+      cols: sharedScrollState.vw <= 768 ? 1 : sharedScrollState.vw <= 960 ? 2 : 3,
+      maxHoverDeg: 6
+    });
+    registerSectionActors('#campus-voices .testimonial-card', 'perspective-deck', {
+      isCard: true,
+      cols: sharedScrollState.vw <= 960 ? 1 : 3,
+      maxHoverDeg: 6
     });
 
-    // 9. Campus Voices Testimonials & FAQ Accordions
-    registerContentGroup('.testimonial-card', {
-      isCard: true,
-      ampY: 30,
-      zPeak: 28,
-      zEdge: 26,
-      rotXMul: 8.5,
-      rotYMul: -8,
-      colWave: 0.95,
-      mouseMul: -7,
-      maxHoverDeg: 8
-    });
-    registerContentGroup('.faq-block', { ampY: 18, zPeak: 16, zEdge: 18, rotXMul: 5, mouseMul: -4 });
+    // Subtle header depth across sections (non-interactive titles/eyebrows only)
+    registerSectionActors('.section-header .eyebrow, .section-header-split .eyebrow', 'hero-depth', { speed: -0.1 });
 
-    // 10. About Us Story, Values, Team Grid & Footer Columns
-    registerContentGroup('.about-story', { ampY: -14, zPeak: 16, zEdge: 16, rotXMul: 5, mouseMul: 5 });
-    registerContentGroup('.about-card', {
-      isCard: true,
-      ampY: 28,
-      zPeak: 26,
-      zEdge: 24,
-      rotXMul: 8,
-      rotYMul: -7.5,
-      colWave: 0.9,
-      mouseMul: -6,
-      maxHoverDeg: 8
-    });
-    registerContentGroup('.about-team-title, .about-team-sub', { ampY: -16, zPeak: 16, zEdge: 14, rotXMul: 5, mouseMul: 4 });
-    registerContentGroup('.team-card', {
-      isCard: true,
-      ampY: 32,
-      zPeak: 28,
-      zEdge: 26,
-      rotXMul: 8.5,
-      rotYMul: -7.5,
-      colWave: 1.05,
-      mouseMul: -6,
-      maxHoverDeg: 8.5
-    });
-    registerContentGroup('.footer-brand-col, .footer-col', {
-      ampY: 18,
-      zPeak: 14,
-      zEdge: 14,
-      rotXMul: 4.5,
-      rotYMul: -4,
-      colWave: 0.6,
-      mouseMul: -3
-    });
-
-    // Ensure any remaining .reveal-up nodes are visible
+    // Ensure all .reveal-up elements are visible
     document.querySelectorAll('.reveal-up:not(.is-visible)').forEach((el) => el.classList.add('is-visible'));
+    updateScrollSpy(window.scrollY || 0);
   }
 
   let cacheTimer = null;
@@ -2423,14 +2441,21 @@ function initParallaxAndRevealEngine() {
   requestSceneCacheRebuild = scheduleCacheRebuild;
 
   function clearAllTransforms() {
-    stageActors.forEach((a) => { a.el.style.transform = ''; });
-    contentActors.forEach((a) => { a.el.style.transform = ''; });
+    stageActors.forEach((a) => {
+      a.el.style.transform = '';
+      a.el.style.opacity = '';
+    });
+    contentActors.forEach((a) => {
+      a.el.style.transform = '';
+      a.el.style.opacity = '';
+    });
     if (perspectiveGridEl) perspectiveGridEl.style.transform = '';
-    if (marqueeTrackEl) marqueeTrackEl.parentElement.style.transform = '';
+    if (marqueeTrackEl?.parentElement) marqueeTrackEl.parentElement.style.transform = '';
   }
 
   function syncParallaxToggleUI() {
-    document.documentElement.setAttribute('data-parallax', parallaxEnabled ? 'on' : 'off');
+    document.body.classList.toggle('no-parallax', !parallaxEnabled);
+    document.documentElement.setAttribute('data-parallax-state', parallaxEnabled ? 'on' : 'off');
     if (toggleBtn) {
       toggleBtn.textContent = parallaxEnabled ? 'Parallax Motion: ON' : 'Parallax Motion: OFF';
     }
@@ -2442,7 +2467,23 @@ function initParallaxAndRevealEngine() {
     }
   }
 
-  // Event-delegated interactive 3D card tilt + holographic glare coordinates (desktop fine pointers)
+  // Desktop fine-pointer 3D card hover tilt + holographic glare; zeroed immediately on pointerdown/touch!
+  document.addEventListener(
+    'pointerdown',
+    () => {
+      if (hoveredActor) {
+        hoveredActor.targetTiltX = 0;
+        hoveredActor.targetTiltY = 0;
+        hoveredActor.targetLiftZ = 0;
+        hoveredActor.hoverTiltX = 0;
+        hoveredActor.hoverTiltY = 0;
+        hoveredActor.hoverLiftZ = 0;
+        wakeRenderLoop();
+      }
+    },
+    { passive: true }
+  );
+
   document.addEventListener(
     'pointermove',
     (e) => {
@@ -2466,7 +2507,7 @@ function initParallaxAndRevealEngine() {
           const relY = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
           nextActor.targetTiltX = -relY * nextActor.maxHoverDeg;
           nextActor.targetTiltY = relX * nextActor.maxHoverDeg;
-          nextActor.targetLiftZ = 16;
+          nextActor.targetLiftZ = 10;
           cardEl.style.setProperty('--spot-x', `${(e.clientX - rect.left).toFixed(0)}px`);
           cardEl.style.setProperty('--spot-y', `${(e.clientY - rect.top).toFixed(0)}px`);
         }
@@ -2492,34 +2533,33 @@ function initParallaxAndRevealEngine() {
     { passive: true }
   );
 
-  // Passive Android/mobile gyroscope subtle tilt (where available without permission prompts)
-  window.addEventListener(
-    'deviceorientation',
-    (e) => {
-      if (!parallaxEnabled || e.gamma === null || e.beta === null) return;
-      sharedScrollState.mouseX = Math.max(-1, Math.min(1, e.gamma / 28));
-      sharedScrollState.mouseY = Math.max(-1, Math.min(1, (e.beta - 45) / 32));
-      wakeRenderLoop();
-    },
-    { passive: true }
-  );
-
   let loopRunning = false;
 
+  // Touch-safe deadzone helper: returns 0 inside central reading/tap band (|norm| <= 0.22),
+  // ramping smoothly to +/-1 near top & bottom viewport edges!
+  function deadzone(norm) {
+    const abs = Math.abs(norm);
+    if (abs <= 0.22) return 0;
+    const rem = Math.min(1, (abs - 0.22) / 0.78);
+    return norm < 0 ? -rem : rem;
+  }
+
   function tick3DScene() {
-    if (!parallaxEnabled) {
+    if (!parallaxEnabled || document.body.classList.contains('no-parallax')) {
       loopRunning = false;
       return;
     }
 
+    const isTouch = document.documentElement.classList.contains('is-touch');
     const prevSmooth = sharedScrollState.smoothY;
-    // Silky inertial lerp damping for 60/120fps camera glide
-    sharedScrollState.smoothY += (sharedScrollState.targetY - sharedScrollState.smoothY) * 0.16;
-    sharedScrollState.smoothMouseX += (sharedScrollState.mouseX - sharedScrollState.smoothMouseX) * 0.1;
-    sharedScrollState.smoothMouseY += (sharedScrollState.mouseY - sharedScrollState.smoothMouseY) * 0.1;
+    // Touch screens track scrollY immediately (zero post-scroll button drift); desktop gets silky 0.22 glide
+    const yLerp = isTouch ? 0.72 : 0.22;
+    sharedScrollState.smoothY += (sharedScrollState.targetY - sharedScrollState.smoothY) * yLerp;
+    sharedScrollState.smoothMouseX += (sharedScrollState.mouseX - sharedScrollState.smoothMouseX) * 0.12;
+    sharedScrollState.smoothMouseY += (sharedScrollState.mouseY - sharedScrollState.smoothMouseY) * 0.12;
 
     const frameDelta = sharedScrollState.smoothY - prevSmooth;
-    sharedScrollState.velocity = Math.max(-28, Math.min(28, sharedScrollState.velocity * 0.82 + frameDelta * 0.35));
+    sharedScrollState.velocity = Math.max(-24, Math.min(24, sharedScrollState.velocity * 0.8 + frameDelta * 0.32));
 
     if (progressBar) {
       const pct = Math.min(100, Math.max(0, (sharedScrollState.smoothY / sharedScrollState.maxScroll) * 100));
@@ -2534,51 +2574,60 @@ function initParallaxAndRevealEngine() {
     const my = sharedScrollState.smoothMouseY;
     const vel = sharedScrollState.velocity;
 
-    // 1. Update 3D Perspective Cyber-Eco Horizon Floor Grid (pure compositor translate3d + velocity pitch)
+    // 1. 3D Perspective Horizon Floor Grid
     if (perspectiveGridEl) {
       const gridY = ((sy * 0.54) % 56).toFixed(1);
-      const gridX = (mx * -18).toFixed(1);
-      const gridPitch = (72 - Math.max(-4, Math.min(4, vel * 0.14))).toFixed(2);
+      const gridX = (mx * -16).toFixed(1);
+      const gridPitch = (72 - Math.max(-3.5, Math.min(3.5, vel * 0.12))).toFixed(2);
       perspectiveGridEl.style.transform = `rotateX(${gridPitch}deg) translate3d(${gridX}px, ${gridY}px, 0)`;
     }
 
-    // 2. Subtle velocity-reactive 3D ribbon pitch on partner marquee
-    if (marqueeTrackEl && marqueeTrackEl.parentElement) {
-      const stripTilt = Math.max(-6, Math.min(6, vel * 0.22));
-      marqueeTrackEl.parentElement.style.transform = `perspective(900px) rotateX(${stripTilt.toFixed(2)}deg)`;
+    // 2. Partner Marquee Subtle Velocity Pitch
+    if (marqueeTrackEl?.parentElement) {
+      const stripTilt = isMobile ? 0 : Math.max(-4.5, Math.min(4.5, vel * 0.18));
+      marqueeTrackEl.parentElement.style.transform =
+        stripTilt === 0 ? '' : `perspective(900px) rotateX(${stripTilt.toFixed(2)}deg)`;
     }
 
+    const halfVh = vh * 0.5;
+    const invSpan = 1 / Math.max(260, vh * 0.56);
     const minVis = sy - 260;
     const maxVis = sy + vh + 260;
-    const halfVh = vh * 0.5;
-    const invSpan = 1 / Math.max(240, vh * 0.58);
 
-    // 3. Background & Mid-Ground Stage Actors (frustum-culled, zero DOM reads!)
+    // 3. Background Layers + MODE 5: Atmospheric Drift on Panoramic Banners (lateral + vertical drift)
     for (let i = 0, len = stageActors.length; i < len; i++) {
       const s = stageActors[i];
+      if (s.section && !visibleSections.has(s.section)) continue;
       if (s.bottom < minVis || s.top > maxVis) continue;
+
       const centerDelta = s.centerY - sy - halfVh;
       const speed = s.speed * (isMobile ? 0.55 : 1);
-      const scrollYOffset = Math.max(-110, Math.min(110, -centerDelta * speed));
-      const mouseXOffset = isMobile ? mx * s.mouseDepth * 0.35 : mx * s.mouseDepth;
-      const mouseYOffset = isMobile ? 0 : my * s.mouseDepth * 0.65;
+      const scrollYOffset = Math.max(-105, Math.min(105, -centerDelta * speed));
+      // Atmospheric-drift banners also drift laterally relative to scroll!
+      const lateralScrollX = s.isAtmosphericBanner
+        ? Math.max(-65, Math.min(65, centerDelta * speed * (isMobile ? 0.35 : 0.65)))
+        : 0;
+      const mouseXOffset = (isMobile ? mx * s.mouseDepth * 0.25 : mx * s.mouseDepth) + lateralScrollX;
+      const mouseYOffset = isMobile ? 0 : my * s.mouseDepth * 0.5;
       s.el.style.transform = `translate3d(${mouseXOffset.toFixed(1)}px, ${(scrollYOffset + mouseYOffset).toFixed(1)}px, 0)`;
     }
 
-    // 4. Foreground 3D Content Actors (75+ elements, frustum-culled, pure float math!)
+    // Hero scroll-out progress (0 at top, -> 1 as Hero scrolls out above viewport)
+    const heroScrollOut = Math.min(1, Math.max(0, (sy - heroBox.top) / Math.max(320, heroBox.height * 0.85)));
+
+    // 4. Multi-Style 6-Mode Foreground Section Actors (IntersectionObserver-gated!)
     let hoverSettling = false;
     for (let i = 0, len = contentActors.length; i < len; i++) {
       const a = contentActors[i];
 
-      // Smoothly interpolate per-card hover tilt even as cursor enters/exits
-      if (a.isCard) {
+      if (a.isCard && !isMobile) {
         const dtx = a.targetTiltX - a.hoverTiltX;
         const dty = a.targetTiltY - a.hoverTiltY;
         const dlz = a.targetLiftZ - a.hoverLiftZ;
         if (Math.abs(dtx) > 0.04 || Math.abs(dty) > 0.04 || Math.abs(dlz) > 0.08) {
-          a.hoverTiltX += dtx * 0.18;
-          a.hoverTiltY += dty * 0.18;
-          a.hoverLiftZ += dlz * 0.18;
+          a.hoverTiltX += dtx * 0.2;
+          a.hoverTiltY += dty * 0.2;
+          a.hoverLiftZ += dlz * 0.2;
           hoverSettling = true;
         } else {
           a.hoverTiltX = a.targetTiltX;
@@ -2587,26 +2636,91 @@ function initParallaxAndRevealEngine() {
         }
       }
 
+      if (a.section && !visibleSections.has(a.section)) continue;
       if (a.bottom < minVis || a.top > maxVis) continue;
 
       const rawNorm = (a.centerY - sy - halfVh) * invSpan;
-      const normY = rawNorm < -1.25 ? -1.25 : rawNorm > 1.25 ? 1.25 : rawNorm;
-      const focusBell = Math.max(0, 1 - normY * normY);
+      const normY = rawNorm < -1.15 ? -1.15 : rawNorm > 1.15 ? 1.15 : rawNorm;
+      const dz = deadzone(normY); // 0 in center reading/touch band!
+      const absDz = Math.abs(dz);
+      const mobScale = isMobile ? 0.38 : 1;
 
-      if (isMobile) {
-        // 100% Width-Safe Mobile 3D Drum Perspective (tx = 0, tz = 0, scale <= 1.0 on Android & iPhone!)
-        const ty = -normY * (a.ampY * 0.56);
-        const rx = -normY * (a.rotXMul * 0.82) + vel * a.velTilt * 0.5;
-        const sc = 1 - (1 - focusBell) * (a.isCard ? 0.042 : 0.022);
-        a.el.style.transform = `perspective(920px) translate3d(0px, ${ty.toFixed(1)}px, 0px) rotateX(${rx.toFixed(2)}deg) scale3d(${sc.toFixed(3)}, ${sc.toFixed(3)}, 1)`;
-      } else {
-        // Full Multi-Axis 3D Diorama Parallax (Differential Column Wave + Z-Arc + Pitch & Yaw + Hover Tilt)
-        const ty = -normY * a.ampY + a.colWave * normY * 18 + my * a.mouseMul * 0.45 - a.hoverLiftZ * 0.3;
-        const tx = mx * a.mouseMul + a.colNorm * (1 - focusBell) * -7;
-        const tz = focusBell * a.zPeak - (1 - focusBell) * a.zEdge + a.hoverLiftZ;
-        const rx = -normY * a.rotXMul + vel * a.velTilt + a.hoverTiltX;
-        const ry = a.colNorm * normY * a.rotYMul + mx * a.mouseRotY + a.hoverTiltY;
-        a.el.style.transform = `perspective(1150px) translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      switch (a.mode) {
+        case 'hero-depth': {
+          // Multi-layer vertical translate3d + subtle scale/opacity fade on Hero scroll-out
+          if (a.fadeOut) {
+            const ty = sy * a.speed * (isMobile ? 0.45 : 1);
+            const sc = 1 - heroScrollOut * (isMobile ? 0.025 : 0.045);
+            const op = Math.max(0.32, 1 - heroScrollOut * 0.68);
+            a.el.style.transform = `translate3d(0px, ${ty.toFixed(1)}px, 0px) scale3d(${sc.toFixed(3)}, ${sc.toFixed(3)}, 1)`;
+            a.el.style.opacity = op.toFixed(2);
+          } else {
+            const ty = -dz * 18 * mobScale;
+            a.el.style.transform = ty === 0 ? '' : `translate3d(0px, ${ty.toFixed(1)}px, 0px)`;
+          }
+          break;
+        }
+
+        case 'isometric-tilt': {
+          // 3D Isometric Tilt on entry/exit + responsive hover tilt (locks to 0deg in tap zone on mobile)
+          const isoRx = -dz * 11 * mobScale + (isMobile ? 0 : a.hoverTiltX);
+          const isoRy = a.colNorm * dz * -9 * (isMobile ? 0 : 1) + (isMobile ? 0 : a.hoverTiltY);
+          const isoTy = dz * 26 * mobScale - (isMobile ? 0 : a.hoverLiftZ * 0.25);
+          const isoTz = isMobile ? 0 : -absDz * 24 + a.hoverLiftZ;
+          if (isoRx === 0 && isoRy === 0 && isoTy === 0 && isoTz === 0) {
+            a.el.style.transform = '';
+          } else {
+            a.el.style.transform = `perspective(1100px) translate3d(0px, ${isoTy.toFixed(1)}px, ${isoTz.toFixed(1)}px) rotateX(${isoRx.toFixed(2)}deg) rotateY(${isoRy.toFixed(2)}deg)`;
+          }
+          break;
+        }
+
+        case 'staggered-planes': {
+          // Opposite/companion cards glide upward on staggered offset speed planes while form stays anchored
+          const planeMul = 1 + (a.idx % 3) * 0.42;
+          const glideY = dz > 0 ? dz * 44 * planeMul * mobScale : dz * 16 * planeMul * mobScale;
+          const rx = isMobile ? 0 : a.hoverTiltX;
+          const ry = isMobile ? 0 : a.hoverTiltY;
+          const lz = isMobile ? 0 : a.hoverLiftZ;
+          if (glideY === 0 && rx === 0 && ry === 0 && lz === 0) {
+            a.el.style.transform = '';
+          } else {
+            a.el.style.transform = `perspective(1050px) translate3d(0px, ${(glideY - lz * 0.25).toFixed(1)}px, ${lz.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+          }
+          break;
+        }
+
+        case 'z-focus-zoom': {
+          // Scale & bring focal nodes forward along Z-axis as section enters center focus
+          const zDepth = isMobile ? 0 : -absDz * 56 + a.hoverLiftZ;
+          const sc = 1 - absDz * (isMobile ? 0.045 : 0.085);
+          const ty = dz * 20 * mobScale - (isMobile ? 0 : a.hoverLiftZ * 0.25);
+          const rx = isMobile ? 0 : a.hoverTiltX;
+          const ry = isMobile ? 0 : a.hoverTiltY;
+          const op = 1 - absDz * 0.22;
+          a.el.style.opacity = op.toFixed(2);
+          if (zDepth === 0 && sc === 1 && ty === 0 && rx === 0 && ry === 0) {
+            a.el.style.transform = '';
+          } else {
+            a.el.style.transform = `perspective(1050px) translate3d(0px, ${ty.toFixed(1)}px, ${zDepth.toFixed(1)}px) scale3d(${sc.toFixed(3)}, ${sc.toFixed(3)}, 1) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+          }
+          break;
+        }
+
+        case 'perspective-deck': {
+          // Cards unstack with 3D perspective depth (rotateX + staggered translateY) & row z-index overlap
+          const colStagger = 1 + a.colIdx * 0.22;
+          const deckY = dz > 0 ? dz * 38 * colStagger * mobScale : dz * 14 * mobScale;
+          const deckRx = (dz > 0 ? -dz * 10 * mobScale : 0) + (isMobile ? 0 : a.hoverTiltX);
+          const deckRy = isMobile ? 0 : a.hoverTiltY;
+          const deckZ = isMobile ? 0 : (dz > 0 ? -dz * 30 : 0) + a.hoverLiftZ;
+          if (deckY === 0 && deckRx === 0 && deckRy === 0 && deckZ === 0) {
+            a.el.style.transform = '';
+          } else {
+            a.el.style.transform = `perspective(1050px) translate3d(0px, ${(deckY - deckZ * 0.2).toFixed(1)}px, ${deckZ.toFixed(1)}px) rotateX(${deckRx.toFixed(2)}deg) rotateY(${deckRy.toFixed(2)}deg)`;
+          }
+          break;
+        }
       }
     }
 
@@ -2625,7 +2739,7 @@ function initParallaxAndRevealEngine() {
   }
 
   function wakeRenderLoop() {
-    if (!parallaxEnabled || loopRunning) return;
+    if (!parallaxEnabled || document.body.classList.contains('no-parallax') || loopRunning) return;
     loopRunning = true;
     window.requestAnimationFrame(tick3DScene);
   }
@@ -2633,9 +2747,11 @@ function initParallaxAndRevealEngine() {
   window.addEventListener(
     'scroll',
     () => {
-      sharedScrollState.targetY = window.scrollY || window.pageYOffset || 0;
-      if (!parallaxEnabled && progressBar) {
-        const pct = Math.min(100, Math.max(0, (sharedScrollState.targetY / sharedScrollState.maxScroll) * 100));
+      const curY = window.scrollY || window.pageYOffset || 0;
+      sharedScrollState.targetY = curY;
+      updateScrollSpy(curY);
+      if ((!parallaxEnabled || document.body.classList.contains('no-parallax')) && progressBar) {
+        const pct = Math.min(100, Math.max(0, (curY / sharedScrollState.maxScroll) * 100));
         progressBar.style.width = `${pct.toFixed(2)}%`;
       }
       wakeRenderLoop();
@@ -2649,7 +2765,6 @@ function initParallaxAndRevealEngine() {
     new ResizeObserver(scheduleCacheRebuild).observe(document.body);
   }
 
-  // Re-index dynamic product & AI grids automatically whenever filtered or re-rendered
   ['product-grid', 'ai-recommendations-grid'].forEach((id) => {
     const gridEl = document.getElementById(id);
     if (gridEl) {
@@ -2736,7 +2851,7 @@ function initLiveStorefrontDynamics() {
   if (activityEl && !prefersReduced) {
     let idx = 0;
     setInterval(() => {
-      if (document.documentElement.getAttribute('data-parallax') === 'off') return;
+      if (document.body.classList.contains('no-parallax')) return;
       activityEl.classList.add('is-switching');
       setTimeout(() => {
         idx = (idx + 1) % feedEvents.length;
@@ -3087,7 +3202,7 @@ function initScrollMorphingBackground() {
     dot.addEventListener('click', () => {
       const targetSel = dot.getAttribute('data-target');
       if (targetSel) {
-        document.querySelector(targetSel)?.scrollIntoView({ behavior: 'smooth' });
+        scrollToSectionExact(targetSel);
       }
     });
   });
@@ -3161,7 +3276,10 @@ function initScrollMorphingBackground() {
   });
 
   function computeBiomeScrollPosition(scrollY) {
-    const probeY = scrollY + height * 0.44;
+    if (scrollY >= sharedScrollState.maxScroll - 48) {
+      return { idx: BIOME_CHAPTERS.length - 1, t: 0 };
+    }
+    const probeY = scrollY + height * 0.38;
     if (!chapterAnchors.length || probeY <= chapterAnchors[0]) return { idx: 0, t: 0 };
     for (let i = 0; i < chapterAnchors.length - 1; i++) {
       const start = chapterAnchors[i];
@@ -3584,7 +3702,7 @@ function initScrollMorphingBackground() {
   }
 
   function renderBiomeCanvas(time) {
-    const motionPaused = document.documentElement.getAttribute('data-parallax') === 'off';
+    const motionPaused = document.body.classList.contains('no-parallax');
     const sy = motionPaused ? (window.scrollY || 0) : sharedScrollState.smoothY;
     const vel = motionPaused ? 0 : sharedScrollState.velocity;
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';

@@ -19,7 +19,7 @@
   />
 
   <!-- Main Stylesheet (versioned so Android & iOS browsers never serve stale cached CSS) -->
-  <link rel="stylesheet" href="styles.css?v=20261201-diorama60" />
+  <link rel="stylesheet" href="styles.css?v=20261201-multistyle3d" />
 </head>
 <body>
   <!-- Scroll Depth Progress Indicator -->
@@ -201,12 +201,13 @@
         </div>
       </a>
 
-      <!-- Primary Desktop Navigation -->
+      <!-- Primary Desktop Navigation (Ordered Top-to-Bottom Matching Page Sections) -->
       <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
-        <a href="#marketplace" class="nav-link">Marketplace</a>
         <a href="#ai-recommender" class="nav-link nav-link-ai">AI Kit Finder</a>
+        <a href="#marketplace" class="nav-link">Marketplace</a>
         <a href="#sdg-impact" class="nav-link">Driver and SDGs</a>
         <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#campus-voices" class="nav-link">Voices</a>
         <a href="#about" class="nav-link">About Us</a>
         <a href="#contact" class="nav-link">Contact</a>
         <a href="#" class="nav-link nav-sell-mobile" id="nav-sell-mobile">List an Item</a>
@@ -288,7 +289,7 @@
     <!-- =====================================================================
          3. HERO SECTION & MULTI-LAYER UMSKAL COASTAL PARALLAX STAGE
          ===================================================================== -->
-    <section class="hero-section parallax-scene" id="hero">
+    <section class="hero-section parallax-scene" id="hero" data-parallax="hero-depth">
       <!-- Multi-Depth Parallax Background Planes (GPU translate3d) -->
       <div class="hero-parallax-stage" aria-hidden="true">
         <!-- Far Layer: Menara UMSKAL Skyline & Sungai Pagar Solar Halo -->
@@ -487,7 +488,7 @@
     <!-- =====================================================================
          3B. PARALLAX WINDOW #1: MENARA UMSKAL TO PANTAI SUNGAI PAGAR
          ===================================================================== -->
-    <section class="parallax-window parallax-kinabalu-banner" aria-label="UMSKAL Campus Parallax Panorama">
+    <section class="parallax-window parallax-kinabalu-banner" data-parallax="atmospheric-drift" aria-label="UMSKAL Campus Parallax Panorama">
       <div class="pw-solar-aura" data-parallax-speed="0.44" data-mouse-depth="-14" aria-hidden="true"></div>
       <div class="pw-layer pw-distant-ridge" data-parallax-speed="0.38" data-mouse-depth="-18" aria-hidden="true">
         <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -527,7 +528,7 @@
     <!-- =====================================================================
          4. MANDATORY AI FEATURE #1: SMART AI KIT & PRODUCT RECOMMENDER
          ===================================================================== -->
-    <section class="ai-recommender-section parallax-scene" id="ai-recommender">
+    <section class="ai-recommender-section parallax-scene" id="ai-recommender" data-parallax="staggered-planes">
       <div class="section-3d-stage" aria-hidden="true">
         <div class="ambient-parallax-orb ambient-orb-indigo" data-parallax-speed="-0.15"></div>
         <div class="floating-3d-ring ring-indigo" data-parallax-speed="0.24" data-mouse-depth="20"></div>
@@ -621,7 +622,7 @@
     <!-- =====================================================================
          5. FULL MARKETPLACE CATALOG WITH INTELLIGENT NATURAL-LANGUAGE FILTER
          ===================================================================== -->
-    <section class="marketplace-section parallax-scene" id="marketplace">
+    <section class="marketplace-section parallax-scene" id="marketplace" data-parallax="perspective-deck">
       <div class="section-3d-stage" aria-hidden="true">
         <div class="ambient-parallax-orb ambient-orb-emerald" data-parallax-speed="0.16"></div>
         <div class="floating-3d-ring ring-emerald" data-parallax-speed="-0.22" data-mouse-depth="24"></div>
@@ -736,7 +737,7 @@
     <!-- =====================================================================
          5B. PARALLAX WINDOW #2: PANTAI SUNGAI PAGAR & SOUTH CHINA SEA
          ===================================================================== -->
-    <section class="parallax-window parallax-ocean-banner" aria-label="Pantai Sungai Pagar Coastal Conservation Window">
+    <section class="parallax-window parallax-ocean-banner" data-parallax="atmospheric-drift" aria-label="Pantai Sungai Pagar Coastal Conservation Window">
       <div class="pw-solar-aura aura-coral" data-parallax-speed="0.42" data-mouse-depth="-16" aria-hidden="true"></div>
       <div class="pw-layer pw-ocean-islands" data-parallax-speed="0.34" data-mouse-depth="-22" aria-hidden="true">
         <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -776,7 +777,7 @@
     <!-- =====================================================================
          6. MALAYSIAN SOCIO-ECONOMIC DRIVER & UN SDG MAPPING SECTION
          ===================================================================== -->
-    <section class="sdg-section parallax-scene" id="sdg-impact">
+    <section class="sdg-section parallax-scene" id="sdg-impact" data-parallax="isometric-tilt">
       <div class="section-3d-stage" aria-hidden="true">
         <div class="floating-3d-ring ring-cyan" data-parallax-speed="0.22" data-mouse-depth="-20"></div>
         <div class="floating-3d-cube cube-ocean" data-parallax-speed="-0.18" data-mouse-depth="18"></div>
@@ -858,7 +859,7 @@
     <!-- =====================================================================
          7. HOW IT WORKS (USER FLOW SUMMARY FOR UMSKAL BUYERS & SELLERS)
          ===================================================================== -->
-    <section class="workflow-section parallax-scene" id="how-it-works">
+    <section class="workflow-section parallax-scene" id="how-it-works" data-parallax="z-focus-zoom">
       <div class="section-3d-stage" aria-hidden="true">
         <div class="floating-3d-ring ring-gold" data-parallax-speed="-0.2" data-mouse-depth="22"></div>
       </div>
@@ -908,7 +909,7 @@
     <!-- =====================================================================
          7B. VERIFIED UMSKAL CAMPUS VOICES & INTERACTIVE FAQ
          ===================================================================== -->
-    <section class="social-proof-section parallax-scene" id="campus-voices">
+    <section class="social-proof-section parallax-scene" id="campus-voices" data-parallax="perspective-deck">
       <div class="section-3d-stage" aria-hidden="true">
         <div class="floating-3d-ring ring-emerald" data-parallax-speed="0.2" data-mouse-depth="-18"></div>
         <div class="floating-3d-cube cube-ocean" data-parallax-speed="-0.18" data-mouse-depth="20"></div>
@@ -1005,7 +1006,7 @@
     <!-- =====================================================================
          8B. PARALLAX WINDOW #3: LABUAN GOLDEN HORIZON & CIRCULAR CAMPUS VISION
          ===================================================================== -->
-    <section class="parallax-window parallax-sunset-banner" aria-label="Labuan Golden Horizon Circular Campus Window">
+    <section class="parallax-window parallax-sunset-banner" data-parallax="atmospheric-drift" aria-label="Labuan Golden Horizon Circular Campus Window">
       <div class="pw-solar-aura aura-sunset" data-parallax-speed="0.44" data-mouse-depth="-16" aria-hidden="true"></div>
       <div class="pw-layer pw-sunset-hills" data-parallax-speed="0.3" data-mouse-depth="-24" aria-hidden="true">
         <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -1035,7 +1036,7 @@
     </section>
 
     <!-- ========== ABOUT US / GET TO KNOW US ========== -->
-    <section class="about-section parallax-scene" id="about">
+    <section class="about-section parallax-scene" id="about" data-parallax="z-focus-zoom">
       <div class="section-3d-stage" aria-hidden="true">
         <div class="floating-3d-ring ring-indigo" data-parallax-speed="0.18" data-mouse-depth="-18"></div>
         <div class="floating-3d-cube cube-eco" data-parallax-speed="-0.16" data-mouse-depth="16"></div>
@@ -1120,7 +1121,7 @@
     </section>
 
     <!-- ========== CONTACT US ========== -->
-    <section class="contact-section parallax-scene" id="contact">
+    <section class="contact-section parallax-scene" id="contact" data-parallax="staggered-planes">
       <div class="section-3d-stage" aria-hidden="true">
         <div class="floating-3d-ring ring-cyan" data-parallax-speed="-0.18" data-mouse-depth="16"></div>
         <div class="floating-3d-cube cube-ai" data-parallax-speed="0.16" data-mouse-depth="-16"></div>
@@ -1676,6 +1677,6 @@
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
   <!-- Main Application Script (versioned so Android & iOS browsers never serve stale cached JS) -->
-  <script src="main.js?v=20261201-diorama60"></script>
+  <script src="main.js?v=20261201-multistyle3d"></script>
 </body>
 </html>
