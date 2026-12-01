@@ -574,6 +574,62 @@ function renderProductSVG(artType) {
   `;
 }
 
+const PRODUCT_PHOTOS = {
+  books: 'assets/photos/books.jpg',
+  tablet: 'assets/photos/tablet.jpg',
+  laptopstand: 'assets/photos/laptopstand.jpg',
+  calculator: 'assets/photos/calculator.jpg',
+  lamp: 'assets/photos/lamp.jpg',
+  cooker: 'assets/photos/cooker.jpg',
+  table: 'assets/photos/table.jpg',
+  tumbler: 'assets/photos/tumbler.jpg',
+  lunchbox: 'assets/photos/lunchbox.jpg',
+  solar: 'assets/photos/solar.jpg',
+  blazer: 'assets/photos/blazer.jpg',
+  finbooks: 'assets/photos/finbooks.jpg',
+  keyboard: 'assets/photos/keyboard.jpg',
+  beadcraft: 'assets/photos/beadcraft.jpg',
+  totebag: 'assets/photos/totebag.jpg',
+  bamboo: 'assets/photos/bamboo.jpg'
+};
+
+const STUDIO_CONTAIN_TYPES = new Set(['calculator', 'totebag']);
+const TOP_ALIGN_TYPES = new Set(['blazer', 'tumbler']);
+
+/**
+ * Renders real product photography with tailored framing and automatic SVG fallback.
+ */
+function renderProductMedia(item) {
+  const artType = typeof item === 'string' ? item : item?.artType || 'books';
+  const fallbackSrc = PRODUCT_PHOTOS[artType] || PRODUCT_PHOTOS.books;
+  const customUrl = typeof item === 'object' && item?.photoUrl ? item.photoUrl.trim() : '';
+  const src = customUrl || fallbackSrc;
+  const alt = typeof item === 'object' && item?.title ? item.title : 'UMSKAL Marketplace Item';
+  const fitClass = customUrl
+    ? ''
+    : STUDIO_CONTAIN_TYPES.has(artType)
+      ? ' is-studio'
+      : TOP_ALIGN_TYPES.has(artType)
+        ? ' is-top-crop'
+        : '';
+
+  return `<img class="product-photo${fitClass}" src="${escapeHTML(src)}" data-fallback="${escapeHTML(fallbackSrc)}" alt="${escapeHTML(alt)}" loading="lazy" decoding="async" />`;
+}
+
+document.addEventListener(
+  'error',
+  (e) => {
+    const img = e.target;
+    if (img?.tagName === 'IMG' && img.classList.contains('product-photo')) {
+      const fb = img.getAttribute('data-fallback');
+      if (fb && img.getAttribute('src') !== fb) {
+        img.setAttribute('src', fb);
+      }
+    }
+  },
+  true
+);
+
 /* ============================================================================
    MODULE 2: APPLICATION STATE & LOCALSTORAGE PERSISTENCE (UMSKAL SCOPED)
    ============================================================================ */
@@ -807,7 +863,7 @@ function renderCatalog() {
               ${isSaved ? '♥' : '♡'}
             </button>
             <span class="product-co2-chip">${item.co2Saved.toFixed(1)} kg CO₂e saved</span>
-            ${renderProductSVG(item.artType)}
+            ${renderProductMedia(item)}
           </div>
 
           <div class="product-body">
@@ -1029,7 +1085,7 @@ function runSmartAIRecommender() {
           <div>
             <div class="ai-rec-top">
               <div class="ai-rec-thumb" data-quickview="${escapeHTML(product.id)}">
-                ${renderProductSVG(product.artType)}
+                ${renderProductMedia(product)}
               </div>
               <div>
                 <span class="ai-match-score">${matchConfidence}% AI Match</span>
@@ -1214,7 +1270,7 @@ function updateCartUI() {
     .map(
       (item) => `
       <div class="cart-item">
-        <div class="cart-thumb">${renderProductSVG(item.artType)}</div>
+        <div class="cart-thumb">${renderProductMedia(item)}</div>
         <div class="cart-item-info">
           <div class="cart-item-title">${escapeHTML(item.title)}</div>
           <div class="cart-item-sub">
@@ -1265,7 +1321,7 @@ function openQuickViewModal(productId) {
   body.innerHTML = `
     <div class="qv-grid">
       <div>
-        <div class="qv-art-box">${renderProductSVG(product.artType)}</div>
+        <div class="qv-art-box">${renderProductMedia(product)}</div>
         <div class="qv-eco-box">
           <strong>Verified UMSKAL Sustainability Breakdown</strong>
           <p style="margin-top: 5px;">
@@ -1463,6 +1519,7 @@ function handleSellItemSubmit(e) {
   const originalPrice = Math.max(price + 5, parseFloat(document.getElementById('sell-original-price').value || String(price * 2)));
   const sellerName = document.getElementById('sell-seller-name').value.trim();
   const hub = document.getElementById('sell-hub').value;
+  const photoUrl = (document.getElementById('sell-photo-url')?.value || '').trim();
   const desc = document.getElementById('sell-desc').value.trim();
 
   const catMeta = {
@@ -1489,6 +1546,7 @@ function handleSellItemSubmit(e) {
     rating: 5.0,
     reviews: 1,
     artType: catMeta.art,
+    photoUrl,
     faculties: ['hc13', 'hc12', 'fkal_fin', 'fkal_isl', 'hostel'],
     goals: ['semester', 'hostel'],
     sdgs: ['SDG 12', 'SDG 13'],

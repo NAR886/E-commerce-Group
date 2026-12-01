@@ -19,7 +19,7 @@
   />
 
   <!-- Main Stylesheet (versioned so Android & iOS browsers never serve stale cached CSS) -->
-  <link rel="stylesheet" href="styles.css?v=20261201-multistyle3d" />
+  <link rel="stylesheet" href="styles.css?v=20261201-realphotos" />
 </head>
 <body>
   <!-- Scroll Depth Progress Indicator -->
@@ -489,6 +489,7 @@
          3B. PARALLAX WINDOW #1: MENARA UMSKAL TO PANTAI SUNGAI PAGAR
          ===================================================================== -->
     <section class="parallax-window parallax-kinabalu-banner" data-parallax="atmospheric-drift" aria-label="UMSKAL Campus Parallax Panorama">
+      <div class="pw-photo-bg" style="background-image: url('assets/photos/banner-campus.jpg')" data-parallax-speed="0.3" aria-hidden="true"></div>
       <div class="pw-solar-aura" data-parallax-speed="0.44" data-mouse-depth="-14" aria-hidden="true"></div>
       <div class="pw-layer pw-distant-ridge" data-parallax-speed="0.38" data-mouse-depth="-18" aria-hidden="true">
         <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -738,6 +739,7 @@
          5B. PARALLAX WINDOW #2: PANTAI SUNGAI PAGAR & SOUTH CHINA SEA
          ===================================================================== -->
     <section class="parallax-window parallax-ocean-banner" data-parallax="atmospheric-drift" aria-label="Pantai Sungai Pagar Coastal Conservation Window">
+      <div class="pw-photo-bg" style="background-image: url('assets/photos/banner-ocean.jpg')" data-parallax-speed="0.3" aria-hidden="true"></div>
       <div class="pw-solar-aura aura-coral" data-parallax-speed="0.42" data-mouse-depth="-16" aria-hidden="true"></div>
       <div class="pw-layer pw-ocean-islands" data-parallax-speed="0.34" data-mouse-depth="-22" aria-hidden="true">
         <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -1007,6 +1009,7 @@
          8B. PARALLAX WINDOW #3: LABUAN GOLDEN HORIZON & CIRCULAR CAMPUS VISION
          ===================================================================== -->
     <section class="parallax-window parallax-sunset-banner" data-parallax="atmospheric-drift" aria-label="Labuan Golden Horizon Circular Campus Window">
+      <div class="pw-photo-bg" style="background-image: url('assets/photos/banner-sunset.jpg')" data-parallax-speed="0.3" aria-hidden="true"></div>
       <div class="pw-solar-aura aura-sunset" data-parallax-speed="0.44" data-mouse-depth="-16" aria-hidden="true"></div>
       <div class="pw-layer pw-sunset-hills" data-parallax-speed="0.3" data-mouse-depth="-24" aria-hidden="true">
         <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -1516,6 +1519,15 @@
           </div>
         </div>
         <div class="form-group">
+          <label for="sell-photo-url">Item Photo URL (Optional)</label>
+          <input
+            type="url"
+            id="sell-photo-url"
+            class="form-control"
+            placeholder="https://... (leave blank to auto assign real category photo)"
+          />
+        </div>
+        <div class="form-group">
           <label for="sell-desc">Short Description &amp; Course Compatibility *</label>
           <textarea
             id="sell-desc"
@@ -1677,6 +1689,6 @@
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
   <!-- Main Application Script (versioned so Android & iOS browsers never serve stale cached JS) -->
-  <script src="main.js?v=20261201-multistyle3d"></script>
+  <script src="main.js?v=20261201-realphotos"></script>
 </body>
 </html>
