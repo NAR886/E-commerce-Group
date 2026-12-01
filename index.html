@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f294a" />
+  <meta
+    name="description"
+    content="KALoop (UMSKAL EcoMart) — Universiti Malaysia Sabah Kampus Antarabangsa Labuan's AI-Powered Campus Circular Economy & Coastal Biodiversity E-Commerce Marketplace. IE12103 Group Project."
+  />
+  <title>KALoop | UMSKAL EcoMart — Labuan International Campus Circular Marketplace</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (Headings), Inter (UI/Body), JetBrains Mono (Metrics/Badges) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Depth Progress Indicator -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- =====================================================================
+       0. FIXED FULL-VIEWPORT SCROLL-MORPHING UMSKAL & LABUAN BIOME STAGE
+       ===================================================================== -->
+  <div class="living-bg-stage" id="living-bg-stage" aria-hidden="true">
+    <!-- Morphing Sky Wash -->
+    <div class="bg-sky-gradient"></div>
+
+    <!-- Sweeping Luminescent Aurora / Sunlight Ribbons -->
+    <div class="bg-aurora-ribbon aurora-a" id="bg-aurora-a"></div>
+    <div class="bg-aurora-ribbon aurora-b" id="bg-aurora-b"></div>
+
+    <!-- Orbiting Sun / Moon Celestial Body (Arcs over Pantai Sungai Pagar) -->
+    <div class="bg-celestial-orb" id="bg-celestial-orb"></div>
+
+    <!-- 60fps Interactive Biome Particle Canvas -->
+    <canvas class="biome-particle-canvas" id="biome-particle-canvas"></canvas>
+
+    <!-- Shifting Multi-Biome UMSKAL Coastal & Campus Horizon Silhouettes -->
+    <div class="bg-horizon-wrap">
+      <!-- Biome 1 & 2: Menara UMSKAL Tower & Labuan Island Ridge -->
+      <svg
+        class="bg-horizon-svg horizon-mountains"
+        id="bg-horizon-mountains"
+        viewBox="0 0 1600 320"
+        preserveAspectRatio="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M0,275 L220,235 L430,248 L610,205 L695,205 L695,92 L735,62 L775,92 L775,205 L850,182 L940,182 L940,225 L1160,198 L1390,232 L1600,215 L1600,320 L0,320 Z"
+          fill="currentColor"
+        />
+      </svg>
+
+      <!-- Biome 3 & 6: UMSKAL Green Coastal Casuarina & Campus Canopy -->
+      <svg
+        class="bg-horizon-svg horizon-canopy"
+        id="bg-horizon-canopy"
+        viewBox="0 0 1600 280"
+        preserveAspectRatio="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M0,210 C210,145 380,235 610,180 C840,125 1060,225 1310,165 C1440,135 1530,175 1600,160 L1600,280 L0,280 Z"
+          fill="currentColor"
+        />
+      </svg>
+
+      <!-- Biome 4 & 5: Pantai Sungai Pagar & South China Sea Waves -->
+      <svg
+        class="bg-horizon-svg horizon-waves"
+        id="bg-horizon-waves"
+        viewBox="0 0 1600 240"
+        preserveAspectRatio="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M0,155 C260,110 510,195 790,145 C1070,95 1320,185 1600,135 L1600,240 L0,240 Z"
+          fill="currentColor"
+        />
+      </svg>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       1. INSTITUTIONAL TOP ANNOUNCEMENT BAR (UMSKAL Branding + SDG Alignment)
+       ===================================================================== -->
+  <div class="top-bar" role="region" aria-label="Institutional and Sustainability Notice">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span class="ums-pill">UMSKAL Labuan</span>
+        <span class="top-bar-text">
+          Driver: <strong>Environment &amp; Biodiversity</strong> &bull; Mapped to
+          <strong>SDG 11, 12 &amp; 13</strong>
+        </span>
+      </div>
+      <div class="top-bar-right">
+        <span class="promo-ticker">
+          🌿 Free Menara UMSKAL &amp; Hostel EcoLocker Pickup &bull; Code: <code>UMSKAL10</code> (10% Off)
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2. STICKY MAIN NAVIGATION HEADER
+       ===================================================================== -->
+  <header class="site-header" id="main-header">
+    <div class="container header-inner">
+      <!-- Brand Identity -->
+      <a href="#hero" class="brand-logo" aria-label="KALoop UMSKAL EcoMart Home">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="10" fill="url(#umsGrad)" />
+            <path
+              d="M27.5 13.5C22.5 13.5 16 15.8 13.5 21.5C12.2 24.4 13 27.5 13 27.5C13 27.5 16.5 28.2 19.8 26.8C25.2 24.5 27.5 18.5 27.5 13.5Z"
+              stroke="#10B981"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M13.5 27C16.8 23.2 20.5 20.2 25.5 17.5"
+              stroke="#F59E0B"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            />
+            <circle cx="27.5" cy="13.5" r="2.2" fill="#F59E0B" />
+            <defs>
+              <linearGradient id="umsGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0F294A" />
+                <stop offset="1" stop-color="#173D6E" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <span class="brand-title">KA<span class="accent-emerald">Loop</span></span>
+          <span class="brand-subtitle">UMSKAL EcoMart &bull; W.P. Labuan</span>
+        </div>
+      </a>
+
+      <!-- Primary Desktop Navigation -->
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <a href="#marketplace" class="nav-link">Marketplace</a>
+        <a href="#ai-recommender" class="nav-link nav-link-ai">
+          <span class="ai-spark" aria-hidden="true">✦</span> AI Kit Finder
+        </a>
+        <a href="#sdg-impact" class="nav-link">Driver &amp; SDGs</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#about" class="nav-link">About Us</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#" class="nav-link nav-sell-mobile" id="nav-sell-mobile">+ List an Item</a>
+      </nav>
+
+      <!-- Header Controls: UMSKAL Hub, Sell CTA, Theme, Wishlist, Cart -->
+      <div class="header-actions">
+        <div class="hub-selector-wrap" title="Select preferred UMSKAL campus pickup hub">
+          <label for="pickup-hub-select" class="sr-only">UMSKAL Pickup Hub</label>
+          <span class="hub-pin" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <select id="pickup-hub-select" class="hub-select">
+            <option value="Menara UMSKAL Lobby EcoLocker">Menara UMSKAL Hub</option>
+            <option value="Perpustakaan UMSKAL Foyer">Perpustakaan UMSKAL</option>
+            <option value="Dewan Utama (DU) & Podium Atrium">Dewan Utama / Podium</option>
+            <option value="Kolej Kediaman Alpha & Beta Hub">KK Alpha &amp; Beta</option>
+            <option value="Kolej Kediaman Mutiara & Anjung Siswa">KK Mutiara / Anjung Siswa</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn btn-sell-nav" id="open-sell-modal-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          List Item
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle-btn"
+          aria-label="Toggle dark or light mode"
+          title="Switch Light / Dark Mode"
+        >
+          <span id="theme-icon" class="svg-icon-wrap" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn wishlist-trigger"
+          id="wishlist-filter-btn"
+          aria-label="Filter saved wishlist items"
+          title="View Saved Wishlist Items"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span class="badge-count" id="wishlist-count">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="cart-trigger-btn"
+          id="open-cart-btn"
+          aria-label="Open shopping cart"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count" id="cart-count">0</span>
+          <span class="cart-co2-pill" id="nav-co2-pill">0.0 kg CO₂</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Toggle mobile navigation"
+          aria-expanded="false"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         3. HERO SECTION & MULTI-LAYER UMSKAL COASTAL PARALLAX STAGE
+         ===================================================================== -->
+    <section class="hero-section parallax-scene" id="hero">
+      <!-- Multi-Depth Parallax Background Planes (GPU translate3d) -->
+      <div class="hero-parallax-stage" aria-hidden="true">
+        <!-- Far Layer: Menara UMSKAL Skyline & Sungai Pagar Solar Halo -->
+        <div class="parallax-layer hero-layer-sky" data-parallax-speed="0.38">
+          <div class="kinabalu-sun-halo"></div>
+          <svg class="hero-kinabalu-svg" viewBox="0 0 1440 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M0,360 L210,320 L420,330 L615,280 L685,280 L685,118 L725,84 L765,118 L765,280 L845,255 L930,255 L930,305 L1160,285 L1340,310 L1440,295 L1440,420 L0,420 Z"
+              fill="currentColor"
+            />
+          </svg>
+        </div>
+
+        <!-- Mid Layer: Pantai Sungai Pagar & UMSKAL Coastal Ridge -->
+        <div class="parallax-layer hero-layer-ridge" data-parallax-speed="0.22">
+          <svg class="hero-ridge-svg" viewBox="0 0 1440 340" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M0,245 C220,190 390,275 620,225 C850,175 1090,260 1440,195 L1440,340 L0,340 Z"
+              fill="currentColor"
+            />
+          </svg>
+        </div>
+
+        <!-- Foreground Floating Botanical Orbs (Counter-Scroll + Mouse Drift) -->
+        <div class="parallax-layer hero-layer-spores" data-parallax-speed="-0.16" data-mouse-depth="22">
+          <span class="floating-orb orb-1"></span>
+          <span class="floating-orb orb-2"></span>
+          <span class="floating-orb orb-3"></span>
+          <span class="floating-leaf leaf-1">🌿</span>
+          <span class="floating-leaf leaf-2">🍃</span>
+        </div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-content reveal-up">
+          <div class="hero-badges">
+            <span class="hero-badge badge-ums">UMSKAL Jalan Sungai Pagar &bull; IE12103</span>
+            <span class="hero-badge badge-eco">10-10 MySTIE: Environment &amp; Biodiversity</span>
+          </div>
+
+          <h1 class="hero-title">
+            Give UMSKAL Gear a <span class="text-gradient">Second Life</span> &amp; Protect Labuan’s Coast.
+          </h1>
+
+          <p class="hero-subtitle">
+            UMSKAL’s official peer-to-peer &amp; Sungai Pagar coastal circular marketplace. Shop
+            matric-verified <strong>FCI (HC12/HC13)</strong> tech gear, <strong>FKAL (HE19–HE23)</strong>
+            finance books, <strong>KK Alpha, Beta &amp; Mutiara</strong> dorm essentials, and beach-upcycled
+            crafts—powered by our <strong>Hybrid AI Suite</strong>.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#marketplace" class="btn btn-primary btn-lg">
+              Explore UMSKAL Store
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#ai-recommender" class="btn btn-gold btn-lg">
+              <span class="ai-spark">✦</span> Smart AI Kit Finder
+            </a>
+            <button type="button" class="btn btn-outline btn-lg" id="hero-ask-ai-btn">
+              Ask EcoBot Concierge
+            </button>
+          </div>
+
+          <!-- Live UMSKAL Activity Pulse Feed -->
+          <div class="live-activity-pill" id="live-activity-pill" aria-live="polite">
+            <span class="live-dot"></span>
+            <span class="activity-text" id="live-activity-text">
+              <strong>Menara UMSKAL Locker:</strong> Hafiz (HC13) reserved E-Commerce Systems Pack &bull; <em>−4.2 kg CO₂e</em>
+            </span>
+          </div>
+
+          <div class="hero-trust-row">
+            <div class="trust-item">
+              <span class="trust-check">✓</span> UMSKAL Matric-Verified Sellers
+            </div>
+            <div class="trust-item">
+              <span class="trust-check">✓</span> Menara &amp; Hostel EcoLockers
+            </div>
+            <div class="trust-item">
+              <span class="trust-check">✓</span> DuitNow QR &amp; FPX Ready
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Tilt & Parallax Impact Card Stage -->
+        <div class="hero-card-stage reveal-up" data-parallax-speed="-0.06">
+          <div class="floating-depth-chip chip-top" data-mouse-depth="-18" aria-hidden="true">
+            <span class="chip-dot emerald"></span> Sungai Pagar Zero-Waste Loop
+          </div>
+          <div class="floating-depth-chip chip-bottom" data-mouse-depth="20" aria-hidden="true">
+            <span class="chip-dot gold"></span> FCI &amp; FKAL Verified Campus Network
+          </div>
+
+          <!-- Live UMSKAL Impact Card -->
+          <div class="hero-impact-card spotlight-card" data-tilt-card aria-label="Live UMSKAL Sustainability Metrics">
+            <div class="impact-card-header">
+              <div>
+                <span class="live-dot-wrap"><span class="live-dot"></span> Live UMSKAL Impact Tracker</span>
+                <h2>Sem 1 2026/2027 Circular Ledger</h2>
+              </div>
+              <span class="sdg-mini-cluster" title="Aligned with UN SDGs 11, 12, and 13">
+                SDG 11 &bull; 12 &bull; 13
+              </span>
+            </div>
+
+            <div class="impact-metrics-grid">
+              <div class="metric-box">
+                <span class="metric-label">CO₂e Emissions Avoided</span>
+                <strong class="metric-value text-emerald" id="campus-total-co2">2,640.5 kg</strong>
+                <span class="metric-note">≈ 120 coastal casuarina trees/yr</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Items Rehomed at UMSKAL</span>
+                <strong class="metric-value" id="campus-total-items">984</strong>
+                <span class="metric-note">Diverted from W.P. Labuan landfill</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">UMSKAL Student Savings</span>
+                <strong class="metric-value text-gold" id="campus-total-savings">RM 19,480</strong>
+                <span class="metric-note">Avg. 54% below island retail cost</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Active UMSKAL Sellers</span>
+                <strong class="metric-value">46 Verified</strong>
+                <span class="metric-note">FCI, FKAL &amp; Anjung Siswa Clubs</span>
+              </div>
+            </div>
+
+            <div class="impact-progress-block">
+              <div class="impact-progress-labels">
+                <span>UMSKAL Semester Goal: 3,500 kg CO₂e Saved</span>
+                <strong id="goal-percent-label">75.4%</strong>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill" id="goal-progress-bar" style="width: 75.4%"></div>
+              </div>
+            </div>
+
+            <div class="featured-flash-banner">
+              <span class="flash-pill">FLASH ECO-DROP</span>
+              <p>
+                <strong>FCI (HC12/HC13) &amp; FKAL (HE19–HE23) Senior Clearance:</strong> Up to 65% off
+                drawing tablets, textbooks, blazers &amp; KK Alpha/Beta dorm gear!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#ai-recommender" class="hero-scroll-cue" aria-label="Scroll down to AI Kit Finder">
+        <span>Explore UMSKAL Ecosystem</span>
+        <span class="scroll-arrow">↓</span>
+      </a>
+    </section>
+
+    <!-- =====================================================================
+         3A. SEAMLESS INFINITE UMSKAL FACULTIES, COLLEGES & HUBS MARQUEE
+         ===================================================================== -->
+    <div class="partner-marquee-strip" aria-label="Verified UMSKAL Faculties, Colleges and Clubs">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item"><strong>FCI UMSKAL</strong> HC12 Multimedia &amp; HC13 E-Commerce</span>
+          <span class="marquee-sep">&bull;</span>
+          <span class="marquee-item"><strong>FKAL</strong> HE19–HE23 International Finance</span>
+          <span class="marquee-sep">&bull;</span>
+          <span class="marquee-item"><strong>Menara UMSKAL</strong> Central EcoLocker</span>
+          <span class="marquee-sep">&bull;</span>
+          <span class="marquee-item"><strong>Kolej Kediaman Alpha &amp; Beta</strong> Hostel Hubs</span>
+          <span class="marquee-sep">&bull;</span>
+          <span class="marquee-item"><strong>Kolej Kediaman Mutiara</strong> Residential Hub</span>
+          <span class="marquee-sep">&bull;</span>
+          <span class="marquee-item"><strong>Perpustakaan UMSKAL</strong> Academic Exchange</span>
+          <span class="marquee-sep">&bull;</span>
+          <span class="marquee-item"><strong>Dewan Utama &amp; Anjung Siswa</strong> Student Co-op</span>
+          <span class="marquee-sep">&bull;</span>
+          <span class="marquee-item"><strong>Pantai Sungai Pagar</strong> Coastal Clean-Up Collective</span>
+          <span class="marquee-sep">&bull;</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-item"><strong>FCI UMSKAL</strong> HC12 Multimedia &amp; HC13 E-Commerce</span>
+          <span class="marquee-sep">&bull;</span>
+          <span class="marquee-item"><strong>FKAL</strong> HE19–HE23 International Finance</span>
+          <span class="marquee-sep">&bull;</span>
+          <span class="marquee-item"><strong>Menara UMSKAL</strong> Central EcoLocker</span>
+          <span class="marquee-sep">&bull;</span>
+          <span class="marquee-item"><strong>Kolej Kediaman Alpha &amp; Beta</strong> Hostel Hubs</span>
+          <span class="marquee-sep">&bull;</span>
+          <span class="marquee-item"><strong>Kolej Kediaman Mutiara</strong> Residential Hub</span>
+          <span class="marquee-sep">&bull;</span>
+          <span class="marquee-item"><strong>Perpustakaan UMSKAL</strong> Academic Exchange</span>
+          <span class="marquee-sep">&bull;</span>
+          <span class="marquee-item"><strong>Dewan Utama &amp; Anjung Siswa</strong> Student Co-op</span>
+          <span class="marquee-sep">&bull;</span>
+          <span class="marquee-item"><strong>Pantai Sungai Pagar</strong> Coastal Clean-Up Collective</span>
+          <span class="marquee-sep">&bull;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         3B. PARALLAX WINDOW #1: MENARA UMSKAL TO PANTAI SUNGAI PAGAR
+         ===================================================================== -->
+    <section class="parallax-window parallax-kinabalu-banner" aria-label="UMSKAL Campus Parallax Panorama">
+      <div class="pw-layer pw-kinabalu-peaks" data-parallax-speed="0.34" aria-hidden="true">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M0,260 L220,210 L420,225 L620,175 L690,175 L690,52 L730,24 L770,52 L770,175 L860,155 L1080,195 L1290,170 L1440,210 L1440,320 L0,320 Z"
+            fill="rgba(255,255,255,0.09)"
+          />
+        </svg>
+      </div>
+      <div class="pw-layer pw-canopy-hills" data-parallax-speed="0.18" aria-hidden="true">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M0,230 Q360,150 720,220 T1440,185 L1440,320 L0,320 Z"
+            fill="rgba(16, 185, 129, 0.22)"
+          />
+        </svg>
+      </div>
+      <div class="container pw-content" data-parallax-speed="-0.08">
+        <span class="pw-kicker">Jalan Sungai Pagar &bull; 87000 W.P. Labuan</span>
+        <h2>Keeping Books, Tech &amp; Hostel Gear Circulating Inside UMSKAL</h2>
+        <div class="pw-pill-row">
+          <span>✦ Zero Mainland Shipping Fees</span>
+          <span>✦ 0g Last-Mile Packaging Waste</span>
+          <span>✦ Tailored for FCI &amp; FKAL Programmes</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. MANDATORY AI FEATURE #1: SMART AI KIT & PRODUCT RECOMMENDER
+         ===================================================================== -->
+    <section class="ai-recommender-section parallax-scene" id="ai-recommender">
+      <div class="ambient-parallax-orb ambient-orb-indigo" data-parallax-speed="-0.15" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header-split reveal-up">
+          <div>
+            <span class="eyebrow eyebrow-ai">✦ Step 4 AI Capability &bull; UMSKAL Programme Recommendation Engine</span>
+            <h2 class="section-title">Smart AI Semester &amp; Hostel Bundle Recommender</h2>
+            <p class="section-desc">
+              Select your exact <strong>UMSKAL programme (HC12, HC13, HE19–HE23)</strong> or
+              residential college, shopping goal, and RM budget—our scoring engine builds a personalized campus bundle.
+            </p>
+          </div>
+          <button type="button" class="btn btn-outline-ai" id="open-chat-from-ai-btn">
+            Need custom advice? Chat with EcoBot AI →
+          </button>
+        </div>
+
+        <div class="ai-engine-card">
+          <!-- Input Parameters (Strictly UMSKAL Programmes & Communities) -->
+          <form class="ai-controls-grid" id="ai-recommender-form">
+            <div class="form-group">
+              <label for="ai-faculty">1. Your UMSKAL Programme / Community</label>
+              <select id="ai-faculty" class="form-control">
+                <option value="hc13">FCI — HC13 Business Computing (E-Commerce)</option>
+                <option value="hc12">FCI — HC12 Multimedia Technology</option>
+                <option value="fkal_fin">FKAL — HE19 / HE20 Int. Finance &amp; Banking</option>
+                <option value="fkal_isl">FKAL — HE21 / HE22 / HE23 Islamic Fin. &amp; Mktg</option>
+                <option value="hostel">Freshman — KK Alpha, Beta &amp; Mutiara</option>
+                <option value="staff">UMSKAL Staff / Campus Visitor</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="ai-goal">2. Primary Shopping Goal</label>
+              <select id="ai-goal" class="form-control">
+                <option value="semester">Coursework, Viva &amp; Lab Essentials</option>
+                <option value="hostel">KK Alpha / Beta / Mutiara Dorm Setup</option>
+                <option value="zerowaste">Zero-Waste Anjung Siswa Daily Life</option>
+                <option value="coastal">Sungai Pagar Coastal Upcycled Crafts</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="ai-budget">
+                3. Maximum Total Bundle Budget:
+                <strong class="budget-readout" id="ai-budget-val">RM 140</strong>
+              </label>
+              <input
+                type="range"
+                id="ai-budget"
+                min="30"
+                max="260"
+                step="10"
+                value="140"
+                class="range-slider"
+              />
+              <div class="range-ticks">
+                <span>RM 30</span>
+                <span>RM 140</span>
+                <span>RM 260</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="ai-priority">4. AI Optimization Weight</label>
+              <select id="ai-priority" class="form-control">
+                <option value="balanced">Balanced Smart Match (Recommended)</option>
+                <option value="co2">Maximize Carbon Saved (kg CO₂e)</option>
+                <option value="savings">Lowest Student Price (Max RM Saved)</option>
+                <option value="rating">Highest Verified Peer Rating</option>
+              </select>
+            </div>
+          </form>
+
+          <!-- AI Explanation & Bundle Action Bar -->
+          <div class="ai-summary-banner" id="ai-summary-banner" aria-live="polite">
+            <!-- Populated dynamically by main.js -->
+          </div>
+
+          <!-- Recommended Products Output -->
+          <div class="ai-recommendations-grid" id="ai-recommendations-grid" aria-live="polite">
+            <!-- Populated dynamically by main.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. FULL MARKETPLACE CATALOG WITH INTELLIGENT NATURAL-LANGUAGE FILTER
+         ===================================================================== -->
+    <section class="marketplace-section parallax-scene" id="marketplace">
+      <div class="ambient-parallax-orb ambient-orb-emerald" data-parallax-speed="0.16" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow">Verified UMSKAL Student &amp; Anjung Siswa Eco-Vendor Storefront</span>
+          <h2 class="section-title">Explore the KALoop UMSKAL Marketplace</h2>
+          <p class="section-desc">
+            Try intelligent natural-language queries like <code>"HC13 under RM60"</code>,
+            <code>"FKAL finance"</code>, <code>"Alpha hostel"</code>, or <code>"Sungai Pagar tote"</code>.
+          </p>
+        </div>
+
+        <!-- Intelligent Search & Filter Toolbar -->
+        <div class="catalog-toolbar">
+          <div class="search-row">
+            <div class="smart-search-box">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
+              <input
+                type="search"
+                id="search-input"
+                placeholder="Smart Search: e.g., 'HC13 under RM60', 'HE19 calculator', 'Beta lamp', 'Sungai Pagar'..."
+                aria-label="Smart natural language product search"
+              />
+              <button
+                type="button"
+                class="clear-search-btn hidden"
+                id="clear-search-btn"
+                aria-label="Clear search query"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div class="quick-query-chips" aria-label="Quick smart filter chips">
+              <span class="chip-prefix">Quick Filters:</span>
+              <button type="button" class="query-chip" data-query="under RM30">Under RM30</button>
+              <button type="button" class="query-chip" data-query="FCI">FCI (HC12/HC13)</button>
+              <button type="button" class="query-chip" data-query="FKAL">FKAL (HE19–23)</button>
+              <button type="button" class="query-chip" data-query="zero waste">Zero-Waste</button>
+              <button type="button" class="query-chip" data-query="Sungai Pagar">Sungai Pagar</button>
+            </div>
+          </div>
+
+          <!-- Category Tabs (100% UMSKAL Ecosystem) -->
+          <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Product Categories">
+            <button type="button" class="cat-tab active" data-category="all" role="tab" aria-selected="true">
+              All UMSKAL Listings
+            </button>
+            <button type="button" class="cat-tab" data-category="fci" role="tab" aria-selected="false">
+              FCI Tech &amp; Multimedia (HC12/HC13)
+            </button>
+            <button type="button" class="cat-tab" data-category="fkal" role="tab" aria-selected="false">
+              FKAL Finance &amp; Pitching (HE19–23)
+            </button>
+            <button type="button" class="cat-tab" data-category="dorm" role="tab" aria-selected="false">
+              KK Alpha, Beta &amp; Mutiara
+            </button>
+            <button type="button" class="cat-tab" data-category="zerowaste" role="tab" aria-selected="false">
+              Anjung Siswa Zero-Waste
+            </button>
+            <button type="button" class="cat-tab" data-category="coastal" role="tab" aria-selected="false">
+              Sungai Pagar Coastal Crafts
+            </button>
+          </div>
+
+          <!-- Secondary Filters & Sort -->
+          <div class="filter-controls-row">
+            <div class="catalog-status" id="catalog-status" aria-live="polite">
+              Showing all 16 verified UMSKAL eco-items
+            </div>
+
+            <div class="filter-selects">
+              <label for="filter-condition" class="sr-only">Condition</label>
+              <select id="filter-condition" class="filter-select">
+                <option value="all">All Conditions</option>
+                <option value="New Eco-Product">Brand-New Eco Product</option>
+                <option value="Pre-Loved">Pre-Loved (Circular)</option>
+              </select>
+
+              <label for="filter-seller" class="sr-only">Seller Type</label>
+              <select id="filter-seller" class="filter-select">
+                <option value="all">All Verified UMSKAL Sellers</option>
+                <option value="UMSKAL Student Seller">UMSKAL Student Sellers</option>
+                <option value="UMSKAL Coastal Maker">Sungai Pagar Student Makers</option>
+                <option value="UMSKAL Anjung Siswa Co-op">Anjung Siswa Eco-Co-op</option>
+              </select>
+
+              <label for="sort-select" class="sr-only">Sort products</label>
+              <select id="sort-select" class="filter-select">
+                <option value="featured">Sort: Featured UMSKAL Picks</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="co2-desc">Impact: Highest CO₂ Saved</option>
+                <option value="rating-desc">Rating: Highest Peer Score</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Catalog Grid -->
+        <div class="product-grid" id="product-grid" aria-live="polite">
+          <!-- Populated dynamically by main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5B. PARALLAX WINDOW #2: PANTAI SUNGAI PAGAR & SOUTH CHINA SEA
+         ===================================================================== -->
+    <section class="parallax-window parallax-ocean-banner" aria-label="Pantai Sungai Pagar Coastal Conservation Window">
+      <div class="pw-layer pw-ocean-waves-back" data-parallax-speed="0.32" aria-hidden="true">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M0,165 C320,245 580,95 920,175 C1160,230 1320,145 1440,170 L1440,320 L0,320 Z"
+            fill="rgba(56, 189, 248, 0.16)"
+          />
+        </svg>
+      </div>
+      <div class="pw-layer pw-ocean-waves-front" data-parallax-speed="-0.14" aria-hidden="true">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M0,225 C280,170 640,265 980,205 C1210,165 1350,220 1440,195 L1440,320 L0,320 Z"
+            fill="rgba(45, 212, 191, 0.2)"
+          />
+        </svg>
+      </div>
+      <div class="container pw-content" data-parallax-speed="-0.07">
+        <span class="pw-kicker">Pantai Sungai Pagar &bull; South China Sea Shoreline</span>
+        <h2>Turning UMSKAL Beach Clean-Ups Into Functional Campus Gear</h2>
+        <div class="pw-pill-row">
+          <span>🌊 18 Shoreline Bottles Diverted per Tote</span>
+          <span>🎨 Designed by FCI HC12 &amp; HC13 Makers</span>
+          <span>🌱 Protects W.P. Labuan Marine Biodiversity</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. MALAYSIAN SOCIO-ECONOMIC DRIVER & UN SDG MAPPING SECTION
+         ===================================================================== -->
+    <section class="sdg-section parallax-scene" id="sdg-impact">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow">10-10 MySTIE Framework &amp; United Nations 2030 Agenda</span>
+          <h2 class="section-title">UMSKAL Socio-Economic Driver &amp; SDG Architecture</h2>
+          <p class="section-desc">
+            Engineered under Malaysia’s <strong>Environment and Biodiversity</strong> Socio-Economic
+            Driver specifically for UMS Kampus Antarabangsa Labuan’s island ecosystem.
+          </p>
+        </div>
+
+        <div class="sdg-bento-grid">
+          <!-- Primary Driver Card -->
+          <article class="driver-feature-card reveal-up" data-tilt-card>
+            <div class="driver-tag">Malaysian Socio-Economic Driver</div>
+            <h3>🌿 Environment and Biodiversity (UMSKAL Island Context)</h3>
+            <p>
+              As an island campus along <strong>Jalan Sungai Pagar, W.P. Labuan</strong>, students at
+              <strong>UMSKAL</strong> face high cross-sea shipping costs and limited island landfill
+              capacity while studying steps away from the South China Sea shoreline. <strong>KALoop</strong>
+              keeps FCI &amp; FKAL textbooks, electronics, formal blazers, and hostel appliances
+              circulating across semesters while upcycling Pantai Sungai Pagar coastal plastics.
+            </p>
+            <ul class="driver-highlights">
+              <li><strong>Island Circularity:</strong> Eliminates air-freight emissions &amp; shipping fees for incoming UMSKAL cohorts.</li>
+              <li><strong>Sungai Pagar Shoreline Care:</strong> Funds student beach clean-up &amp; coastal upcycling projects.</li>
+              <li><strong>Carbon Transparency:</strong> Quantifies lifecycle CO<sub>2</sub>e avoided per UMSKAL transaction.</li>
+            </ul>
+          </article>
+
+          <!-- SDG 12 Card -->
+          <article class="sdg-card sdg-12 reveal-up">
+            <div class="sdg-number-row">
+              <span class="sdg-num">SDG 12</span>
+              <span class="sdg-icon" aria-hidden="true">♻️</span>
+            </div>
+            <h4>Responsible Consumption &amp; Production</h4>
+            <p>
+              Enables seamless semester-to-semester reuse across Kolej Kediaman Alpha, Beta, and
+              Mutiara while replacing single-use tapau plastics at Anjung Siswa &amp; hostel cafés.
+            </p>
+            <div class="sdg-target-pill">Target 12.5: Substantially reduce island campus waste</div>
+          </article>
+
+          <!-- SDG 13 Card -->
+          <article class="sdg-card sdg-13 reveal-up">
+            <div class="sdg-number-row">
+              <span class="sdg-num">SDG 13</span>
+              <span class="sdg-icon" aria-hidden="true">🌍</span>
+            </div>
+            <h4>Climate Action</h4>
+            <p>
+              Avoids both manufacturing emissions and cross-sea courier freight by matching pre-loved
+              gear inside walking-distance Menara UMSKAL and Perpustakaan EcoLockers.
+            </p>
+            <div class="sdg-target-pill">Target 13.3: Measurable campus carbon mitigation</div>
+          </article>
+
+          <!-- SDG 11 Card -->
+          <article class="sdg-card sdg-11 reveal-up">
+            <div class="sdg-number-row">
+              <span class="sdg-num">SDG 11</span>
+              <span class="sdg-icon" aria-hidden="true">🏙️</span>
+            </div>
+            <h4>Sustainable Cities &amp; Communities</h4>
+            <p>
+              Builds a resilient, affordable green campus micro-economy for FCI and FKAL students
+              residing along Sungai Pagar in Wilayah Persekutuan Labuan.
+            </p>
+            <div class="sdg-target-pill">Target 11.6: Reduce per-capita island waste impact</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. HOW IT WORKS (USER FLOW SUMMARY FOR UMSKAL BUYERS & SELLERS)
+         ===================================================================== -->
+    <section class="workflow-section parallax-scene" id="how-it-works">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow">Frictionless UMSKAL E-Commerce Architecture</span>
+          <h2 class="section-title">How KALoop Works at UMSKAL</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card reveal-up">
+            <span class="step-num">01</span>
+            <h3>Programme AI Discovery</h3>
+            <p>
+              Search naturally or let our <strong>Smart AI Recommender &amp; EcoBot</strong> match
+              gear to your exact UMSKAL programme (<code>HC12</code>, <code>HC13</code>, <code>HE19–HE23</code>).
+            </p>
+          </div>
+          <div class="step-card reveal-up">
+            <span class="step-num">02</span>
+            <h3>UMSKAL Matric Verification</h3>
+            <p>
+              Every student seller is verified with an active UMSKAL matriculation ID (e.g.,
+              <code>BI2416xxxx</code> / <code>BG2411xxxx</code>) or Anjung Siswa club badge.
+            </p>
+          </div>
+          <div class="step-card reveal-up">
+            <span class="step-num">03</span>
+            <h3>Menara &amp; Hostel Lockers</h3>
+            <p>
+              Pay via DuitNow QR or FPX and unlock your item with a 6-digit PIN at Menara UMSKAL,
+              Perpustakaan, Dewan Utama, or KK Alpha/Beta/Mutiara.
+            </p>
+          </div>
+          <div class="step-card reveal-up">
+            <span class="step-num">04</span>
+            <h3>UMSKAL Carbon Ledger</h3>
+            <p>
+              Receive an instant digital <strong>Green Impact Receipt</strong> logging your RM saved
+              and CO<sub>2</sub>e diverted toward UMSKAL’s semester sustainability target.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7B. VERIFIED UMSKAL CAMPUS VOICES & INTERACTIVE FAQ
+         ===================================================================== -->
+    <section class="social-proof-section parallax-scene" id="campus-voices">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow">Trusted Across FCI, FKAL &amp; UMSKAL Residential Colleges</span>
+          <h2 class="section-title">Voices from Our UMSKAL Community</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card spotlight-card reveal-up">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testimonial-quote">
+              “Shipping tech gear to Labuan usually takes a week and extra courier fees. I picked up
+              my E-Commerce reference books and laptop stand at Menara UMSKAL Lobby in 30 minutes!”
+            </p>
+            <div class="testimonial-author">
+              <div class="author-monogram">NI</div>
+              <div>
+                <strong>Nurul Izzah binti Kamal</strong>
+                <span>Year 2 FCI Business Computing (HC13) &bull; KK Alpha</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card spotlight-card reveal-up">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testimonial-quote">
+              “Found a steam-pressed corporate blazer and an approved fx-570EX calculator before our
+              International Finance presentation at Dewan Utama—saved over RM 140 on student budget.”
+            </p>
+            <div class="testimonial-author">
+              <div class="author-monogram gold">DH</div>
+              <div>
+                <strong>Danial Hakim bin Roslan</strong>
+                <span>Year 3 FKAL International Finance (HE19) &bull; KK Beta</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card spotlight-card reveal-up">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testimonial-quote">
+              “Our weekend Pantai Sungai Pagar clean-ups with HC12 &amp; HC13 volunteers now fund
+              student-designed recycled laptop totes sold directly through Anjung Siswa.”
+            </p>
+            <div class="testimonial-author">
+              <div class="author-monogram indigo">AL</div>
+              <div>
+                <strong>Alicia Liew Mei Ling</strong>
+                <span>FCI Multimedia Tech (HC12) &bull; Sungai Pagar Eco-Club</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive UMSKAL FAQ Accordion -->
+        <div class="faq-block reveal-up">
+          <h3 class="faq-heading">Frequently Asked UMSKAL Questions</h3>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Who can buy and sell on KALoop (UMSKAL EcoMart)?</summary>
+              <p>
+                All active <strong>FCI (`HC12`, `HC13`)</strong> and <strong>FKAL (`HE19–HE23`)</strong>
+                students, UMSKAL staff, and verified Anjung Siswa / Sungai Pagar sustainability clubs
+                at Jalan Sungai Pagar, 87000 W.P. Labuan.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Where are the UMSKAL Smart EcoLockers located?</summary>
+              <p>
+                We operate five zero-emission campus pickup points inside UMSKAL: <strong>Menara
+                UMSKAL Lobby</strong>, <strong>Perpustakaan UMSKAL Foyer</strong>, <strong>Dewan
+                Utama (DU) &amp; Podium Atrium</strong>, <strong>Kolej Kediaman Alpha &amp; Beta</strong>,
+                and <strong>Kolej Kediaman Mutiara / Anjung Siswa</strong>.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>How does the Hybrid AI Suite work on static hosting vs. live cloud mode?</summary>
+              <p>
+                Out of the box, KALoop runs a deterministic UMSKAL programme recommender and
+                contextual JavaScript intent engine so it works 100% reliably on GitHub Pages or
+                Netlify with zero exposed secrets. Evaluators can also click the gear icon inside
+                <strong>EcoBot AI</strong> to attach a session-scoped Google Gemini API key for live
+                <code>gemini-2.5-flash</code> inference.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT US / GET TO KNOW US ========== -->
+    <section class="about-section parallax-scene" id="about">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow">Get To Know Us</span>
+          <h2 class="section-title">The Team Behind KALoop</h2>
+        </div>
+
+        <div class="about-story reveal-up">
+          <p>
+            <strong>KALoop</strong> started as a simple question at UMSKAL Labuan: why do so many good
+            textbooks, dorm essentials and gadgets end up in the bin at the end of every semester, while
+            other students pay full price for the same things? We built a campus-only marketplace where
+            students and staff can <strong>buy, sell and rehome pre-loved items</strong>, collect them from
+            EcoLocker hubs around campus, and see the carbon they save along the way.
+          </p>
+        </div>
+
+        <div class="about-values">
+          <div class="about-card reveal-up">
+            <span class="about-icon" aria-hidden="true">♻️</span>
+            <h3>Our Mission</h3>
+            <p>Keep useful things in use longer and cut waste on campus, in line with SDG 11, 12 and 13.</p>
+          </div>
+          <div class="about-card reveal-up">
+            <span class="about-icon" aria-hidden="true">🎓</span>
+            <h3>Made For Students</h3>
+            <p>Fair prices, matric-verified sellers, and pickup spots you already walk past every day.</p>
+          </div>
+          <div class="about-card reveal-up">
+            <span class="about-icon" aria-hidden="true">🤖</span>
+            <h3>Smart &amp; Simple</h3>
+            <p>An AI assistant (EcoBot) and a programme-based recommender help you find the right gear fast.</p>
+          </div>
+        </div>
+
+        <h3 class="about-team-title reveal-up">Meet the Team</h3>
+        <p class="about-team-sub reveal-up">
+          IE12103 E-Commerce Group Project &bull; Faculty of Computing and Informatics, UMSKAL &bull;
+          Supervised by <strong>Dr Dinna M.N.</strong>
+        </p>
+        <!-- EDIT each card: FULL NAME, Matric, phone number (2 places: the wa.me link in international
+             format like 60123456789, and the text shown). Copy a whole <div class="team-card"> block
+             if you are 5 members. Only publish numbers your members agreed to share. -->
+        <div class="team-grid">
+          <div class="team-card reveal-up">
+            <div class="team-avatar" aria-hidden="true">RB</div>
+            <h4>Roddick Balai anak Kasi</h4>
+            <span class="team-role">UI/UX Designer</span>
+            <p class="team-matric">Matric: <code>BI25110174</code></p>
+            <a class="team-phone" href="https://wa.me/60138146702" target="_blank" rel="noopener">💬 013-814 6702</a>
+            <p>Wireframes, design system and poster.</p>
+          </div>
+          <div class="team-card reveal-up">
+            <div class="team-avatar" aria-hidden="true">FZ</div>
+            <h4>Freadenly Zulkifli</h4>
+            <span class="team-role">Lead Vibe Coder</span>
+            <p class="team-matric">Matric: <code>BI25110316</code></p>
+            <a class="team-phone" href="https://wa.me/601125301097" target="_blank" rel="noopener">💬 011-2530 1097</a>
+            <p>AI prompting, code and hosting.</p>
+          </div>
+          <div class="team-card reveal-up">
+            <div class="team-avatar" aria-hidden="true">MP</div>
+            <h4>Marconi Peres anak Labang</h4>
+            <span class="team-role">Research Lead</span>
+            <p class="team-matric">Matric: <code>BI25110125</code></p>
+            <a class="team-phone" href="https://wa.me/60123050749" target="_blank" rel="noopener">💬 012-305 0749</a>
+            <p>Survey, market research and requirements.</p>
+          </div>
+          <div class="team-card reveal-up">
+            <div class="team-avatar" aria-hidden="true">AN</div>
+            <h4>Akeef Nuqman bin Shamsul Khamar</h4>
+            <span class="team-role">QA &amp; Usability Lead</span>
+            <p class="team-matric">Matric: <code>BI25110444</code></p>
+            <a class="team-phone" href="https://wa.me/60146204299" target="_blank" rel="noopener">💬 014-620 4299</a>
+            <p>Testing and SUS evaluation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT US ========== -->
+    <section class="contact-section parallax-scene" id="contact">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow">We Reply On WhatsApp</span>
+          <h2 class="section-title">Contact Us</h2>
+        </div>
+
+        
+
+          <form class="contact-form reveal-up" id="contact-form" novalidate>
+            <h3>Send us a message</h3>
+            <div class="form-group">
+              <label for="contact-name">Your name *</label>
+              <input type="text" id="contact-name" class="form-control" placeholder="e.g., Ahmad Danial" required />
+            </div>
+            <div class="form-group">
+              <label for="contact-topic">What is it about?</label>
+              <select id="contact-topic" class="form-control">
+                <option>Question about an item</option>
+                <option>Order or payment</option>
+                <option>I want to sell an item</option>
+                <option>Feedback / suggestion</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="contact-message">Message *</label>
+              <textarea id="contact-message" class="form-control" rows="4" placeholder="Type your message here..." required></textarea>
+            </div>
+            <p class="contact-error hidden" id="contact-error" role="alert">Please fill in your name and message.</p>
+            <button type="submit" class="btn btn-primary btn-block btn-lg" id="contact-send-btn">Send via WhatsApp</button>
+            <p class="pay-hint" id="contact-send-hint">Next, choose who to chat with. WhatsApp opens with your message ready to send.</p>
+
+            <div class="contact-picker hidden" id="contact-chat-picker" aria-live="polite">
+              <strong>Your message is ready. Who do you want to chat with?</strong>
+              <div class="contact-picker-list" id="contact-picker-list"></div>
+              <button type="button" class="btn btn-outline btn-block" id="contact-edit-btn">← Edit message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       8. INSTITUTIONAL FOOTER (100% UMSKAL)
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <div class="brand-logo footer-logo">
+          <div class="brand-copy">
+            <span class="brand-title">KA<span class="accent-emerald">Loop</span></span>
+            <span class="brand-subtitle">UMSKAL EcoMart &bull; Jalan Sungai Pagar, 87000 W.P. Labuan</span>
+          </div>
+        </div>
+        <p class="footer-mission">
+          Constructed for <strong>IE12103 E-Commerce</strong> (Semester 1 2026/2027), Faculty of
+          Computing and Informatics (FCI), Universiti Malaysia Sabah Kampus Antarabangsa Labuan
+          (UMSKAL). Instructor: Dr Dinna M.N.
+        </p>
+        <div class="footer-badges">
+          <span class="footer-pill">Driver: Environment &amp; Biodiversity</span>
+          <span class="footer-pill">SDG 11 &bull; 12 &bull; 13</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>UMSKAL Categories</h4>
+        <ul>
+          <li><a href="#marketplace" data-cat-jump="fci">FCI Tech &amp; Multimedia (HC12/13)</a></li>
+          <li><a href="#marketplace" data-cat-jump="fkal">FKAL Finance &amp; Pitching (HE19–23)</a></li>
+          <li><a href="#marketplace" data-cat-jump="dorm">KK Alpha, Beta &amp; Mutiara</a></li>
+          <li><a href="#marketplace" data-cat-jump="coastal">Sungai Pagar Coastal Crafts</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>UMSKAL Pickup Hubs</h4>
+        <ul>
+          <li>📍 Menara UMSKAL Ground Lobby</li>
+          <li>📍 Perpustakaan UMSKAL Foyer</li>
+          <li>📍 Dewan Utama &amp; Podium Atrium</li>
+          <li>📍 KK Alpha, Beta &amp; Mutiara Hubs</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>AI &amp; Seller Tools</h4>
+        <ul>
+          <li><a href="#ai-recommender">UMSKAL AI Kit Recommender</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><button type="button" class="footer-link-btn" id="footer-chat-btn">Open EcoBot AI Concierge</button></li>
+          <li><button type="button" class="footer-link-btn" id="footer-sell-btn">List Pre-Loved Item</button></li>
+          <li><button type="button" class="footer-link-btn" id="toggle-parallax-btn">✨ Parallax Motion: ON</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 KALoop (UMSKAL EcoMart) Group Project &bull; FCI UMS Kampus Antarabangsa Labuan (+6087-503000).</p>
+      <p class="payment-tags">Accepted: DuitNow QR &bull; SiswaPay &bull; FPX Banking &bull; UMSKAL Cash Meetup</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       9. SLIDE-OVER SHOPPING CART DRAWER
+       ===================================================================== -->
+  <div class="backdrop hidden" id="drawer-backdrop"></div>
+
+  <aside
+    class="cart-drawer"
+    id="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cart-drawer-title"
+    aria-hidden="true"
+  >
+    <div class="drawer-header">
+      <div>
+        <h2 id="cart-drawer-title">Your UMSKAL EcoCart</h2>
+        <span class="drawer-subtitle" id="cart-pickup-note">Pickup: Menara UMSKAL Lobby EcoLocker</span>
+      </div>
+      <button type="button" class="icon-btn" id="close-cart-btn" aria-label="Close shopping cart">
+        ✕
+      </button>
+    </div>
+
+    <!-- Live Carbon & Savings Meter inside Cart -->
+    <div class="cart-impact-bar" id="cart-impact-bar">
+      <div class="cart-impact-stat">
+        <span>🌿 Carbon Avoided:</span>
+        <strong id="cart-co2-total">0.0 kg CO₂e</strong>
+      </div>
+      <div class="cart-impact-stat">
+        <span>💰 Retail Savings:</span>
+        <strong id="cart-retail-savings">RM 0.00</strong>
+      </div>
+    </div>
+
+    <!-- Cart Item List -->
+    <div class="cart-items-container" id="cart-items-container">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Cart Summary & Promo -->
+    <div class="cart-footer" id="cart-footer">
+      <form class="promo-form" id="promo-form">
+        <label for="promo-input" class="sr-only">Promo code</label>
+        <input
+          type="text"
+          id="promo-input"
+          placeholder="Promo code (e.g. UMSKAL10, SISWA5)"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-sm btn-outline">Apply</button>
+      </form>
+      <div class="promo-feedback" id="promo-feedback" aria-live="polite"></div>
+
+      <div class="cart-totals">
+        <div class="totals-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">RM 0.00</span>
+        </div>
+        <div class="totals-row discount-row hidden" id="cart-discount-row">
+          <span id="cart-discount-label">Promo Discount</span>
+          <span id="cart-discount-val">-RM 0.00</span>
+        </div>
+        <div class="totals-row">
+          <span>UMSKAL EcoLocker Pickup</span>
+          <span class="text-emerald">FREE</span>
+        </div>
+        <div class="totals-row grand-total-row">
+          <strong>Total Payable</strong>
+          <strong id="cart-grand-total">RM 0.00</strong>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block btn-lg" id="proceed-checkout-btn">
+        Proceed to UMSKAL Checkout →
+      </button>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       10. PRODUCT QUICK-VIEW MODAL
+       ===================================================================== -->
+  <div
+    class="modal-overlay hidden"
+    id="product-modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-product-title"
+  >
+    <div class="modal-card modal-lg">
+      <button type="button" class="modal-close-btn" id="close-product-modal-btn" aria-label="Close details">
+        ✕
+      </button>
+      <div id="product-modal-body">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       11. UMSKAL CHECKOUT & GREEN IMPACT RECEIPT MODAL
+       ===================================================================== -->
+  <div
+    class="modal-overlay hidden"
+    id="checkout-modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="checkout-modal-title"
+  >
+    <div class="modal-card modal-lg">
+      <button type="button" class="modal-close-btn" id="close-checkout-modal-btn" aria-label="Close checkout">
+        ✕
+      </button>
+
+      <!-- Checkout Form View -->
+      <div id="checkout-form-view">
+        <div class="modal-header-block">
+          <span class="eyebrow">UMSKAL Verified Secure Transaction</span>
+          <h2 id="checkout-modal-title">UMSKAL Campus Eco-Checkout</h2>
+        </div>
+
+        <form id="checkout-form" class="checkout-grid">
+          <div class="checkout-col">
+            <h3 class="form-section-heading">1. Buyer &amp; UMSKAL Identity</h3>
+            <div class="form-group">
+              <label for="buyer-name">Full Name *</label>
+              <input type="text" id="buyer-name" class="form-control" placeholder="e.g., Ahmad Danial bin Roslan" required />
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="buyer-matric">UMSKAL Matric / Staff ID *</label>
+                <input type="text" id="buyer-matric" class="form-control" placeholder="e.g., BI24160128 / BG24110092" required />
+              </div>
+              <div class="form-group">
+                <label for="buyer-phone">WhatsApp / Phone *</label>
+                <input type="tel" id="buyer-phone" class="form-control" placeholder="e.g., 013-882 4910" required />
+              </div>
+            </div>
+
+            <h3 class="form-section-heading">2. UMSKAL Fulfilment Method</h3>
+            <div class="form-group">
+              <label for="checkout-hub-select">Pickup hub</label>
+              <select id="checkout-hub-select" class="form-control"></select>
+            </div>
+            <div class="radio-cards">
+              <label class="radio-card selected">
+                <input type="radio" name="deliveryMethod" value="locker" checked />
+                <div>
+                  <strong>🌿 UMSKAL Smart EcoLocker (RM 0.00)</strong>
+                  <span id="checkout-hub-preview">Menara UMSKAL Lobby EcoLocker &bull; Zero-Emission Pickup</span>
+                </div>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="deliveryMethod" value="evrunner" />
+                <div>
+                  <strong>🚲 UMSKAL Student Bicycle Runner (+RM 2.00)</strong>
+                  <span>Same-day hostel block drop-off (KK Alpha, Beta &amp; Mutiara)</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="checkout-col">
+            <h3 class="form-section-heading">3. Payment Method</h3>
+            <div class="payment-options">
+              <label class="radio-card selected">
+                <input type="radio" name="paymentMethod" value="DuitNow QR / SiswaPay" checked />
+                <div>
+                  <strong>📱 DuitNow QR / SiswaPay e-Wallet</strong>
+                  <span>Instant zero-fee scan (Maybank MAE, TNG, Bank Islam)</span>
+                </div>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="paymentMethod" value="FPX Online Banking" />
+                <div>
+                  <strong>🏦 FPX Malaysian Online Banking</strong>
+                  <span>Bank Islam, Maybank2u, CIMB Clicks, RHB</span>
+                </div>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="paymentMethod" value="Cash on UMSKAL Meetup" />
+                <div>
+                  <strong>🤝 Verified UMSKAL Meetup (Cash)</strong>
+                  <span>Inspect item at Menara UMSKAL, Anjung Siswa, or Perpustakaan</span>
+                </div>
+              </label>
+            </div>
+
+            <div class="checkout-summary-box" id="checkout-summary-box">
+              <!-- Populated dynamically -->
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg">
+              Continue to Payment &rarr;
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Payment Step (QR code / bank details + WhatsApp proof) -->
+      <div id="payment-step-view" class="hidden" aria-live="polite">
+        <!-- Populated dynamically by main.js (Module 13) -->
+      </div>
+
+      <!-- Order Confirmation & Green Impact Certificate View -->
+      <div id="order-success-view" class="hidden" aria-live="polite">
+        <!-- Populated dynamically upon order completion -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       12. LIST AN ECO-ITEM MODAL (UMSKAL STUDENT / CLUB LISTING)
+       ===================================================================== -->
+  <div
+    class="modal-overlay hidden"
+    id="sell-modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sell-modal-title"
+  >
+    <div class="modal-card">
+      <button type="button" class="modal-close-btn" id="close-sell-modal-btn" aria-label="Close sell modal">
+        ✕
+      </button>
+      <div class="modal-header-block">
+        <span class="eyebrow">UMSKAL Peer-to-Peer Circular Seller Portal</span>
+        <h2 id="sell-modal-title">List Your Pre-Loved or Upcycled Item</h2>
+        <p class="modal-sub">Rehome FCI/FKAL books, gadgets, blazers, dorm gear, or Sungai Pagar eco-crafts.</p>
+      </div>
+
+      <form id="sell-item-form" class="sell-form">
+        <div class="form-group">
+          <label for="sell-title">Item Title *</label>
+          <input
+            type="text"
+            id="sell-title"
+            class="form-control"
+            placeholder="e.g., E-Commerce Architecture Notes & Textbook (IE12103 / HC13)"
+            required
+          />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="sell-category">UMSKAL Category *</label>
+            <select id="sell-category" class="form-control" required>
+              <option value="fci">FCI Tech &amp; Multimedia (HC12/HC13)</option>
+              <option value="fkal">FKAL Finance &amp; Pitching (HE19–23)</option>
+              <option value="dorm">KK Alpha, Beta &amp; Mutiara</option>
+              <option value="zerowaste">Anjung Siswa Zero-Waste</option>
+              <option value="coastal">Sungai Pagar Coastal Crafts</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="sell-condition">Condition *</label>
+            <select id="sell-condition" class="form-control" required>
+              <option value="Pre-Loved">Pre-Loved (Like New 9/10)</option>
+              <option value="New Eco-Product">Brand-New Upcycled Craft</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="sell-price">Selling Price (RM) *</label>
+            <input type="number" id="sell-price" class="form-control" min="3" max="1500" step="1" placeholder="35" required />
+          </div>
+          <div class="form-group">
+            <label for="sell-original-price">Original Retail Price (RM) *</label>
+            <input type="number" id="sell-original-price" class="form-control" min="5" max="2500" step="1" placeholder="85" required />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="sell-seller-name">Your Name &amp; Programme (HC/HE) *</label>
+            <input type="text" id="sell-seller-name" class="form-control" placeholder="e.g., Nurul Aina (HC13 BI2416)" required />
+          </div>
+          <div class="form-group">
+            <label for="sell-hub">UMSKAL Drop-off Locker *</label>
+            <select id="sell-hub" class="form-control">
+              <option value="Menara UMSKAL Lobby EcoLocker">Menara UMSKAL Lobby</option>
+              <option value="Perpustakaan UMSKAL Foyer">Perpustakaan UMSKAL</option>
+              <option value="Dewan Utama (DU) & Podium Atrium">Dewan Utama / Podium</option>
+              <option value="Kolej Kediaman Alpha & Beta Hub">KK Alpha &amp; Beta</option>
+              <option value="Kolej Kediaman Mutiara & Anjung Siswa">KK Mutiara / Anjung Siswa</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="sell-desc">Short Description &amp; Course Compatibility *</label>
+          <textarea
+            id="sell-desc"
+            class="form-control"
+            rows="2"
+            placeholder="Condition details, HC12/HC13/HE19 course code compatibility, or eco-materials..."
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          Publish Listing to UMSKAL Marketplace
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       13. MANDATORY AI FEATURE #2: ECOBOT HYBRID AI CONCIERGE WIDGET
+           (UMSKAL Contextual Local NLP Engine + Optional Live Gemini API Mode)
+       ===================================================================== -->
+  <div class="chatbot-widget" id="chatbot-widget">
+    <!-- Chat Window -->
+    <section
+      class="chatbot-panel hidden"
+      id="chatbot-panel"
+      aria-label="EcoBot AI UMSKAL Customer Service and Shopping Assistant"
+    >
+      <div class="chatbot-header">
+        <div class="chatbot-title-wrap">
+          <div class="bot-avatar" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+          </div>
+          <div>
+            <h3>UMSKAL EcoBot AI</h3>
+            <span class="bot-mode-badge" id="bot-mode-badge">● Smart Local AI Active</span>
+          </div>
+        </div>
+        <div class="chatbot-header-btns">
+          <button
+            type="button"
+            class="chat-hdr-btn"
+            id="chatbot-settings-btn"
+            title="Configure Optional Live Gemini API Key"
+            aria-label="AI Engine Settings"
+          >
+            ⚙️
+          </button>
+          <button
+            type="button"
+            class="chat-hdr-btn"
+            id="chatbot-reset-btn"
+            title="Reset conversation"
+            aria-label="Reset conversation"
+          >
+            ↺
+          </button>
+          <button
+            type="button"
+            class="chat-hdr-btn"
+            id="chatbot-close-btn"
+            title="Minimize chat"
+            aria-label="Minimize chat"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Live Gemini API Drawer (For Viva Demonstration or Live Cloud Mode) -->
+      <div class="chatbot-api-drawer hidden" id="chatbot-api-drawer">
+        <p class="api-drawer-note">
+          <strong>Hybrid AI Mode:</strong> Works 100% offline/static out-of-the-box! Optionally
+          enter a Google Gemini API key (stored in <code>sessionStorage</code> only) to switch to
+          live <code>gemini-2.5-flash</code> cloud inference.
+        </p>
+        <div class="api-input-row">
+          <input
+            type="password"
+            id="gemini-api-key-input"
+            placeholder="Paste AIza... Gemini API key (optional)"
+            autocomplete="off"
+          />
+          <button type="button" class="btn btn-sm btn-primary" id="save-api-key-btn">Save</button>
+          <button type="button" class="btn btn-sm btn-outline" id="clear-api-key-btn">Local</button>
+        </div>
+      </div>
+
+      <!-- Conversation Log -->
+      <div class="chatbot-messages" id="chatbot-messages" aria-live="polite">
+        <!-- Initial greeting injected by main.js -->
+      </div>
+
+      <!-- Quick Prompt Pills (100% UMSKAL Specific) -->
+      <div class="chatbot-quick-prompts" id="chatbot-quick-prompts">
+        <button type="button" class="chat-prompt-pill" data-prompt="Recommend an HC13 E-Commerce kit under RM120">
+          💻 HC13 Kit &lt; RM120
+        </button>
+        <button type="button" class="chat-prompt-pill" data-prompt="Show FKAL HE19 finance & pitching items">
+          📊 FKAL Finance
+        </button>
+        <button type="button" class="chat-prompt-pill" data-prompt="Show KK Alpha & Beta hostel items under RM35">
+          🛏️ Hostel &lt; RM35
+        </button>
+        <button type="button" class="chat-prompt-pill" data-prompt="Analyze my cart & give promo code">
+          🛒 Cart &amp; Promo
+        </button>
+        <button type="button" class="chat-prompt-pill" data-prompt="Where are the UMSKAL EcoLockers?">
+          📍 UMSKAL Lockers
+        </button>
+      </div>
+
+      <!-- User Message Form -->
+      <form class="chatbot-input-bar" id="chatbot-form">
+        <label for="chatbot-input" class="sr-only">Ask UMSKAL EcoBot AI</label>
+        <input
+          type="text"
+          id="chatbot-input"
+          placeholder="Ask about HC12/HC13, FKAL HE19–23, KK Alpha/Beta, promos..."
+          autocomplete="off"
+        />
+        <button type="submit" class="chat-send-btn" aria-label="Send message">
+          ➤
+        </button>
+      </form>
+    </section>
+
+    <!-- Floating Trigger Button -->
+    <button
+      type="button"
+      class="chatbot-launcher"
+      id="chatbot-toggle-btn"
+      aria-label="Open UMSKAL EcoBot AI Assistant"
+    >
+      <span class="launcher-icon" aria-hidden="true">✦</span>
+      <span class="launcher-text">Ask UMSKAL AI</span>
+      <span class="launcher-badge" id="chatbot-unread-badge">AI</span>
+    </button>
+  </div>
+
+  <!-- Live Scroll UMSKAL Biome Chapter Navigator HUD -->
+  <nav class="biome-hud" id="biome-hud" aria-label="Scroll UMSKAL Biome Chapters">
+    <div class="biome-hud-info">
+      <span class="biome-hud-step" id="biome-hud-step">01 / 06</span>
+      <span class="biome-hud-title" id="biome-hud-title">Menara UMSKAL Sunrise</span>
+    </div>
+    <div class="biome-hud-dots" id="biome-hud-dots">
+      <button type="button" class="biome-dot active" data-target="#hero" aria-label="Jump to Menara UMSKAL Sunrise"></button>
+      <button type="button" class="biome-dot" data-target="#ai-recommender" aria-label="Jump to FCI Labuan Neural Aurora"></button>
+      <button type="button" class="biome-dot" data-target="#marketplace" aria-label="Jump to UMSKAL Green Campus"></button>
+      <button type="button" class="biome-dot" data-target="#sdg-impact" aria-label="Jump to Sungai Pagar Sea"></button>
+      <button type="button" class="biome-dot" data-target="#how-it-works" aria-label="Jump to Pantai Sungai Pagar Sunset"></button>
+      <button type="button" class="biome-dot" data-target="#campus-voices" aria-label="Jump to Starlit KK Alpha & Beta"></button>
+    </div>
+  </nav>
+
+  <!-- Toast Notification Region -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Main Application Script -->
+  <script src="main.js"></script>
+</body>
+</html>
