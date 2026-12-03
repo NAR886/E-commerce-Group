@@ -2231,6 +2231,20 @@ function initParallaxAndRevealEngine() {
   const perspectiveGridEl = document.getElementById('bg-perspective-grid');
   const marqueeTrackEl = document.querySelector('.marquee-track');
   const heroSectionEl = document.getElementById('hero');
+  const heroStageEl = document.querySelector('#hero .hero-parallax-stage');
+
+  // Inject decorative parting cloud layers inside #hero stage (zero change to page text/info)
+  let tpCloudLeft = null;
+  let tpCloudRight = null;
+  if (heroStageEl && !heroStageEl.querySelector('.tp-hero-cloud')) {
+    tpCloudLeft = document.createElement('div');
+    tpCloudLeft.className = 'tp-hero-cloud tp-cloud-left';
+    tpCloudLeft.setAttribute('aria-hidden', 'true');
+    tpCloudRight = document.createElement('div');
+    tpCloudRight.className = 'tp-hero-cloud tp-cloud-right';
+    tpCloudRight.setAttribute('aria-hidden', 'true');
+    heroStageEl.append(tpCloudLeft, tpCloudRight);
+  }
 
   document.documentElement.classList.add('js-parallax-ready', 'js-60fps-3d');
 
@@ -2277,6 +2291,11 @@ function initParallaxAndRevealEngine() {
 
   let stageActors = [];
   let contentActors = [];
+  let cinemaWindows = [];
+  let wheelStepItems = [];
+  let wheelSdgItems = [];
+  let activeWheelStep = -1;
+  let activeWheelSdg = -1;
   let navSpyTargets = [];
   let cachedHeaderH = 68;
   let heroBox = { top: 0, height: 700 };
@@ -2404,11 +2423,36 @@ function initParallaxAndRevealEngine() {
 
     stageActors = [];
     contentActors = [];
+    cinemaWindows = [];
+    wheelStepItems = [];
+    wheelSdgItems = [];
     actorMap = new WeakMap();
+
+    // Cache TinyPod-style expanding rounded cinema windows (.parallax-window)
+    document.querySelectorAll('.parallax-window').forEach((winEl) => {
+      const box = getUntransformedBox(winEl);
+      cinemaWindows.push({
+        el: winEl,
+        photoEl: winEl.querySelector('.pw-photo-bg'),
+        top: box.top,
+        bottom: box.top + box.height,
+        centerY: box.top + box.height * 0.5
+      });
+    });
+
+    // Cache tactile click-wheel progressive cards (#how-it-works & #sdg-impact)
+    document.querySelectorAll('#how-it-works .step-card').forEach((el) => {
+      const box = getUntransformedBox(el);
+      wheelStepItems.push({ el, centerY: box.top + box.height * 0.5 });
+    });
+    document.querySelectorAll('#sdg-impact .sdg-card').forEach((el) => {
+      const box = getUntransformedBox(el);
+      wheelSdgItems.push({ el, centerY: box.top + box.height * 0.5 });
+    });
 
     // 1. Background & Panoramic Banner Layers ([data-parallax-speed], [data-mouse-depth])
     document.querySelectorAll('[data-parallax-speed], [data-mouse-depth]').forEach((node) => {
-      if (node.classList.contains('hero-card-stage')) {
+      if (node.classList.contains('hero-card-stage') || node.classList.contains('pw-photo-bg')) {
         node.style.transform = '';
         return;
       }
@@ -2507,6 +2551,18 @@ function initParallaxAndRevealEngine() {
       a.el.style.transform = '';
       a.el.style.opacity = '';
     });
+    cinemaWindows.forEach((w) => {
+      w.el.style.transform = '';
+      if (w.photoEl) w.photoEl.style.transform = '';
+    });
+    if (tpCloudLeft) {
+      tpCloudLeft.style.transform = '';
+      tpCloudLeft.style.opacity = '';
+    }
+    if (tpCloudRight) {
+      tpCloudRight.style.transform = '';
+      tpCloudRight.style.opacity = '';
+    }
     if (perspectiveGridEl) perspectiveGridEl.style.transform = '';
     if (marqueeTrackEl?.parentElement) marqueeTrackEl.parentElement.style.transform = '';
   }
@@ -2672,6 +2728,70 @@ function initParallaxAndRevealEngine() {
 
     // Hero scroll-out progress (0 at top, -> 1 as Hero scrolls out above viewport)
     const heroScrollOut = Math.min(1, Math.max(0, (sy - heroBox.top) / Math.max(320, heroBox.height * 0.85)));
+
+    // 3B. TinyPod Hero Parting Clouds (part outward left/right & fade on scroll-out)
+    if (tpCloudLeft && tpCloudRight && sy < heroBox.top + heroBox.height + 240) {
+      const cloudShift = heroScrollOut * (isMobile ? 75 : 165);
+      const cloudLift = heroScrollOut * -28;
+      const cloudOp = Math.max(0, 1 - heroScrollOut * 1.15).toFixed(2);
+      tpCloudLeft.style.transform = `translate3d(${(-cloudShift).toFixed(1)}px, ${cloudLift.toFixed(1)}px, 0)`;
+      tpCloudRight.style.transform = `translate3d(${cloudShift.toFixed(1)}px, ${cloudLift.toFixed(1)}px, 0)`;
+      tpCloudLeft.style.opacity = cloudOp;
+      tpCloudRight.style.opacity = cloudOp;
+    }
+
+    // 3C. TinyPod Expanding Rounded Cinema-Frame Windows (.parallax-window) + Counter-Zoom Photo
+    for (let i = 0; i < cinemaWindows.length; i++) {
+      const w = cinemaWindows[i];
+      if (w.bottom < minVis || w.top > maxVis) continue;
+      const wNorm = Math.max(-1, Math.min(1, (w.centerY - sy - halfVh) / Math.max(280, vh * 0.62)));
+      const wBell = 1 - wNorm * wNorm;
+      const minScale = isMobile ? 0.93 : 0.89;
+      const winScale = minScale + (1 - minScale) * wBell;
+      w.el.style.transform = `scale3d(${winScale.toFixed(3)}, ${winScale.toFixed(3)}, 1)`;
+      if (w.photoEl) {
+        const photoScale = 1.14 - wBell * 0.11;
+        const photoY = -wNorm * (isMobile ? 22 : 42);
+        w.photoEl.style.transform = `translate3d(0px, ${photoY.toFixed(1)}px, 0px) scale3d(${photoScale.toFixed(3)}, ${photoScale.toFixed(3)}, 1)`;
+      }
+    }
+
+    // 3D. Tactile Click-Wheel Progressive Focus on Steps & Bento Cards
+    const focusProbe = sy + vh * 0.48;
+    if (wheelStepItems.length) {
+      let bestIdx = -1;
+      let bestDist = vh * 0.46;
+      for (let i = 0; i < wheelStepItems.length; i++) {
+        const d = Math.abs(wheelStepItems[i].centerY - focusProbe);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = i;
+        }
+      }
+      if (bestIdx !== activeWheelStep) {
+        activeWheelStep = bestIdx;
+        for (let i = 0; i < wheelStepItems.length; i++) {
+          wheelStepItems[i].el.classList.toggle('is-wheel-active', i === bestIdx);
+        }
+      }
+    }
+    if (wheelSdgItems.length) {
+      let bestIdx = -1;
+      let bestDist = vh * 0.46;
+      for (let i = 0; i < wheelSdgItems.length; i++) {
+        const d = Math.abs(wheelSdgItems[i].centerY - focusProbe);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = i;
+        }
+      }
+      if (bestIdx !== activeWheelSdg) {
+        activeWheelSdg = bestIdx;
+        for (let i = 0; i < wheelSdgItems.length; i++) {
+          wheelSdgItems[i].el.classList.toggle('is-wheel-active', i === bestIdx);
+        }
+      }
+    }
 
     // 4. Multi-Style 6-Mode Foreground Section Actors (IntersectionObserver-gated!)
     let hoverSettling = false;
@@ -2955,37 +3075,37 @@ function initScrollMorphingBackground() {
       title: 'Menara UMSKAL Sunrise',
       scene: 'sunrise',
       mode: 'pollen',
-      gridAlpha: 0.68,
-      horizons: [0.85, 1.0, 0.42, 0.52, 0.65, 0.0, 0.55],
+      gridAlpha: 0.36,
+      horizons: [0.68, 0.82, 0.32, 0.4, 0.48, 0.0, 0.42],
       light: {
-        sky1: [186, 224, 255],
-        sky2: [230, 252, 242],
-        sky3: [254, 228, 178],
-        ribbon1: [245, 158, 11, 0.3],
-        ribbon2: [16, 185, 129, 0.28],
-        accent: [245, 158, 11],
+        sky1: [194, 224, 255],
+        sky2: [236, 246, 255],
+        sky3: [255, 255, 255],
+        ribbon1: [56, 189, 248, 0.18],
+        ribbon2: [16, 185, 129, 0.14],
+        accent: [14, 165, 233],
         accent2: [16, 185, 129],
-        farCol: [59, 130, 246, 0.16],
-        midCol: [15, 41, 74, 0.24],
-        canopyCol: [5, 150, 105, 0.22],
-        seaCol: [14, 165, 233, 0.24],
-        foreCol: [15, 41, 74, 0.22],
-        particle: [217, 119, 6]
+        farCol: [59, 130, 246, 0.1],
+        midCol: [15, 41, 74, 0.13],
+        canopyCol: [5, 150, 105, 0.12],
+        seaCol: [14, 165, 233, 0.13],
+        foreCol: [15, 41, 74, 0.12],
+        particle: [14, 165, 233]
       },
       dark: {
-        sky1: [8, 20, 46],
-        sky2: [22, 46, 86],
-        sky3: [68, 52, 64],
-        ribbon1: [245, 158, 11, 0.28],
-        ribbon2: [16, 185, 129, 0.25],
-        accent: [251, 191, 36],
+        sky1: [7, 13, 26],
+        sky2: [12, 24, 46],
+        sky3: [15, 23, 42],
+        ribbon1: [56, 189, 248, 0.18],
+        ribbon2: [16, 185, 129, 0.16],
+        accent: [56, 189, 248],
         accent2: [52, 211, 153],
-        farCol: [96, 165, 250, 0.2],
-        midCol: [30, 58, 108, 0.46],
-        canopyCol: [16, 185, 129, 0.28],
-        seaCol: [14, 116, 144, 0.38],
-        foreCol: [6, 15, 32, 0.56],
-        particle: [251, 191, 36]
+        farCol: [96, 165, 250, 0.14],
+        midCol: [30, 58, 108, 0.32],
+        canopyCol: [16, 185, 129, 0.2],
+        seaCol: [14, 116, 144, 0.26],
+        foreCol: [6, 12, 26, 0.46],
+        particle: [56, 189, 248]
       }
     },
     {
@@ -2993,36 +3113,36 @@ function initScrollMorphingBackground() {
       title: 'FCI Neural Aurora',
       scene: 'neural',
       mode: 'neural',
-      gridAlpha: 1.0,
-      horizons: [0.65, 0.72, 0.52, 0.18, 0.45, 0.25, 0.1],
+      gridAlpha: 0.56,
+      horizons: [0.5, 0.56, 0.38, 0.14, 0.34, 0.2, 0.08],
       light: {
-        sky1: [204, 214, 255],
-        sky2: [232, 224, 255],
-        sky3: [196, 250, 232],
-        ribbon1: [99, 102, 241, 0.32],
-        ribbon2: [16, 185, 129, 0.28],
+        sky1: [235, 240, 255],
+        sky2: [246, 248, 255],
+        sky3: [255, 255, 255],
+        ribbon1: [99, 102, 241, 0.16],
+        ribbon2: [16, 185, 129, 0.13],
         accent: [99, 102, 241],
         accent2: [16, 185, 129],
-        farCol: [99, 102, 241, 0.18],
-        midCol: [49, 46, 129, 0.24],
-        canopyCol: [16, 185, 129, 0.2],
-        seaCol: [56, 189, 248, 0.18],
-        foreCol: [30, 27, 75, 0.22],
-        particle: [79, 70, 229]
+        farCol: [99, 102, 241, 0.1],
+        midCol: [49, 46, 129, 0.13],
+        canopyCol: [16, 185, 129, 0.11],
+        seaCol: [56, 189, 248, 0.1],
+        foreCol: [30, 27, 75, 0.12],
+        particle: [99, 102, 241]
       },
       dark: {
-        sky1: [12, 10, 44],
-        sky2: [32, 24, 84],
-        sky3: [10, 52, 62],
-        ribbon1: [99, 102, 241, 0.34],
-        ribbon2: [45, 212, 191, 0.26],
+        sky1: [9, 11, 28],
+        sky2: [18, 18, 48],
+        sky3: [11, 24, 36],
+        ribbon1: [99, 102, 241, 0.22],
+        ribbon2: [45, 212, 191, 0.16],
         accent: [129, 140, 248],
         accent2: [45, 212, 191],
-        farCol: [129, 140, 248, 0.22],
-        midCol: [49, 46, 129, 0.44],
-        canopyCol: [20, 184, 166, 0.26],
-        seaCol: [14, 116, 144, 0.28],
-        foreCol: [8, 10, 30, 0.54],
+        farCol: [129, 140, 248, 0.16],
+        midCol: [49, 46, 129, 0.32],
+        canopyCol: [20, 184, 166, 0.18],
+        seaCol: [14, 116, 144, 0.2],
+        foreCol: [8, 10, 26, 0.46],
         particle: [165, 180, 252]
       }
     },
@@ -3031,36 +3151,36 @@ function initScrollMorphingBackground() {
       title: 'UMSKAL Green Canopy',
       scene: 'canopy',
       mode: 'spores',
-      gridAlpha: 0.52,
-      horizons: [0.75, 0.34, 1.0, 0.32, 0.88, 0.0, 0.2],
+      gridAlpha: 0.34,
+      horizons: [0.56, 0.26, 0.76, 0.24, 0.64, 0.0, 0.16],
       light: {
-        sky1: [184, 244, 216],
-        sky2: [226, 252, 238],
-        sky3: [236, 250, 196],
-        ribbon1: [16, 185, 129, 0.32],
-        ribbon2: [132, 204, 22, 0.26],
+        sky1: [234, 249, 242],
+        sky2: [246, 253, 249],
+        sky3: [255, 255, 255],
+        ribbon1: [16, 185, 129, 0.16],
+        ribbon2: [132, 204, 22, 0.12],
         accent: [5, 150, 105],
         accent2: [101, 163, 13],
-        farCol: [16, 185, 129, 0.18],
-        midCol: [6, 95, 70, 0.22],
-        canopyCol: [5, 150, 105, 0.3],
-        seaCol: [20, 184, 166, 0.2],
-        foreCol: [6, 78, 59, 0.26],
+        farCol: [16, 185, 129, 0.1],
+        midCol: [6, 95, 70, 0.12],
+        canopyCol: [5, 150, 105, 0.16],
+        seaCol: [20, 184, 166, 0.11],
+        foreCol: [6, 78, 59, 0.14],
         particle: [5, 150, 105]
       },
       dark: {
-        sky1: [4, 26, 22],
-        sky2: [8, 56, 42],
-        sky3: [18, 52, 34],
-        ribbon1: [16, 185, 129, 0.32],
-        ribbon2: [132, 204, 22, 0.24],
+        sky1: [6, 18, 18],
+        sky2: [9, 32, 28],
+        sky3: [12, 28, 24],
+        ribbon1: [16, 185, 129, 0.2],
+        ribbon2: [132, 204, 22, 0.14],
         accent: [52, 211, 153],
         accent2: [163, 230, 53],
-        farCol: [52, 211, 153, 0.2],
-        midCol: [6, 78, 59, 0.42],
-        canopyCol: [16, 185, 129, 0.36],
-        seaCol: [13, 148, 136, 0.28],
-        foreCol: [3, 20, 16, 0.58],
+        farCol: [52, 211, 153, 0.14],
+        midCol: [6, 78, 59, 0.3],
+        canopyCol: [16, 185, 129, 0.24],
+        seaCol: [13, 148, 136, 0.2],
+        foreCol: [4, 16, 14, 0.48],
         particle: [52, 211, 153]
       }
     },
@@ -3069,36 +3189,36 @@ function initScrollMorphingBackground() {
       title: 'Sungai Pagar Sea',
       scene: 'ocean',
       mode: 'bubbles',
-      gridAlpha: 0.42,
-      horizons: [0.82, 0.14, 0.28, 1.0, 0.62, 0.0, 0.9],
+      gridAlpha: 0.3,
+      horizons: [0.62, 0.12, 0.22, 0.78, 0.48, 0.0, 0.68],
       light: {
-        sky1: [158, 222, 254],
-        sky2: [192, 248, 242],
-        sky3: [212, 242, 255],
-        ribbon1: [6, 182, 212, 0.32],
-        ribbon2: [20, 184, 166, 0.28],
+        sky1: [228, 245, 255],
+        sky2: [244, 251, 255],
+        sky3: [255, 255, 255],
+        ribbon1: [6, 182, 212, 0.16],
+        ribbon2: [20, 184, 166, 0.14],
         accent: [2, 132, 199],
         accent2: [13, 148, 136],
-        farCol: [14, 165, 233, 0.18],
-        midCol: [3, 105, 161, 0.2],
-        canopyCol: [13, 148, 136, 0.22],
-        seaCol: [2, 132, 199, 0.32],
-        foreCol: [12, 74, 110, 0.24],
+        farCol: [14, 165, 233, 0.1],
+        midCol: [3, 105, 161, 0.11],
+        canopyCol: [13, 148, 136, 0.12],
+        seaCol: [2, 132, 199, 0.17],
+        foreCol: [12, 74, 110, 0.13],
         particle: [2, 132, 199]
       },
       dark: {
-        sky1: [4, 24, 48],
-        sky2: [7, 56, 78],
-        sky3: [10, 74, 84],
-        ribbon1: [6, 182, 212, 0.32],
-        ribbon2: [45, 212, 191, 0.28],
+        sky1: [5, 18, 34],
+        sky2: [8, 34, 52],
+        sky3: [9, 40, 48],
+        ribbon1: [6, 182, 212, 0.2],
+        ribbon2: [45, 212, 191, 0.18],
         accent: [56, 189, 248],
         accent2: [45, 212, 191],
-        farCol: [56, 189, 248, 0.22],
-        midCol: [12, 74, 110, 0.38],
-        canopyCol: [15, 118, 110, 0.28],
-        seaCol: [14, 165, 233, 0.42],
-        foreCol: [4, 20, 38, 0.56],
+        farCol: [56, 189, 248, 0.16],
+        midCol: [12, 74, 110, 0.28],
+        canopyCol: [15, 118, 110, 0.2],
+        seaCol: [14, 165, 233, 0.3],
+        foreCol: [4, 16, 30, 0.48],
         particle: [103, 232, 249]
       }
     },
@@ -3107,36 +3227,36 @@ function initScrollMorphingBackground() {
       title: 'Pantai Sunset',
       scene: 'sunset',
       mode: 'embers',
-      gridAlpha: 0.58,
-      horizons: [0.9, 0.62, 0.35, 0.92, 0.78, 0.65, 1.0],
+      gridAlpha: 0.38,
+      horizons: [0.68, 0.48, 0.28, 0.72, 0.58, 0.48, 0.76],
       light: {
-        sky1: [254, 196, 146],
-        sky2: [254, 214, 218],
-        sky3: [254, 236, 178],
-        ribbon1: [249, 115, 22, 0.32],
-        ribbon2: [244, 63, 94, 0.25],
+        sky1: [255, 239, 224],
+        sky2: [255, 248, 242],
+        sky3: [255, 255, 255],
+        ribbon1: [249, 115, 22, 0.15],
+        ribbon2: [244, 63, 94, 0.12],
         accent: [234, 88, 12],
         accent2: [225, 29, 72],
-        farCol: [244, 63, 94, 0.18],
-        midCol: [154, 52, 18, 0.24],
-        canopyCol: [124, 45, 18, 0.22],
-        seaCol: [234, 88, 12, 0.26],
-        foreCol: [67, 20, 7, 0.26],
+        farCol: [244, 63, 94, 0.1],
+        midCol: [154, 52, 18, 0.12],
+        canopyCol: [124, 45, 18, 0.11],
+        seaCol: [234, 88, 12, 0.14],
+        foreCol: [67, 20, 7, 0.13],
         particle: [234, 88, 12]
       },
       dark: {
-        sky1: [34, 12, 42],
-        sky2: [88, 24, 54],
-        sky3: [124, 52, 24],
-        ribbon1: [249, 115, 22, 0.32],
-        ribbon2: [244, 63, 94, 0.28],
+        sky1: [22, 10, 28],
+        sky2: [46, 18, 36],
+        sky3: [58, 28, 18],
+        ribbon1: [249, 115, 22, 0.2],
+        ribbon2: [244, 63, 94, 0.18],
         accent: [251, 146, 60],
         accent2: [251, 113, 133],
-        farCol: [251, 113, 133, 0.24],
-        midCol: [76, 29, 59, 0.48],
-        canopyCol: [88, 28, 45, 0.38],
-        seaCol: [194, 65, 12, 0.38],
-        foreCol: [24, 10, 28, 0.6],
+        farCol: [251, 113, 133, 0.16],
+        midCol: [76, 29, 59, 0.34],
+        canopyCol: [88, 28, 45, 0.26],
+        seaCol: [194, 65, 12, 0.26],
+        foreCol: [18, 8, 22, 0.5],
         particle: [251, 146, 60]
       }
     },
@@ -3145,36 +3265,36 @@ function initScrollMorphingBackground() {
       title: 'Starlit Hostels',
       scene: 'starlit',
       mode: 'fireflies',
-      gridAlpha: 0.68,
-      horizons: [0.7, 0.88, 0.85, 0.32, 0.82, 1.0, 0.38],
+      gridAlpha: 0.44,
+      horizons: [0.54, 0.68, 0.64, 0.24, 0.62, 0.78, 0.28],
       light: {
-        sky1: [196, 214, 255],
-        sky2: [218, 226, 255],
-        sky3: [198, 246, 230],
-        ribbon1: [59, 130, 246, 0.28],
-        ribbon2: [16, 185, 129, 0.28],
+        sky1: [235, 241, 255],
+        sky2: [246, 249, 255],
+        sky3: [255, 255, 255],
+        ribbon1: [59, 130, 246, 0.15],
+        ribbon2: [16, 185, 129, 0.14],
         accent: [59, 130, 246],
         accent2: [16, 185, 129],
-        farCol: [79, 70, 229, 0.18],
-        midCol: [30, 41, 89, 0.26],
-        canopyCol: [15, 118, 110, 0.24],
-        seaCol: [37, 99, 235, 0.2],
-        foreCol: [15, 23, 42, 0.26],
+        farCol: [79, 70, 229, 0.1],
+        midCol: [30, 41, 89, 0.14],
+        canopyCol: [15, 118, 110, 0.12],
+        seaCol: [37, 99, 235, 0.11],
+        foreCol: [15, 23, 42, 0.13],
         particle: [16, 185, 129]
       },
       dark: {
-        sky1: [5, 10, 28],
-        sky2: [14, 24, 56],
-        sky3: [10, 40, 46],
-        ribbon1: [52, 211, 153, 0.26],
-        ribbon2: [99, 102, 241, 0.26],
+        sky1: [6, 10, 24],
+        sky2: [12, 20, 42],
+        sky3: [10, 28, 34],
+        ribbon1: [52, 211, 153, 0.18],
+        ribbon2: [99, 102, 241, 0.18],
         accent: [96, 165, 250],
         accent2: [52, 211, 153],
-        farCol: [99, 102, 241, 0.22],
-        midCol: [23, 37, 84, 0.5],
-        canopyCol: [17, 94, 89, 0.38],
-        seaCol: [30, 58, 138, 0.34],
-        foreCol: [4, 9, 22, 0.62],
+        farCol: [99, 102, 241, 0.16],
+        midCol: [23, 37, 84, 0.36],
+        canopyCol: [17, 94, 89, 0.26],
+        seaCol: [30, 58, 138, 0.24],
+        foreCol: [4, 9, 20, 0.52],
         particle: [110, 231, 183]
       }
     },
@@ -3183,36 +3303,36 @@ function initScrollMorphingBackground() {
       title: 'UMSKAL Circular Orbit',
       scene: 'orbit',
       mode: 'pollen',
-      gridAlpha: 0.88,
-      horizons: [0.8, 0.82, 0.5, 0.4, 0.58, 0.45, 0.35],
+      gridAlpha: 0.52,
+      horizons: [0.6, 0.62, 0.38, 0.3, 0.44, 0.34, 0.26],
       light: {
-        sky1: [204, 230, 252],
-        sky2: [234, 245, 255],
-        sky3: [216, 250, 232],
-        ribbon1: [15, 41, 74, 0.2],
-        ribbon2: [245, 158, 11, 0.28],
+        sky1: [236, 244, 253],
+        sky2: [247, 250, 255],
+        sky3: [255, 255, 255],
+        ribbon1: [15, 41, 74, 0.1],
+        ribbon2: [245, 158, 11, 0.14],
         accent: [16, 185, 129],
         accent2: [245, 158, 11],
-        farCol: [37, 99, 235, 0.17],
-        midCol: [15, 41, 74, 0.24],
-        canopyCol: [5, 150, 105, 0.22],
-        seaCol: [14, 165, 233, 0.2],
-        foreCol: [15, 41, 74, 0.22],
+        farCol: [37, 99, 235, 0.1],
+        midCol: [15, 41, 74, 0.13],
+        canopyCol: [5, 150, 105, 0.12],
+        seaCol: [14, 165, 233, 0.11],
+        foreCol: [15, 41, 74, 0.12],
         particle: [16, 185, 129]
       },
       dark: {
-        sky1: [7, 19, 40],
-        sky2: [16, 38, 70],
-        sky3: [12, 48, 46],
-        ribbon1: [56, 189, 248, 0.24],
-        ribbon2: [245, 158, 11, 0.24],
+        sky1: [7, 15, 30],
+        sky2: [13, 28, 50],
+        sky3: [10, 34, 34],
+        ribbon1: [56, 189, 248, 0.16],
+        ribbon2: [245, 158, 11, 0.16],
         accent: [52, 211, 153],
         accent2: [251, 191, 36],
-        farCol: [56, 189, 248, 0.2],
-        midCol: [22, 48, 92, 0.46],
-        canopyCol: [16, 185, 129, 0.3],
-        seaCol: [14, 116, 144, 0.32],
-        foreCol: [6, 14, 30, 0.56],
+        farCol: [56, 189, 248, 0.15],
+        midCol: [22, 48, 92, 0.34],
+        canopyCol: [16, 185, 129, 0.22],
+        seaCol: [14, 116, 144, 0.24],
+        foreCol: [6, 12, 26, 0.48],
         particle: [251, 191, 36]
       }
     },
@@ -3221,36 +3341,36 @@ function initScrollMorphingBackground() {
       title: 'Labuan Signal Horizon',
       scene: 'signal',
       mode: 'neural',
-      gridAlpha: 0.94,
-      horizons: [0.76, 0.45, 0.42, 0.86, 0.72, 0.15, 0.75],
+      gridAlpha: 0.56,
+      horizons: [0.58, 0.34, 0.32, 0.66, 0.54, 0.12, 0.56],
       light: {
-        sky1: [192, 242, 236],
-        sky2: [220, 242, 255],
-        sky3: [232, 253, 242],
-        ribbon1: [16, 185, 129, 0.3],
-        ribbon2: [6, 182, 212, 0.28],
+        sky1: [232, 248, 245],
+        sky2: [245, 252, 251],
+        sky3: [255, 255, 255],
+        ribbon1: [16, 185, 129, 0.16],
+        ribbon2: [6, 182, 212, 0.14],
         accent: [16, 185, 129],
         accent2: [6, 182, 212],
-        farCol: [6, 182, 212, 0.18],
-        midCol: [6, 95, 70, 0.22],
-        canopyCol: [16, 185, 129, 0.24],
-        seaCol: [14, 165, 233, 0.28],
-        foreCol: [15, 41, 74, 0.22],
+        farCol: [6, 182, 212, 0.1],
+        midCol: [6, 95, 70, 0.12],
+        canopyCol: [16, 185, 129, 0.13],
+        seaCol: [14, 165, 233, 0.15],
+        foreCol: [15, 41, 74, 0.12],
         particle: [13, 148, 136]
       },
       dark: {
-        sky1: [5, 24, 34],
-        sky2: [8, 46, 62],
-        sky3: [8, 54, 46],
-        ribbon1: [16, 185, 129, 0.3],
-        ribbon2: [6, 182, 212, 0.28],
+        sky1: [5, 18, 26],
+        sky2: [8, 32, 44],
+        sky3: [8, 38, 34],
+        ribbon1: [16, 185, 129, 0.2],
+        ribbon2: [6, 182, 212, 0.18],
         accent: [52, 211, 153],
         accent2: [56, 189, 248],
-        farCol: [45, 212, 191, 0.22],
-        midCol: [15, 76, 92, 0.42],
-        canopyCol: [16, 185, 129, 0.32],
-        seaCol: [6, 182, 212, 0.38],
-        foreCol: [4, 18, 26, 0.56],
+        farCol: [45, 212, 191, 0.16],
+        midCol: [15, 76, 92, 0.3],
+        canopyCol: [16, 185, 129, 0.22],
+        seaCol: [6, 182, 212, 0.28],
+        foreCol: [4, 14, 22, 0.48],
         particle: [45, 212, 191]
       }
     }
@@ -3358,7 +3478,7 @@ function initScrollMorphingBackground() {
     const my = motionPaused ? 0 : sharedScrollState.smoothMouseY;
     const [ar, ag, ab] = pal.accent;
     const [br, bg, bb] = pal.accent2;
-    const baseVis = isDark ? 0.38 : 0.31;
+    const baseVis = isDark ? 0.26 : 0.17;
     const alpha = weight * baseVis;
 
     // 3 Parallax Depth Offsets for Section-to-Section Transitions + Continuous Scroll Reactivity

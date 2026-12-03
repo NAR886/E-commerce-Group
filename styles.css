@@ -5968,3 +5968,327 @@ body.no-parallax .bg-aurora-ribbon {
     opacity: 1 !important;
   }
 }
+
+/* ==========================================================================
+   18. TINYPOD / APPLE-STYLE HARDWARE STUDIO AESTHETIC & SCROLL STORYTELLING
+   - Floating frosted capsule navbar (border-radius: 999px on desktop)
+   - Sculpted squircle Bento & gallery cards (28px–40px radii, hairline borders)
+   - High-contrast Apple-style editorial display typography (-0.04em tracking)
+   - Expanding rounded cinema-frame panoramic windows (.parallax-window)
+   - Progressive tactile click-wheel step highlight (.is-wheel-active)
+   - Zero changes to website text/info; 100% Android + iPhone touch-safe
+   ========================================================================== */
+
+/* 18.1 Floating Capsule Navbar on Desktop + High-Contrast Active Pill */
+@media (min-width: 1181px) {
+  .site-header {
+    top: 12px;
+    width: calc(100% - 40px);
+    max-width: 1240px;
+    margin: 10px auto 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 12px 36px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.03);
+  }
+
+  [data-theme='dark'] .site-header {
+    background: rgba(16, 20, 30, 0.8);
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.46);
+  }
+
+  .header-inner {
+    height: 62px;
+    padding: 0 18px;
+  }
+}
+
+.nav-link {
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-weight: 600;
+}
+
+.nav-link.is-active {
+  background: #0f172a;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+}
+
+[data-theme='dark'] .nav-link.is-active {
+  background: #ffffff;
+  color: #0f172a !important;
+  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.2);
+}
+
+/* 18.2 Editorial Display Typography & Pill Tactile Controls */
+.hero-title {
+  font-size: clamp(2.25rem, 4.6vw, 3.7rem);
+  line-height: 1.04;
+  letter-spacing: -0.042em;
+  font-weight: 800;
+}
+
+.section-title {
+  font-size: clamp(1.85rem, 3.5vw, 2.9rem);
+  line-height: 1.06;
+  letter-spacing: -0.038em;
+  font-weight: 800;
+}
+
+.btn,
+.cart-trigger-btn,
+.btn-sell-nav,
+.hub-selector-wrap {
+  border-radius: 999px;
+}
+
+.btn-lg {
+  padding: 14px 26px;
+}
+
+/* 18.3 Sculpted Squircle Studio Surfaces (Apple / Framer Bento & Gallery Cards) */
+.hero-impact-card,
+.ai-engine-card,
+.driver-feature-card {
+  border-radius: 34px;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 24px 60px rgba(15, 23, 42, 0.08),
+    0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+[data-theme='dark'] .hero-impact-card,
+[data-theme='dark'] .ai-engine-card,
+[data-theme='dark'] .driver-feature-card {
+  background: rgba(17, 22, 34, 0.92);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.45);
+}
+
+.catalog-toolbar,
+.product-card,
+.ai-rec-card,
+.sdg-card,
+.step-card,
+.testimonial-card,
+.faq-block,
+.about-card,
+.team-card,
+.contact-form,
+.contact-item {
+  border-radius: 28px;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 14px 36px rgba(15, 23, 42, 0.055),
+    0 1px 4px rgba(15, 23, 42, 0.03);
+}
+
+[data-theme='dark'] .catalog-toolbar,
+[data-theme='dark'] .product-card,
+[data-theme='dark'] .ai-rec-card,
+[data-theme='dark'] .sdg-card,
+[data-theme='dark'] .step-card,
+[data-theme='dark'] .testimonial-card,
+[data-theme='dark'] .faq-block,
+[data-theme='dark'] .about-card,
+[data-theme='dark'] .team-card,
+[data-theme='dark'] .contact-form,
+[data-theme='dark'] .contact-item {
+  background: rgba(18, 24, 38, 0.92);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
+}
+
+.metric-box {
+  border-radius: 20px;
+  background: #f7f8fa;
+  border: 1px solid rgba(15, 23, 42, 0.05);
+}
+
+[data-theme='dark'] .metric-box {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.faq-item {
+  border-radius: 20px;
+  background: #f7f8fa;
+  border-color: rgba(15, 23, 42, 0.06);
+}
+
+[data-theme='dark'] .faq-item {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+/* Segmented Pill Selector Bar for Marketplace Categories (Desktop) */
+@media (min-width: 769px) {
+  .category-tabs {
+    background: #f3f5f8;
+    padding: 6px;
+    border-radius: 999px;
+    border: 1px solid rgba(15, 23, 42, 0.05);
+  }
+
+  [data-theme='dark'] .category-tabs {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .cat-tab {
+    border: none;
+    background: transparent;
+  }
+
+  .cat-tab.active {
+    background: #0f172a;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+  }
+
+  [data-theme='dark'] .cat-tab.active {
+    background: #ffffff;
+    color: #0f172a;
+  }
+}
+
+/* 18.4 Expanding Rounded Cinema-Frame Panoramic Windows (TinyPod Big-Card Transition) */
+.parallax-window {
+  width: calc(100% - 48px);
+  max-width: 1220px;
+  min-height: 380px;
+  margin: 26px auto;
+  border-radius: 42px;
+  box-shadow: 0 28px 68px rgba(15, 23, 42, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.parallax-window .pw-content h2 {
+  font-size: clamp(1.65rem, 3.2vw, 2.6rem);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+@media (max-width: 768px) {
+  .parallax-window {
+    width: calc(100% - 24px);
+    min-height: 275px;
+    margin: 16px auto;
+    border-radius: 28px;
+  }
+
+  .hero-impact-card,
+  .ai-engine-card,
+  .driver-feature-card {
+    border-radius: 26px;
+  }
+
+  .catalog-toolbar,
+  .product-card,
+  .ai-rec-card,
+  .sdg-card,
+  .step-card,
+  .testimonial-card,
+  .faq-block,
+  .about-card,
+  .team-card,
+  .contact-form,
+  .contact-item {
+    border-radius: 22px;
+  }
+}
+
+/* 18.5 Tactile Click-Wheel Progressive Active Step & Bento Focus Ring */
+.step-card,
+.sdg-card {
+  transition:
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease,
+    background-color 0.32s ease;
+}
+
+.step-card.is-wheel-active,
+.sdg-card.is-wheel-active {
+  border-color: var(--eco-emerald-500);
+  box-shadow:
+    0 22px 50px rgba(16, 185, 129, 0.14),
+    0 0 0 2px rgba(16, 185, 129, 0.28);
+}
+
+[data-theme='dark'] .step-card.is-wheel-active,
+[data-theme='dark'] .sdg-card.is-wheel-active {
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.52),
+    0 0 0 2px rgba(52, 211, 153, 0.42);
+}
+
+.step-card.is-wheel-active .step-num {
+  background: var(--eco-emerald-500);
+  color: #ffffff;
+  transform: scale(1.08);
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease;
+}
+
+/* Hero Parting Cloud Layers (Injected Non-Intrusively into #hero .hero-parallax-stage) */
+.tp-hero-cloud {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(241, 245, 249, 0.45) 52%,
+    transparent 76%
+  );
+  will-change: transform, opacity;
+  z-index: 1;
+}
+
+[data-theme='dark'] .tp-hero-cloud {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(56, 189, 248, 0.14) 0%,
+    rgba(30, 41, 59, 0.18) 52%,
+    transparent 76%
+  );
+}
+
+.tp-cloud-left {
+  width: min(56vw, 620px);
+  height: 220px;
+  bottom: -40px;
+  left: -8%;
+}
+
+.tp-cloud-right {
+  width: min(56vw, 620px);
+  height: 230px;
+  bottom: -30px;
+  right: -8%;
+}
+
+body.no-parallax .parallax-window,
+body.no-parallax .pw-photo-bg {
+  transform: none !important;
+}
+
+body.no-parallax .tp-hero-cloud {
+  transform: none !important;
+  opacity: 0.75 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-window,
+  .pw-photo-bg,
+  .tp-hero-cloud {
+    transform: none !important;
+  }
+}
